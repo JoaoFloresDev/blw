@@ -8,6 +8,7 @@ import 'providers/food_log_provider.dart';
 import 'providers/premium_provider.dart';
 import 'services/storage_service.dart';
 import 'services/app_opens_service.dart';
+import 'services/notification_service.dart';
 import 'screens/home_screen.dart';
 import 'screens/foods_screen.dart';
 import 'screens/food_log_screen.dart';
@@ -23,6 +24,9 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
+  // Initialize notification service
+  await NotificationService().initialize();
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(

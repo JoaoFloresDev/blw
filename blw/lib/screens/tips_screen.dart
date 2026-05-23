@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 
@@ -61,6 +62,10 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFF007AFF),
                   title: l10n.whenToStart,
                   content: l10n.whenToStartContent,
+                  sources: [
+                    _SourceItem(name: 'WHO', url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -69,6 +74,10 @@ class TipsScreen extends StatelessWidget {
                   iconColor: AppColors.primary,
                   title: l10n.whatIsBLW,
                   content: l10n.whatIsBLWContent,
+                  sources: [
+                    _SourceItem(name: 'NHS', url: 'https://www.nhs.uk/start-for-life/weaning/'),
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -77,6 +86,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: AppColors.secondary,
                   title: l10n.howToCut,
                   content: l10n.howToCutContent,
+                  sources: [
+                    _SourceItem(name: 'NHS', url: 'https://www.nhs.uk/start-for-life/weaning/'),
+                  ],
                 ),
 
                 // Safety Section
@@ -89,6 +101,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFFFF3B30),
                   title: l10n.chokingVsGag,
                   content: l10n.chokingVsGagContent,
+                  sources: [
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -97,6 +112,10 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFFAF52DE),
                   title: l10n.forbiddenFoods,
                   content: l10n.forbiddenFoodsContent,
+                  sources: [
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                    _SourceItem(name: 'SBP', url: 'https://www.sbp.com.br/departamentos-cientificos/nutrologia/'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -105,6 +124,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFF5856D6),
                   title: l10n.safety,
                   content: l10n.safetyContent,
+                  sources: [
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                  ],
                 ),
 
                 // Additional Tips Section
@@ -117,6 +139,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFFFF2D55),
                   title: l10n.importantTips,
                   content: l10n.importantTipsContent,
+                  sources: [
+                    _SourceItem(name: 'WHO', url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -125,6 +150,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFF00C7BE),
                   title: l10n.patience,
                   content: l10n.patienceContent,
+                  sources: [
+                    _SourceItem(name: 'WHO', url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -133,6 +161,10 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFF5856D6),
                   title: l10n.familyMeals,
                   content: l10n.familyMealsContent,
+                  sources: [
+                    _SourceItem(name: 'WHO', url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -141,6 +173,10 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFF007AFF),
                   title: l10n.hydration,
                   content: l10n.hydrationContent,
+                  sources: [
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                    _SourceItem(name: 'SBP', url: 'https://www.sbp.com.br/departamentos-cientificos/nutrologia/'),
+                  ],
                 ),
 
                 // Nutrition Section
@@ -153,6 +189,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: AppColors.primary,
                   title: l10n.balancedDiet,
                   content: l10n.balancedDietContent,
+                  sources: [
+                    _SourceItem(name: 'WHO', url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -161,6 +200,10 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFFFF9500),
                   title: l10n.ironRich,
                   content: l10n.ironRichContent,
+                  sources: [
+                    _SourceItem(name: 'AAP', url: 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+                    _SourceItem(name: 'SBP', url: 'https://www.sbp.com.br/departamentos-cientificos/nutrologia/'),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildTipCard(
@@ -169,6 +212,9 @@ class TipsScreen extends StatelessWidget {
                   iconColor: const Color(0xFFAF52DE),
                   title: l10n.varietyTip,
                   content: l10n.varietyTipContent,
+                  sources: [
+                    _SourceItem(name: 'WHO', url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                  ],
                 ),
 
                 // Consult pediatrician card
@@ -259,7 +305,9 @@ class TipsScreen extends StatelessWidget {
     required Color iconColor,
     required String title,
     required String content,
+    List<_SourceItem> sources = const [],
   }) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
@@ -299,9 +347,57 @@ class TipsScreen extends StatelessWidget {
                 letterSpacing: -0.2,
               ),
             ),
+            if (sources.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: sources.map((source) => GestureDetector(
+                  onTap: () async {
+                    final uri = Uri.parse(source.url);
+                    if (await canLaunchUrl(uri)) {
+                      await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    }
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF007AFF).withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          CupertinoIcons.link,
+                          size: 12,
+                          color: Color(0xFF007AFF),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${l10n.sourceLabel}: ${source.name}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF007AFF),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )).toList(),
+              ),
+            ],
           ],
         ),
       ),
     );
   }
+}
+
+class _SourceItem {
+  final String name;
+  final String url;
+
+  _SourceItem({required this.name, required this.url});
 }

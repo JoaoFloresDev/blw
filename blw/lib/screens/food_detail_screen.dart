@@ -121,16 +121,17 @@ class FoodDetailScreen extends StatelessWidget {
     return keywordMap[food.id] ?? [food.name.toLowerCase()];
   }
 
-  String _getRecipeCategoryName(RecipeCategory category) {
+  String _getRecipeCategoryName(BuildContext context, RecipeCategory category) {
+    final l10n = AppLocalizations.of(context);
     switch (category) {
       case RecipeCategory.breakfast:
-        return 'Café da manhã';
+        return l10n.breakfast;
       case RecipeCategory.lunch:
-        return 'Almoço';
+        return l10n.lunch;
       case RecipeCategory.dinner:
-        return 'Jantar';
+        return l10n.dinner;
       case RecipeCategory.snack:
-        return 'Lanche';
+        return l10n.snack;
     }
   }
 
@@ -493,7 +494,7 @@ class FoodDetailScreen extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                _getRecipeCategoryName(recipe.category),
+                _getRecipeCategoryName(context, recipe.category),
                 style: TextStyle(
                   fontSize: 13,
                   color: Colors.grey[500],
@@ -521,7 +522,7 @@ class FoodDetailScreen extends StatelessWidget {
 
             // Ingredients
             _buildRecipeSubsection(
-              title: 'Ingredientes',
+              title: AppLocalizations.of(context).ingredients,
               icon: CupertinoIcons.list_bullet,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -550,7 +551,7 @@ class FoodDetailScreen extends StatelessWidget {
 
             // Instructions
             _buildRecipeSubsection(
-              title: 'Modo de Preparo',
+              title: AppLocalizations.of(context).instructions,
               icon: CupertinoIcons.text_alignleft,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

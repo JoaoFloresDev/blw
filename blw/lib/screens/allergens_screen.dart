@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../data/foods_data.dart';
 import '../models/food.dart';
@@ -49,6 +50,7 @@ class AllergensScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           ...allergenFoods.map((food) => _buildAllergenCard(context, food, l10n)),
+          const SizedBox(height: 16),
         ],
       ),
     );
@@ -87,6 +89,12 @@ class AllergensScreen extends StatelessWidget {
                 height: 1.5,
               ),
             ),
+            const SizedBox(height: 12),
+            _buildInlineSource(
+              l10n.sourceLabel,
+              'AAP',
+              'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary',
+            ),
           ],
         ),
       ),
@@ -120,6 +128,15 @@ class AllergensScreen extends StatelessWidget {
             _buildStep('3', l10n.step3),
             _buildStep('4', l10n.step4),
             _buildStep('5', l10n.step5),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                _buildInlineSource(l10n.sourceLabel, 'WHO', 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding'),
+                _buildInlineSource(l10n.sourceLabel, 'AAP', 'https://publications.aap.org/pediatrics/article/150/1/e2022057988/188310/Complementary-Feeding-Introduction-of-Complementary'),
+              ],
+            ),
           ],
         ),
       ),
@@ -158,6 +175,39 @@ class AllergensScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildInlineSource(String label, String name, String url) {
+    return GestureDetector(
+      onTap: () async {
+        final uri = Uri.parse(url);
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        }
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: Colors.blue[50],
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.link, size: 12, color: Colors.blue[600]),
+            const SizedBox(width: 4),
+            Text(
+              '$label: $name',
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.blue[700],
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

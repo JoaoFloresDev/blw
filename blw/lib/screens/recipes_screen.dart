@@ -219,7 +219,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '${recipe.ageMonths}+ meses',
+                          l10n.ageMonthsPlus(recipe.ageMonths),
                           style: const TextStyle(
                             fontSize: 13,
                             color: AppColors.textSecondary,
@@ -313,7 +313,7 @@ class RecipeDetailScreen extends StatelessWidget {
                       const SizedBox(width: 12),
                       _buildInfoBadge(
                         CupertinoIcons.person_fill,
-                        '${recipe.ageMonths}+ meses',
+                        l10n.ageMonthsPlus(recipe.ageMonths),
                         AppColors.primary,
                       ),
                       if (recipe.isAllergen) ...[

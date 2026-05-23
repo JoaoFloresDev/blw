@@ -1,5 +1,5 @@
 /* English - Permission descriptions */
-"NSCameraUsageDescription" = "This app needs camera access to take photos of your baby's meals.";
-"NSPhotoLibraryAddUsageDescription" = "This app needs permission to save photos to your gallery.";
-"NSPhotoLibraryUsageDescription" = "This app needs photo library access to add photos of your baby's meals.";
+"NSCameraUsageDescription" = "BLW Baby uses your camera to capture photos of your baby's meals during food introduction. For example, you can take a photo of your baby trying avocado for the first time to save in their food diary and track their feeding journey.";
+"NSPhotoLibraryAddUsageDescription" = "BLW Baby saves meal photos to your Photo Library so you can access them outside the app. For example, after taking a photo of your baby eating, it will be saved to your gallery for easy sharing with family.";
+"NSPhotoLibraryUsageDescription" = "BLW Baby accesses your Photo Library to let you select existing photos for your baby's food diary. For example, you can add a photo you already took of your baby trying new foods to their meal records.";
 "CFBundleDisplayName" = "BLW Baby";

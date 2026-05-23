@@ -87,9 +87,9 @@ class _FoodsScreenState extends State<FoodsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Idade do bebe',
-                    style: TextStyle(
+                  Text(
+                    l10n.babyAge,
+                    style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textSecondary,
@@ -140,9 +140,9 @@ class _FoodsScreenState extends State<FoodsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Categoria',
-                    style: TextStyle(
+                  Text(
+                    l10n.categoryLabel,
+                    style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textSecondary,
@@ -154,7 +154,7 @@ class _FoodsScreenState extends State<FoodsScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        _buildCategoryChip(null, 'Todos', '🍽️'),
+                        _buildCategoryChip(null, l10n.allFoods, '🍽️'),
                         ...FoodCategory.values.map((cat) => _buildCategoryChip(
                           cat,
                           _getCategoryName(context, cat),
@@ -354,9 +354,9 @@ class _FoodsScreenState extends State<FoodsScreen> {
                                 color: AppColors.destructive.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              child: const Text(
-                                'Alergenico',
-                                style: TextStyle(
+                              child: Text(
+                                l10n.allergenTag,
+                                style: const TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.destructive,

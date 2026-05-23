@@ -250,6 +250,37 @@ class AppLocalizations {
   String get sectionPracticalTips => get('sectionPracticalTips');
   String get sectionNutrition => get('sectionNutrition');
 
+  // Foods screen filters
+  String get babyAge => get('babyAge');
+  String get categoryLabel => get('categoryLabel');
+  String get allFoods => get('allFoods');
+  String get allergenTag => get('allergenTag');
+
+  // PDF Export labels
+  String get pdfPage => get('pdfPage');
+  String get pdfSummary => get('pdfSummary');
+  String get pdfReactionsCount => get('pdfReactionsCount');
+  String get pdfFoodsIntroduced => get('pdfFoodsIntroduced');
+  String get pdfTimes => get('pdfTimes');
+  String get pdfLastDate => get('pdfLastDate');
+  String get pdfReactionsTitle => get('pdfReactionsTitle');
+  String get pdfRecentRecords => get('pdfRecentRecords');
+
+  // Recipes age format
+  String ageMonthsPlus(int months) => get('ageMonthsPlus').replaceAll('{months}', months.toString());
+
+  // Medical citations / Sources
+  String get sourcesTitle => get('sourcesTitle');
+  String get sourcesDisclaimer => get('sourcesDisclaimer');
+  String get sourcesBasedOn => get('sourcesBasedOn');
+  String get sourceWHO => get('sourceWHO');
+  String get sourceAAP => get('sourceAAP');
+  String get sourceSBP => get('sourceSBP');
+  String get sourceENFAM => get('sourceENFAM');
+  String get sourceNHS => get('sourceNHS');
+  String get viewSource => get('viewSource');
+  String get sourceLabel => get('sourceLabel');
+
   // Food names
   String getFoodName(String foodId) => get('food_$foodId');
   String getFoodPreparation(String foodId) => get('prep_$foodId');
@@ -647,6 +678,71 @@ const Map<String, String> _ptTranslations = {
   'sectionSafety': 'Segurança',
   'sectionPracticalTips': 'Dicas Práticas',
   'sectionNutrition': 'Nutrição',
+
+  // Foods screen filters
+  'babyAge': 'Idade do bebê',
+  'categoryLabel': 'Categoria',
+  'allFoods': 'Todos',
+  'allergenTag': 'Alérgeno',
+
+  // PDF Export labels
+  'pdfPage': 'Página',
+  'pdfSummary': 'Resumo',
+  'pdfReactionsCount': 'Reações\nRegistradas',
+  'pdfFoodsIntroduced': 'Alimentos Introduzidos',
+  'pdfTimes': 'Vezes',
+  'pdfLastDate': 'Última Data',
+  'pdfReactionsTitle': 'Reações Registradas',
+  'pdfRecentRecords': 'Registros Recentes',
+
+  // Settings
+  'settings': 'Configurações',
+  'settingsGeneral': 'Geral',
+  'settingsSupport': 'Suporte',
+  'settingsLegal': 'Legal',
+  'language': 'Idioma',
+  'selectLanguage': 'Selecionar Idioma',
+  'languageInfo': 'Alterar Idioma',
+  'languageInfoMessage': 'O idioma do app segue as configurações do seu dispositivo. Altere nas Configurações do sistema.',
+  'notifications': 'Notificações',
+  'notificationsSubtitle': 'Lembretes de refeições',
+  'notificationsEnabled': 'Ativadas',
+  'notificationsDisabled': 'Desativadas',
+  'rateApp': 'Avaliar App',
+  'rateAppSubtitle': 'Sua avaliação nos ajuda muito!',
+  'shareApp': 'Compartilhar App',
+  'shareAppSubtitle': 'Indique para outros pais',
+  'shareAppText': 'Estou usando o BLW Baby para acompanhar a introdução alimentar do meu bebê! Baixe também: https://apps.apple.com/app/id6758321287',
+  'feedback': 'Feedback',
+  'feedbackSubtitle': 'Envie sugestões ou problemas',
+  'privacyPolicy': 'Política de Privacidade',
+  'termsOfService': 'Termos de Uso',
+  'version': 'Versão',
+  'madeWithLove': 'Feito com ❤️ por',
+
+  // Notifications
+  'mealReminderTitle': 'Hora da Refeição!',
+  'mealReminderBody': 'Não esqueça de registrar a refeição do seu bebê hoje.',
+  'breakfastReminder': 'Lembrete do Café da Manhã',
+  'lunchReminder': 'Lembrete do Almoço',
+  'dinnerReminder': 'Lembrete do Jantar',
+  'notificationTime': 'Horário',
+  'enableNotifications': 'Ativar Notificações',
+
+  // Recipes age format
+  'ageMonthsPlus': '{months}+ meses',
+
+  // Medical citations / Sources
+  'sourcesTitle': 'Fontes e Referências',
+  'sourcesDisclaimer': 'As informações neste aplicativo são baseadas em diretrizes de organizações de saúde reconhecidas internacionalmente. Este app não substitui a orientação médica profissional. Sempre consulte o pediatra do seu bebê.',
+  'sourcesBasedOn': 'Conteúdo baseado em:',
+  'sourceWHO': 'Organização Mundial da Saúde (OMS) — Alimentação Complementar',
+  'sourceAAP': 'Academia Americana de Pediatria (AAP) — Starting Solid Foods',
+  'sourceSBP': 'Sociedade Brasileira de Pediatria (SBP) — Manual de Alimentação Complementar',
+  'sourceENFAM': 'ENFAM/MS Brasil — Estratégia Nacional para Alimentação Complementar Saudável',
+  'sourceNHS': 'NHS (Reino Unido) — Baby-Led Weaning Guidelines',
+  'viewSource': 'Ver fonte',
+  'sourceLabel': 'Fonte',
 };
 
 // English translations
@@ -1023,6 +1119,71 @@ const Map<String, String> _enTranslations = {
   'sectionSafety': 'Safety',
   'sectionPracticalTips': 'Practical Tips',
   'sectionNutrition': 'Nutrition',
+
+  // Foods screen filters
+  'babyAge': 'Baby\'s age',
+  'categoryLabel': 'Category',
+  'allFoods': 'All',
+  'allergenTag': 'Allergen',
+
+  // PDF Export labels
+  'pdfPage': 'Page',
+  'pdfSummary': 'Summary',
+  'pdfReactionsCount': 'Reactions\nRecorded',
+  'pdfFoodsIntroduced': 'Foods Introduced',
+  'pdfTimes': 'Times',
+  'pdfLastDate': 'Last Date',
+  'pdfReactionsTitle': 'Recorded Reactions',
+  'pdfRecentRecords': 'Recent Records',
+
+  // Settings
+  'settings': 'Settings',
+  'settingsGeneral': 'General',
+  'settingsSupport': 'Support',
+  'settingsLegal': 'Legal',
+  'language': 'Language',
+  'selectLanguage': 'Select Language',
+  'languageInfo': 'Change Language',
+  'languageInfoMessage': 'The app language follows your device settings. Change it in System Settings.',
+  'notifications': 'Notifications',
+  'notificationsSubtitle': 'Meal reminders',
+  'notificationsEnabled': 'Enabled',
+  'notificationsDisabled': 'Disabled',
+  'rateApp': 'Rate App',
+  'rateAppSubtitle': 'Your review helps us a lot!',
+  'shareApp': 'Share App',
+  'shareAppSubtitle': 'Recommend to other parents',
+  'shareAppText': 'I\'m using BLW Baby to track my baby\'s food introduction! Download it too: https://apps.apple.com/app/id6758321287',
+  'feedback': 'Feedback',
+  'feedbackSubtitle': 'Send suggestions or issues',
+  'privacyPolicy': 'Privacy Policy',
+  'termsOfService': 'Terms of Service',
+  'version': 'Version',
+  'madeWithLove': 'Made with ❤️ by',
+
+  // Notifications
+  'mealReminderTitle': 'Meal Time!',
+  'mealReminderBody': 'Don\'t forget to record your baby\'s meal today.',
+  'breakfastReminder': 'Breakfast Reminder',
+  'lunchReminder': 'Lunch Reminder',
+  'dinnerReminder': 'Dinner Reminder',
+  'notificationTime': 'Time',
+  'enableNotifications': 'Enable Notifications',
+
+  // Recipes age format
+  'ageMonthsPlus': '{months}+ months',
+
+  // Medical citations / Sources
+  'sourcesTitle': 'Sources & References',
+  'sourcesDisclaimer': 'The information in this app is based on guidelines from internationally recognized health organizations. This app does not replace professional medical advice. Always consult your baby\'s pediatrician.',
+  'sourcesBasedOn': 'Content based on:',
+  'sourceWHO': 'World Health Organization (WHO) — Complementary Feeding',
+  'sourceAAP': 'American Academy of Pediatrics (AAP) — Starting Solid Foods',
+  'sourceSBP': 'Brazilian Society of Pediatrics (SBP) — Complementary Feeding Guidelines',
+  'sourceENFAM': 'ENFAM/Brazilian Ministry of Health — National Strategy for Healthy Complementary Feeding',
+  'sourceNHS': 'NHS (United Kingdom) — Baby-Led Weaning Guidelines',
+  'viewSource': 'View source',
+  'sourceLabel': 'Source',
 };
 
 // Spanish translations
@@ -1399,4 +1560,69 @@ const Map<String, String> _esTranslations = {
   'sectionSafety': 'Seguridad',
   'sectionPracticalTips': 'Consejos Prácticos',
   'sectionNutrition': 'Nutrición',
+
+  // Foods screen filters
+  'babyAge': 'Edad del bebé',
+  'categoryLabel': 'Categoría',
+  'allFoods': 'Todos',
+  'allergenTag': 'Alérgeno',
+
+  // PDF Export labels
+  'pdfPage': 'Página',
+  'pdfSummary': 'Resumen',
+  'pdfReactionsCount': 'Reacciones\nRegistradas',
+  'pdfFoodsIntroduced': 'Alimentos Introducidos',
+  'pdfTimes': 'Veces',
+  'pdfLastDate': 'Última Fecha',
+  'pdfReactionsTitle': 'Reacciones Registradas',
+  'pdfRecentRecords': 'Registros Recientes',
+
+  // Settings
+  'settings': 'Configuración',
+  'settingsGeneral': 'General',
+  'settingsSupport': 'Soporte',
+  'settingsLegal': 'Legal',
+  'language': 'Idioma',
+  'selectLanguage': 'Seleccionar Idioma',
+  'languageInfo': 'Cambiar Idioma',
+  'languageInfoMessage': 'El idioma de la app sigue la configuración de tu dispositivo. Cámbialo en Configuración del sistema.',
+  'notifications': 'Notificaciones',
+  'notificationsSubtitle': 'Recordatorios de comidas',
+  'notificationsEnabled': 'Activadas',
+  'notificationsDisabled': 'Desactivadas',
+  'rateApp': 'Calificar App',
+  'rateAppSubtitle': '¡Tu calificación nos ayuda mucho!',
+  'shareApp': 'Compartir App',
+  'shareAppSubtitle': 'Recomienda a otros padres',
+  'shareAppText': '¡Estoy usando BLW Baby para seguir la introducción alimentaria de mi bebé! Descárgala también: https://apps.apple.com/app/id6758321287',
+  'feedback': 'Comentarios',
+  'feedbackSubtitle': 'Envía sugerencias o problemas',
+  'privacyPolicy': 'Política de Privacidad',
+  'termsOfService': 'Términos de Servicio',
+  'version': 'Versión',
+  'madeWithLove': 'Hecho con ❤️ por',
+
+  // Notifications
+  'mealReminderTitle': '¡Hora de Comer!',
+  'mealReminderBody': 'No olvides registrar la comida de tu bebé hoy.',
+  'breakfastReminder': 'Recordatorio del Desayuno',
+  'lunchReminder': 'Recordatorio del Almuerzo',
+  'dinnerReminder': 'Recordatorio de la Cena',
+  'notificationTime': 'Hora',
+  'enableNotifications': 'Activar Notificaciones',
+
+  // Recipes age format
+  'ageMonthsPlus': '{months}+ meses',
+
+  // Medical citations / Sources
+  'sourcesTitle': 'Fuentes y Referencias',
+  'sourcesDisclaimer': 'La información en esta aplicación se basa en directrices de organizaciones de salud reconocidas internacionalmente. Esta app no sustituye el consejo médico profesional. Siempre consulta al pediatra de tu bebé.',
+  'sourcesBasedOn': 'Contenido basado en:',
+  'sourceWHO': 'Organización Mundial de la Salud (OMS) — Alimentación Complementaria',
+  'sourceAAP': 'Academia Americana de Pediatría (AAP) — Starting Solid Foods',
+  'sourceSBP': 'Sociedad Brasileña de Pediatría (SBP) — Guía de Alimentación Complementaria',
+  'sourceENFAM': 'ENFAM/Ministerio de Salud de Brasil — Estrategia Nacional de Alimentación Complementaria Saludable',
+  'sourceNHS': 'NHS (Reino Unido) — Guías de Baby-Led Weaning',
+  'viewSource': 'Ver fuente',
+  'sourceLabel': 'Fuente',
 };

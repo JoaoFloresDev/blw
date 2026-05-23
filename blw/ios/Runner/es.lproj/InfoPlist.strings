@@ -1,5 +1,5 @@
 /* Spanish - Permission descriptions */
-"NSCameraUsageDescription" = "Esta app necesita acceso a la cámara para tomar fotos de las comidas de tu bebé.";
-"NSPhotoLibraryAddUsageDescription" = "Esta app necesita permiso para guardar fotos en tu galería.";
-"NSPhotoLibraryUsageDescription" = "Esta app necesita acceso a la galería para agregar fotos de las comidas de tu bebé.";
+"NSCameraUsageDescription" = "BLW Baby usa tu cámara para capturar fotos de las comidas de tu bebé durante la introducción alimentaria. Por ejemplo, puedes tomar una foto de tu bebé probando aguacate por primera vez para guardarla en su diario alimentario y seguir su progreso.";
+"NSPhotoLibraryAddUsageDescription" = "BLW Baby guarda fotos de las comidas en tu Biblioteca de Fotos para que puedas acceder a ellas fuera de la app. Por ejemplo, después de tomar una foto de tu bebé comiendo, se guardará en tu galería para compartir fácilmente con la familia.";
+"NSPhotoLibraryUsageDescription" = "BLW Baby accede a tu Biblioteca de Fotos para permitirte seleccionar fotos existentes para el diario alimentario de tu bebé. Por ejemplo, puedes agregar una foto que ya tomaste de tu bebé probando nuevos alimentos a sus registros de comidas.";
 "CFBundleDisplayName" = "BLW Baby";
