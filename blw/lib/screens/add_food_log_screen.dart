@@ -12,7 +12,7 @@ import '../providers/food_log_provider.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/photo_service.dart';
-import '../services/rating_gate.dart';
+import '../services/review_prompt.dart';
 import '../widgets/celebration_overlay.dart';
 import '../widgets/paywall_view.dart';
 import '../widgets/food_icon.dart';
@@ -1008,6 +1008,10 @@ class _AddFoodLogScreenState extends State<AddFoodLogScreen> {
   }
 
   void _showCelebration(String foodName, String foodIcon) {
+    // A reaction or a rejected food is an anxious moment, not a rating moment.
+    final isPositiveMoment = _selectedReaction == Reaction.none &&
+        _selectedAcceptance != Acceptance.disliked &&
+        _selectedAcceptance != Acceptance.refused;
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
@@ -1021,9 +1025,13 @@ class _AddFoodLogScreenState extends State<AddFoodLogScreen> {
           onDismiss: () {
             Navigator.of(context).pop();
             Navigator.of(this.context).pop();
-            // Aha moment: baby tried a brand-new food. The gate itself only
-            // shows from the 2nd new food on (minPositiveEvents).
-            RatingGate.instance.recordPositiveEvent(trigger: 'food_celebration');
+            // Aha-moment: the baby tried a brand-new food and the parent saw
+            // it celebrated. Counted only after the celebration and the log
+            // screen are closed; ReviewPrompt applies the throttle and waits
+            // for the diary to settle before asking.
+            if (isPositiveMoment) {
+              ReviewPrompt.instance.recordPositiveEvent(trigger: 'food_celebration');
+            }
           },
         );
       },

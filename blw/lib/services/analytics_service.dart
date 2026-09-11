@@ -113,26 +113,10 @@ class AnalyticsService {
 
   static Future<void> galleryPhotoAdded() => _log('gallery_photo_added');
 
+  /// The native review prompt was requested (ReviewPrompt.onEvent). Whether
+  /// iOS actually drew it is not observable.
   static Future<void> reviewPromptRequested(String trigger) =>
       _log('review_prompt_requested', {'trigger': trigger});
-
-  /// Rating gate funnel. Cada evento tem método próprio: nome passado como variável
-  /// some da análise estática e some do verificador de instrumentação do lab.
-  static Future<void> ratingGateShown(String trigger) =>
-      _log('rating_gate_shown', {'trigger': trigger});
-
-  static Future<void> ratingGateDismissed(String trigger) =>
-      _log('rating_gate_dismissed', {'trigger': trigger});
-
-  static Future<void> ratingGateYes(String trigger) =>
-      _log('rating_gate_yes', {'trigger': trigger});
-
-  static Future<void> ratingGateNo(String trigger) =>
-      _log('rating_gate_no', {'trigger': trigger});
-
-  static Future<void> ratingGateFeedback(String trigger, String text) =>
-      _log('rating_gate_feedback',
-          {'trigger': trigger, 'text': text.length > 90 ? text.substring(0, 90) : text});
 
   // MARK: - Navigation & secondary actions
 

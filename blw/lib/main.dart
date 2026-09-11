@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'app_navigator.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'providers/food_log_provider.dart';
@@ -11,7 +13,7 @@ import 'providers/premium_provider.dart';
 import 'services/analytics_service.dart';
 import 'services/storage_service.dart';
 import 'services/app_opens_service.dart';
-import 'services/rating_gate.dart';
+import 'services/review_prompt.dart';
 import 'screens/foods_screen.dart';
 import 'screens/food_log_screen.dart';
 import 'screens/gallery_screen.dart';
@@ -26,6 +28,8 @@ void main() async {
     // Analytics must never block app startup (e.g. offline first launch).
   }
 
+  await _configureReviewPrompt();
+
   // Lock orientation to portrait only
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -39,6 +43,30 @@ void main() async {
     ),
   );
   runApp(const MyApp());
+}
+
+/// Wires the native review prompt to analytics, and carries over the
+/// launch-era "review already requested" flag (a bool with no timestamp) as a
+/// request made now — the reading the old gate gave it — so those users are
+/// not asked again right after updating.
+Future<void> _configureReviewPrompt() async {
+  ReviewPrompt.instance.onEvent = (name, params) {
+    if (name == 'review_prompt_requested') {
+      AnalyticsService.reviewPromptRequested('${params['trigger']}');
+    }
+  };
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool('review_requested') ?? false) {
+      if (prefs.getInt('gate.lastShownMs') == null) {
+        await prefs.setInt(
+            'gate.lastShownMs', DateTime.now().millisecondsSinceEpoch);
+      }
+      await prefs.remove('review_requested');
+    }
+  } catch (_) {
+    // Review bookkeeping must never block app startup.
+  }
 }
 
 // App Colors - Elegant iOS palette
@@ -66,7 +94,7 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'BLW App',
-        navigatorKey: RatingGate.navigatorKey,
+        navigatorKey: AppNavigator.key,
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.light, // Force light mode only
         builder: (context, child) {
@@ -300,8 +328,9 @@ class _AppWrapperState extends State<AppWrapper> {
       _isLoading = false;
     });
 
-    // Review is only requested at the aha moment (first food logged) —
-    // never on launch, which interrupted users over an empty diary.
+    // Review is only requested at the aha moment (a new food celebrated, via
+    // ReviewPrompt) — never on launch, which interrupted users over an empty
+    // diary.
   }
 
   void _onOnboardingComplete() {
