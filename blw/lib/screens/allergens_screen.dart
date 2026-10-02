@@ -7,6 +7,7 @@ import '../data/foods_data.dart';
 import '../models/food.dart';
 import 'food_detail_screen.dart';
 import '../widgets/food_icon.dart';
+import '../services/screen_view_observer.dart';
 
 class AllergensScreen extends StatelessWidget {
   const AllergensScreen({super.key});
@@ -188,7 +189,10 @@ class AllergensScreen extends StatelessWidget {
       child: InkWell(
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => FoodDetailScreen(food: food)),
+          MaterialPageRoute(
+            settings: const RouteSettings(name: ScreenNames.foodDetail),
+            builder: (_) => FoodDetailScreen(food: food),
+          ),
         ),
         borderRadius: BorderRadius.circular(12),
         child: Padding(

@@ -5,6 +5,7 @@ import '../main.dart';
 import '../services/analytics_service.dart';
 import '../services/storage_service.dart';
 import '../widgets/paywall_view.dart';
+import '../services/screen_view_observer.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onComplete;
@@ -52,8 +53,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// deceleration (Cupertino's linearToEaseOut) and a soft parallax on the
   /// screen underneath — but without the Cupertino edge shadow, which reads
   /// as a dark band between two identical green screens.
-  static Route<T> _slideRoute<T>(WidgetBuilder builder) {
+  static Route<T> _slideRoute<T>(WidgetBuilder builder, {String? name}) {
     return PageRouteBuilder<T>(
+      // Named so the screen_view observer can report it.
+      settings: RouteSettings(name: name),
       // Non-opaque so the widgets BENEATH stay mounted while this route is on
       // top — the pre-warmed home under the paywall depends on it (an opaque
       // route lets the framework unmount everything underneath).
@@ -90,6 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _openPaywall() {
     Navigator.of(context).push(
       _slideRoute(
+        name: ScreenNames.paywall,
         (routeContext) => Scaffold(
           backgroundColor: const Color(0xFF1B9A43),
           body: PaywallView(
@@ -125,7 +129,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // Push FIRST so the transition starts on the tap frame; bookkeeping
     // (analytics + prefs write) runs right after, off the critical path.
     Navigator.of(routeContext).pushAndRemoveUntil(
-      _slideRoute((_) => const MainTabScreen()),
+      _slideRoute((_) => const MainTabScreen(), name: ScreenNames.tabHost),
       (route) => false,
     );
     AnalyticsService.onboardingCompleted();

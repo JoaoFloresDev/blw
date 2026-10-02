@@ -11,6 +11,7 @@ import 'l10n/app_localizations.dart';
 import 'providers/food_log_provider.dart';
 import 'providers/premium_provider.dart';
 import 'services/analytics_service.dart';
+import 'services/screen_view_observer.dart';
 import 'services/storage_service.dart';
 import 'services/app_opens_service.dart';
 import 'services/review_prompt.dart';
@@ -95,6 +96,9 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'BLW App',
         navigatorKey: AppNavigator.key,
+        // Single screen_view emitter: every product screen is pushed with a
+        // stable route name (ScreenNames) and this observer logs it.
+        navigatorObservers: [ScreenViewObserver()],
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.light, // Force light mode only
         builder: (context, child) {
@@ -366,7 +370,34 @@ class MainTabScreen extends StatefulWidget {
 }
 
 class _MainTabScreenState extends State<MainTabScreen> {
+  /// Tab index -> screen_name. Same strings the tab_viewed param uses, so the
+  /// two events stay comparable.
+  static const List<String> _tabScreens = [
+    ScreenNames.diary,
+    ScreenNames.foods,
+    ScreenNames.gallery,
+  ];
+
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // The tabs are an IndexedStack, so the navigator never sees a tab change:
+    // the first tab is reported here and every switch below. The onboarding
+    // paywall pre-warms these tabs underneath itself, so this can run while
+    // another route is on top — then the tab is only remembered, and the pop
+    // that reveals it logs the screen.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final name = _tabScreens[_selectedIndex];
+      if (ModalRoute.of(context)?.isCurrent ?? true) {
+        ScreenViewObserver.tabBecameVisible(name);
+      } else {
+        ScreenViewObserver.setVisibleTab(name);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -420,7 +451,8 @@ class _MainTabScreenState extends State<MainTabScreen> {
     return GestureDetector(
       onTap: () {
         if (index != _selectedIndex) {
-          AnalyticsService.tabViewed(const ['diary', 'foods', 'gallery'][index]);
+          AnalyticsService.tabViewed(_tabScreens[index]);
+          ScreenViewObserver.tabBecameVisible(_tabScreens[index]);
         }
         setState(() => _selectedIndex = index);
       },

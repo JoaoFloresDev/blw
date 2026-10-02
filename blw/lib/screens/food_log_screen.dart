@@ -11,6 +11,7 @@ import '../models/food.dart';
 import '../data/foods_data.dart';
 import '../services/pdf_service.dart';
 import '../services/analytics_service.dart';
+import '../services/screen_view_observer.dart';
 import '../widgets/paywall_view.dart';
 import 'add_food_log_screen.dart';
 import 'food_log_detail_screen.dart';
@@ -103,7 +104,10 @@ class FoodLogScreen extends StatelessWidget {
               onPressed: () => Navigator.push(
                 context,
                 CupertinoPageRoute(
-                    builder: (_) => const AddFoodLogScreen()),
+                  settings: const RouteSettings(name: ScreenNames.addFoodLog),
+                  builder: (_) =>
+                      const AddFoodLogScreen(source: ScreenNames.diary),
+                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -160,6 +164,8 @@ class FoodLogScreen extends StatelessWidget {
                                   source: 'pdf_export',
                                   onUnlocked: () {
                                     AnalyticsService.pdfExported();
+                                    AnalyticsService.featureUsed('pdf_export',
+                                        source: ScreenNames.diary);
                                     _exportPdf(context, provider, l10n);
                                   },
                                 ),
@@ -332,7 +338,10 @@ class FoodLogScreen extends StatelessWidget {
       padding: EdgeInsets.zero,
       onPressed: () => Navigator.push(
         context,
-        CupertinoPageRoute(builder: (_) => FoodDetailScreen(food: food)),
+        CupertinoPageRoute(
+          settings: const RouteSettings(name: ScreenNames.foodDetail),
+          builder: (_) => FoodDetailScreen(food: food),
+        ),
       ),
       child: Container(
         width: double.infinity,
@@ -626,6 +635,7 @@ class FoodLogScreen extends StatelessWidget {
             Navigator.push(
               context,
               CupertinoPageRoute(
+                settings: const RouteSettings(name: ScreenNames.foodLogDetail),
                 builder: (_) => FoodLogDetailScreen(log: log),
               ),
             );

@@ -7,6 +7,7 @@ import '../data/recipes_data.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
 import '../widgets/paywall_view.dart';
+import '../services/screen_view_observer.dart';
 
 class RecipesScreen extends StatefulWidget {
   const RecipesScreen({super.key});
@@ -181,6 +182,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
         Navigator.push(
           context,
           CupertinoPageRoute(
+            settings: const RouteSettings(name: ScreenNames.recipeDetail),
             builder: (_) => RecipeDetailScreen(recipe: recipe),
           ),
         );

@@ -16,15 +16,20 @@ import '../services/review_prompt.dart';
 import '../widgets/celebration_overlay.dart';
 import '../widgets/paywall_view.dart';
 import '../widgets/food_icon.dart';
+import '../services/screen_view_observer.dart';
 
 class AddFoodLogScreen extends StatefulWidget {
   final Food? preselectedFood;
   final String? initialPhotoPath;
 
+  /// Screen this log was started from — the `source` of feature_used.
+  final String source;
+
   const AddFoodLogScreen({
     super.key,
     this.preselectedFood,
     this.initialPhotoPath,
+    this.source = ScreenNames.diary,
   });
 
   @override
@@ -986,6 +991,7 @@ class _AddFoodLogScreenState extends State<AddFoodLogScreen> {
     final isFirstTime = await context.read<FoodLogProvider>().addLog(log);
     AnalyticsService.foodLogSaved(
         firstTime: isFirstTime, photoCount: _photoPaths.length);
+    AnalyticsService.featureUsed('food_log', source: widget.source);
 
     if (!mounted) return;
 

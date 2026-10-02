@@ -1,0 +1,3 @@
+{"waivers": [{"event": "post_purchase_shown",
+  "reason": "App Flutter sem tela pós-compra (PaywallKit é só Swift): o paywall se fecha sozinho quando a compra chega. Não se loga evento de tela inexistente. Tela pós-compra entra na próxima versão.",
+  "approved_by": "João", "date": "2026-10-02", "expires": "2026-11-30"}]}

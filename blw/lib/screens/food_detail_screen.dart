@@ -7,6 +7,7 @@ import '../models/food.dart';
 import '../data/recipes_data.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
+import '../services/screen_view_observer.dart';
 import '../widgets/paywall_view.dart';
 import 'add_food_log_screen.dart';
 import '../widgets/food_icon.dart';
@@ -710,7 +711,11 @@ class FoodDetailScreen extends StatelessWidget {
           onPressed: () => Navigator.push(
             context,
             CupertinoPageRoute(
-              builder: (_) => AddFoodLogScreen(preselectedFood: food),
+              settings: const RouteSettings(name: ScreenNames.addFoodLog),
+              builder: (_) => AddFoodLogScreen(
+                preselectedFood: food,
+                source: ScreenNames.foodDetail,
+              ),
             ),
           ),
           child: Row(

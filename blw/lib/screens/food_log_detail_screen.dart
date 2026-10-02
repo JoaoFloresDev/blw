@@ -11,6 +11,7 @@ import '../services/analytics_service.dart';
 import 'add_food_log_screen.dart';
 import 'photo_viewer_screen.dart';
 import '../widgets/food_icon.dart';
+import '../services/screen_view_observer.dart';
 
 // Helper to create PhotoItem list from log
 List<PhotoItem> _createPhotoItems(FoodLog log, String displayName) {
@@ -265,6 +266,8 @@ class FoodLogDetailScreen extends StatelessWidget {
                                 Navigator.push(
                                   context,
                                   CupertinoPageRoute(
+                                    settings: const RouteSettings(
+                                        name: ScreenNames.photoViewer),
                                     builder: (_) => PhotoViewerScreen(
                                       photos: _createPhotoItems(log, displayName),
                                       initialIndex: index,
@@ -376,8 +379,10 @@ class FoodLogDetailScreen extends StatelessWidget {
     Navigator.push(
       context,
       CupertinoPageRoute(
+        settings: const RouteSettings(name: ScreenNames.addFoodLog),
         builder: (_) => AddFoodLogScreen(
           preselectedFood: getFoodById(log.foodId),
+          source: ScreenNames.foodLogDetail,
         ),
       ),
     );

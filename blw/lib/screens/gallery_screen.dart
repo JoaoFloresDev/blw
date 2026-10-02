@@ -12,6 +12,7 @@ import '../services/photo_service.dart';
 import '../services/analytics_service.dart';
 import 'add_food_log_screen.dart';
 import 'photo_viewer_screen.dart';
+import '../services/screen_view_observer.dart';
 
 class GalleryScreen extends StatelessWidget {
   const GalleryScreen({super.key});
@@ -168,6 +169,8 @@ class GalleryScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(dialogContext);
               AnalyticsService.galleryPhotoAdded();
+              AnalyticsService.featureUsed('gallery_photo',
+                  source: ScreenNames.gallery);
               context.read<FoodLogProvider>().addGalleryPhoto(path);
             },
             child: Text(l10n.logMealPromptNo),
@@ -179,7 +182,11 @@ class GalleryScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 CupertinoPageRoute(
-                  builder: (_) => AddFoodLogScreen(initialPhotoPath: path),
+                  settings: const RouteSettings(name: ScreenNames.addFoodLog),
+                  builder: (_) => AddFoodLogScreen(
+                    initialPhotoPath: path,
+                    source: ScreenNames.gallery,
+                  ),
                 ),
               );
             },
@@ -278,6 +285,7 @@ class GalleryScreen extends StatelessWidget {
         Navigator.push(
           context,
           CupertinoPageRoute(
+            settings: const RouteSettings(name: ScreenNames.photoViewer),
             builder: (_) => PhotoViewerScreen(
               photos: allPhotos,
               initialIndex: index,

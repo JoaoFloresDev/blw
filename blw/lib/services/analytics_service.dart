@@ -101,9 +101,17 @@ class AnalyticsService {
     await _log('core_action', {'kind': kind, 'first': '$first', ...?extra});
   }
 
-  /// Feature adoption, comparable across every app in the lab.
-  static Future<void> featureUsed(String name, {required String source}) =>
-      _log('feature_used', {'name': name, 'source': source});
+  static final Set<String> _featuresUsedThisSession = <String>{};
+
+  /// Feature adoption, comparable across every app in the lab. Only the FIRST
+  /// use of each feature per session is logged (taxonomy 2.3) — the app's own
+  /// events (food_log_saved, pdf_exported, recipes_opened...) keep counting
+  /// every occurrence, so nothing is lost by de-duplicating here. The session
+  /// is the app process: a cold start reports the feature again.
+  static Future<void> featureUsed(String name, {required String source}) async {
+    if (!_featuresUsedThisSession.add(name)) return;
+    await _log('feature_used', {'name': name, 'source': source});
+  }
 
   static Future<void> recipesOpened() => _log('recipes_opened');
 

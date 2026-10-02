@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
+import '../services/screen_view_observer.dart';
 
 // MARK: - Public helpers
 
@@ -18,6 +19,7 @@ import '../services/analytics_service.dart';
 Future<bool> showPaywall(BuildContext context, {String source = 'unknown'}) async {
   await Navigator.of(context, rootNavigator: true).push(
     CupertinoPageRoute(
+      settings: const RouteSettings(name: ScreenNames.paywall),
       fullscreenDialog: true,
       builder: (_) => _PaywallPage(source: source),
     ),

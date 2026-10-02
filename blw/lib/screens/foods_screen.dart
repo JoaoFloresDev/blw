@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 import '../services/analytics_service.dart';
+import '../services/screen_view_observer.dart';
 import '../main.dart';
 import '../models/food.dart';
 import '../data/foods_data.dart';
@@ -116,10 +117,15 @@ class _FoodsScreenState extends State<FoodsScreen> {
                           // recipes beyond the free set gate inside.
                           onPressed: () {
                             AnalyticsService.recipesOpened();
+                            AnalyticsService.featureUsed('recipes',
+                                source: ScreenNames.foods);
                             Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                  builder: (_) => const RecipesScreen()),
+                                settings: const RouteSettings(
+                                    name: ScreenNames.recipes),
+                                builder: (_) => const RecipesScreen(),
+                              ),
                             );
                           },
                           child: Stack(
@@ -154,10 +160,15 @@ class _FoodsScreenState extends State<FoodsScreen> {
                           padding: EdgeInsets.zero,
                           onPressed: () {
                             AnalyticsService.allergensOpened();
+                            AnalyticsService.featureUsed('allergens',
+                                source: ScreenNames.foods);
                             Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                  builder: (_) => const AllergensScreen()),
+                                settings: const RouteSettings(
+                                    name: ScreenNames.allergens),
+                                builder: (_) => const AllergensScreen(),
+                              ),
                             );
                           },
                           child: Container(
@@ -186,10 +197,15 @@ class _FoodsScreenState extends State<FoodsScreen> {
                           padding: EdgeInsets.zero,
                           onPressed: () {
                             AnalyticsService.tipsOpened();
+                            AnalyticsService.featureUsed('tips',
+                                source: ScreenNames.foods);
                             Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                  builder: (_) => const TipsScreen()),
+                                settings:
+                                    const RouteSettings(name: ScreenNames.tips),
+                                builder: (_) => const TipsScreen(),
+                              ),
                             );
                           },
                           child: Container(
@@ -498,7 +514,10 @@ class _FoodsScreenState extends State<FoodsScreen> {
             AnalyticsService.foodViewed(food.id);
             Navigator.push(
               context,
-              CupertinoPageRoute(builder: (_) => FoodDetailScreen(food: food)),
+              CupertinoPageRoute(
+                settings: const RouteSettings(name: ScreenNames.foodDetail),
+                builder: (_) => FoodDetailScreen(food: food),
+              ),
             );
           },
           child: Padding(
