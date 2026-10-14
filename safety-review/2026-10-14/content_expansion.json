@@ -1,0 +1,3246 @@
+{
+ "meta": {
+  "date": "2026-10-14",
+  "app": "BLW Baby Led Weaning Tracker (Flutter) - Apps/intermediate/blw/blw",
+  "purpose": "New content proposal: recipes, guidance blocks, UI placement and foods. PROPOSAL ONLY - no app code was edited.",
+  "does_not_duplicate": [
+   "audit_recipes.json (fixes to the 39 existing recipes, allergen codes, global recipe safety card)",
+   "audit_tips_safety.json (readiness, gag vs choke, safe setup, shapes by age, never-before list, allergen intro, disclaimer, text fixes of the existing 13 tips cards)",
+   "audit_fruits_vegetables.json / audit_proteins_grains_dairy.json (per-food choking_risk + safety_note; new foods uva_passa, azeitona, jabuticaba, roma, aipo, mel, salsicha, pipoca, biscoito_arroz, bebidas_vegetais)"
+  ],
+  "existing_recipes_skipped_as_duplicates": [
+   "panqueca_banana (banana + aveia + ovo) - already exists, so 'panqueca de banana e aveia' was NOT re-proposed",
+   "omelete_legumes, ovo_mexido - 'omelete bem cozida' exists; proposed a baked fritada instead",
+   "carne_moida (carne moída com abóbora), lentilha_cremosa_arroz, cuscuz_frango, salmao_assado_batata_doce, iogurte_grego_frutas / frutas_iogurte, bolinho_arroz_feijao, polenta_palitos - not repeated"
+  ],
+  "recipe_model_mapping": {
+   "dart_class": "Recipe {id, name, icon, category, ageMonths, prepTimeMinutes, ingredients, instructions, tip, isAllergen}",
+   "how_to_paste": "Each recipe below has the shared fields (id, icon, category, ageMonths, prepTimeMinutes, isAllergen) and per-language fields as {pt, en, es}. Build one Recipe(...) per language and APPEND it at the END of _recipesPtBR / _recipesEnUS / _recipesEsES with the same id. Appending keeps freeRecipeIds() unchanged (it takes the first 2 per category in data order), so all 25 new recipes land behind the paywall unless the owner decides otherwise.",
+   "extra_fields_not_in_model_yet": "allergens (List<String>, codes egg|milk|peanut|tree_nut|fish|shellfish|wheat|soy|sesame - same codes audit_recipes.json proposes to replace isAllergen) and safety_note {pt,en,es} (one line, null when not needed). If the implementer has not added these fields yet, isAllergen = allergens.isNotEmpty and safety_note can be appended to tip.",
+   "food_detail_matching": "food_detail_screen.dart links foods to recipes by substring of the PT ingredients, so PT ingredient lines keep the app's food names (feijão, arroz, frango, mandioquinha, tilápia, fígado, batata-doce, ovo, abobrinha, banana, aveia, milho, carne, mandioca, cenoura, ...)."
+  },
+  "global_recipe_rules_applied": [
+   "No salt, sugar or honey in any recipe; the baby's portion is set aside before the family's food is salted.",
+   "Eggs always cooked until white and yolk are fully firm.",
+   "Only low-mercury fish (tilápia, pescada/merluza, sardinha) with every bone checked.",
+   "Shapes: finger-length strips or mashed at 6-8 months; soft pea/chickpea-size pieces from 9 months.",
+   "Squish test: every finger food must squash between thumb and index finger.",
+   "Cow's milk only as an ingredient (allowed in preparations from 6 months per Guia 2019), never as the drink."
+  ]
+ },
+ "sources": {
+  "guia2019": {
+   "title": "Ministério da Saúde. Guia Alimentar para Crianças Brasileiras Menores de 2 Anos (2019), versão completa",
+   "url": "http://189.28.128.100/dab/docs/portaldab/publicacoes/guia_da_crianca_2019.pdf",
+   "pages_used": "p.69-75 ultraprocessados e rótulo; p.83 açaí; p.84 fruta x suco; p.87-88 café/chá e 'parece leite mas não é'; p.97-98 telas e atitudes; p.108 fezes e intestino; p.114-127 alimentação por idade (refeições, quantidades, sinais de fome/saciedade); p.139-140/156 água; p.144 composto lácteo; p.148-155 criança com fórmula ou leite de vaca; p.169 tempo de armazenamento; p.187 sobras e restos; p.192-194 creche; p.197-201 criança que não quer comer e criança doente"
+  },
+  "guia2019_resumido": {
+   "title": "Guia Alimentar para Crianças Brasileiras Menores de 2 Anos - versão resumida",
+   "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_versao_resumida.pdf"
+  },
+  "who2023": {
+   "title": "WHO Guideline for complementary feeding of infants and young children 6-23 months of age (2023)",
+   "url": "https://www.who.int/publications/i/item/9789240081864"
+  },
+  "cdc_hunger_full": {
+   "title": "CDC - Signs Your Child Is Hungry or Full",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/mealtime/signs-your-child-is-hungry-or-full.html"
+  },
+  "aap_drinks": {
+   "title": "AAP/HealthyChildren - Recommended Drinks for Children Ages 0-5 (water 6-12m 0.5-1 cup/day; 12-24m 1-4 cups; whole milk 12-24m ~2 cups; no juice <12m)",
+   "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx"
+  },
+  "aap_starting_solids": {
+   "title": "AAP/HealthyChildren - Starting Solid Foods",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+  },
+  "aap_constipation": {
+   "title": "AAP/HealthyChildren - Infant Constipation",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Infant-Constipation.aspx"
+  },
+  "aap_vitamin_d": {
+   "title": "AAP/HealthyChildren - Vitamin D On the Double (400 IU/day <12m, 600 IU after)",
+   "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Vitamin-D-On-the-Double.aspx"
+  },
+  "sbp_ferro_2021": {
+   "title": "SBP - Consenso sobre Anemia Ferropriva, atualização destaques 2021 (Quadros 1 e 2: 1 mg/kg/dia de ferro elementar de 180 dias a 24 meses sem fator de risco; a partir de 90 dias com fator de risco)",
+   "url": "https://www.sbp.com.br/fileadmin/user_upload/23172c-Diretrizes-Consenso_sobre_Anemia_Ferropriva.pdf"
+  },
+  "sbp_vitamina_d": {
+   "title": "SBP Departamento de Nutrologia - Deficiência de vitamina D em crianças e adolescentes (400 UI/dia da 1ª semana aos 12 meses; 600 UI/dia de 12 a 24 meses)",
+   "url": "https://www.sbp.com.br/fileadmin/user_upload/2015/02/vitamina_d_dcnutrologia2014-2.pdf"
+  },
+  "nhs_storing": {
+   "title": "NHS Start for Life - Storing and reheating food",
+   "url": "https://www.nhs.uk/start-for-life/baby/weaning/safe-weaning/storing-and-reheating-food/"
+  },
+  "nhs_avoid": {
+   "title": "NHS - Foods to avoid giving babies and young children",
+   "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+  },
+  "fda_fish": {
+   "title": "FDA/EPA - Advice about Eating Fish (Best Choices: tilapia, salmon, sardine, hake, whiting, cod, pollock; ~1 oz per serving at 1-3 y)",
+   "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+  },
+  "satter_dor": {
+   "title": "Ellyn Satter Institute - Division of Responsibility in Feeding",
+   "url": "https://www.ellynsatterinstitute.org/how-to-feed/the-division-of-responsibility-in-feeding/"
+  },
+  "sp_chagas_oral": {
+   "title": "Prefeitura de São Paulo - Doença de Chagas: transmissão oral",
+   "url": "https://prefeitura.sp.gov.br/documents/d/saude/doenca-de-chagas-transmissao-oral-pdf"
+  },
+  "ss_egg": {
+   "title": "Solid Starts - Egg",
+   "url": "https://solidstarts.com/foods/egg/"
+  },
+  "ss_corn": {
+   "title": "Solid Starts - Corn",
+   "url": "https://solidstarts.com/foods/corn/"
+  },
+  "ss_chicken": {
+   "title": "Solid Starts - Chicken",
+   "url": "https://solidstarts.com/foods/chicken/"
+  },
+  "ss_chicken_liver": {
+   "title": "Solid Starts - Chicken liver",
+   "url": "https://solidstarts.com/foods/chicken-liver/"
+  },
+  "ss_beef_liver": {
+   "title": "Solid Starts - Beef liver (no more than 1 tsp per serving, 1-2 times/week)",
+   "url": "https://solidstarts.com/foods/beef-liver/"
+  },
+  "ss_tilapia": {
+   "title": "Solid Starts - Tilapia",
+   "url": "https://solidstarts.com/foods/tilapia/"
+  },
+  "ss_hake": {
+   "title": "Solid Starts - Hake",
+   "url": "https://solidstarts.com/foods/hake/"
+  },
+  "ss_sardines": {
+   "title": "Solid Starts - Sardines",
+   "url": "https://solidstarts.com/foods/sardines/"
+  },
+  "ss_cassava": {
+   "title": "Solid Starts - Cassava",
+   "url": "https://solidstarts.com/foods/cassava/"
+  },
+  "ss_black_beans": {
+   "title": "Solid Starts - Black beans",
+   "url": "https://solidstarts.com/foods/black-beans/"
+  },
+  "ss_chickpea": {
+   "title": "Solid Starts - Chickpea",
+   "url": "https://solidstarts.com/foods/chickpea/"
+  },
+  "ss_pumpkin": {
+   "title": "Solid Starts - Pumpkin",
+   "url": "https://solidstarts.com/foods/pumpkin/"
+  },
+  "ss_yogurt": {
+   "title": "Solid Starts - Yogurt",
+   "url": "https://solidstarts.com/foods/yogurt/"
+  },
+  "ss_bread": {
+   "title": "Solid Starts - Bread (soft bread clumps; toast and cut in strips)",
+   "url": "https://solidstarts.com/foods/bread/"
+  },
+  "ss_crackers": {
+   "title": "Solid Starts - Crackers (soft styles from 12m; hard ones ~24m)",
+   "url": "https://solidstarts.com/foods/crackers/"
+  },
+  "ss_lettuce": {
+   "title": "Solid Starts - Lettuce (small shreds can be aspirated)",
+   "url": "https://solidstarts.com/foods/lettuce/"
+  },
+  "ss_parsley": {
+   "title": "Solid Starts - Parsley",
+   "url": "https://solidstarts.com/foods/parsley/"
+  },
+  "ss_acai": {
+   "title": "Solid Starts - Açaí",
+   "url": "https://solidstarts.com/foods/acai/"
+  },
+  "ss_juice": {
+   "title": "Solid Starts - Juice (avoid <12m; max 120 ml/day after)",
+   "url": "https://solidstarts.com/foods/juice/"
+  },
+  "ss_coffee": {
+   "title": "Solid Starts - Coffee",
+   "url": "https://solidstarts.com/foods/coffee/"
+  },
+  "ss_tea": {
+   "title": "Solid Starts - Tea",
+   "url": "https://solidstarts.com/foods/tea/"
+  },
+  "cdc_choking": {
+   "title": "CDC - Choking Hazards (uncut grapes/berries, whole beans, hot dogs, crackers with seeds, popcorn...)",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+  }
+ },
+ "recipes": [
+  {
+   "id": "feijao_arroz_amassadinho",
+   "icon": "🍚",
+   "category": "lunch",
+   "ageMonths": 6,
+   "prepTimeMinutes": 20,
+   "isAllergen": false,
+   "name": {
+    "pt": "Arroz e Feijão Amassadinhos",
+    "en": "Mashed Rice and Beans",
+    "es": "Arroz y Alubias Aplastados"
+   },
+   "ingredients": {
+    "pt": [
+     "2 colheres de sopa de arroz cozido sem sal",
+     "2 colheres de sopa de feijão cozido sem sal, com um pouco do caldo",
+     "Alho, cebola e folha de louro para cozinhar o feijão",
+     "1 colher de chá de azeite"
+    ],
+    "en": [
+     "2 tablespoons cooked rice, no salt",
+     "2 tablespoons cooked beans, no salt, with some cooking liquid",
+     "Garlic, onion and a bay leaf to cook the beans",
+     "1 teaspoon olive oil"
+    ],
+    "es": [
+     "2 cucharadas de arroz cocido sin sal",
+     "2 cucharadas de alubias cocidas sin sal, con un poco de su caldo",
+     "Ajo, cebolla y una hoja de laurel para cocer las alubias",
+     "1 cucharadita de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Cozinhe o feijão com alho, cebola e louro e separe a porção do bebê antes de pôr sal na panela da família",
+     "Amasse os grãos com um garfo até romper todas as cascas, juntando um pouco do caldo",
+     "Amasse o arroz junto ou deixe ao lado, bem úmido",
+     "Para o bebê pegar com a mão, aperte a mistura em bolinhas alongadas, do tamanho de um dedo",
+     "Regue com o azeite e sirva morno"
+    ],
+    "en": [
+     "Cook the beans with garlic, onion and bay leaf and set aside baby's portion before salting the family pot",
+     "Mash the beans with a fork until every skin is broken, adding a little cooking liquid",
+     "Mash the rice in or keep it on the side, nice and moist",
+     "For self-feeding, squeeze the mixture into finger-length logs",
+     "Drizzle with olive oil and serve warm"
+    ],
+    "es": [
+     "Cuece las alubias con ajo, cebolla y laurel y separa la ración del bebé antes de salar la olla de la familia",
+     "Aplasta los granos con un tenedor hasta romper todas las pieles, añadiendo un poco de caldo",
+     "Aplasta el arroz junto o déjalo al lado, bien húmedo",
+     "Para que lo coja con la mano, aprieta la mezcla en rulos del largo de un dedo",
+     "Riega con el aceite y sirve templado"
+    ]
+   },
+   "tip": {
+    "pt": "Feijão é fonte de ferro: sirva junto uma fruta rica em vitamina C, como laranja ou acerola, para o corpo absorver melhor",
+    "en": "Beans are a source of iron: serve a vitamin C fruit alongside, such as orange or kiwi, to boost absorption",
+    "es": "Las legumbres aportan hierro: acompáñalas de una fruta rica en vitamina C, como naranja o kiwi, para absorberlo mejor"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Grão de feijão inteiro pode engasgar: amasse até romper todas as cascas.",
+    "en": "Whole beans can be a choking risk: mash until every skin is broken.",
+    "es": "Las alubias enteras pueden atragantar: aplástalas hasta romper todas las pieles."
+   },
+   "sources": [
+    "guia2019",
+    "ss_black_beans"
+   ]
+  },
+  {
+   "id": "polenta_mole_carne",
+   "icon": "🌽",
+   "category": "lunch",
+   "ageMonths": 6,
+   "prepTimeMinutes": 35,
+   "isAllergen": false,
+   "name": {
+    "pt": "Polenta Mole com Molho de Carne",
+    "en": "Soft Polenta with Beef Sauce",
+    "es": "Polenta Blanda con Salsa de Carne"
+   },
+   "ingredients": {
+    "pt": [
+     "3 colheres de sopa de fubá",
+     "300 ml de água",
+     "100 g de carne moída (patinho)",
+     "1 tomate maduro sem pele e sem sementes",
+     "Cebola e alho picados",
+     "1 colher de chá de azeite"
+    ],
+    "en": [
+     "3 tablespoons cornmeal",
+     "300 ml water",
+     "100 g lean ground beef",
+     "1 ripe tomato, peeled and seeded",
+     "Chopped onion and garlic",
+     "1 teaspoon olive oil"
+    ],
+    "es": [
+     "3 cucharadas de harina de maíz (polenta)",
+     "300 ml de agua",
+     "100 g de carne de ternera picada magra",
+     "1 tomate maduro pelado y sin semillas",
+     "Cebolla y ajo picados",
+     "1 cucharadita de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Dissolva o fubá na água fria e leve ao fogo baixo, mexendo por cerca de 15 minutos, até engrossar e cozinhar bem",
+     "Refogue a cebola e o alho no azeite, junte a carne e solte bem com o garfo",
+     "Cozinhe até a carne não ter nenhuma parte rosada",
+     "Junte o tomate picado e um pouco de água e cozinhe por 10 minutos, até virar um molho úmido",
+     "Sirva a polenta com o molho por cima. Para o bebê pegar com a mão, deixe a polenta firmar e corte em palitos"
+    ],
+    "en": [
+     "Whisk the cornmeal into the cold water and cook over low heat, stirring, for about 15 minutes until thick and fully cooked",
+     "Sauté onion and garlic in the oil, add the beef and break it up well with a fork",
+     "Cook until no pink remains",
+     "Add the chopped tomato and a splash of water and simmer 10 minutes into a moist sauce",
+     "Serve the polenta topped with the sauce. For self-feeding, let the polenta set and cut it into sticks"
+    ],
+    "es": [
+     "Disuelve la harina de maíz en el agua fría y cuécela a fuego bajo, removiendo, unos 15 minutos hasta que espese y esté bien cocida",
+     "Sofríe la cebolla y el ajo en el aceite, añade la carne y desmenúzala bien con el tenedor",
+     "Cocina hasta que no quede ninguna parte rosada",
+     "Añade el tomate picado y un chorrito de agua y cuece 10 minutos hasta formar una salsa jugosa",
+     "Sirve la polenta con la salsa por encima. Para que la coja con la mano, deja que la polenta cuaje y córtala en bastones"
+    ]
+   },
+   "tip": {
+    "pt": "Carne vermelha é a melhor fonte de ferro nessa fase. A polenta que sobrar endurece na geladeira e vira palitos para o dia seguinte",
+    "en": "Red meat is the best iron source at this stage. Leftover polenta firms up in the fridge and makes sticks for the next day",
+    "es": "La carne roja es la mejor fuente de hierro en esta etapa. La polenta que sobre cuaja en la nevera y sirve para bastones al día siguiente"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Deixe a carne moída bem soltinha e úmida: grumos secos são difíceis para o bebê.",
+    "en": "Keep the ground beef finely crumbled and moist: dry clumps are hard for babies.",
+    "es": "Deja la carne bien desmenuzada y jugosa: los grumos secos son difíciles para el bebé."
+   },
+   "sources": [
+    "guia2019",
+    "who2023"
+   ]
+  },
+  {
+   "id": "frango_mandioquinha",
+   "icon": "🍗",
+   "category": "lunch",
+   "ageMonths": 6,
+   "prepTimeMinutes": 35,
+   "isAllergen": false,
+   "name": {
+    "pt": "Frango com Mandioquinha",
+    "en": "Chicken with Arracacha",
+    "es": "Pollo con Arracacha"
+   },
+   "ingredients": {
+    "pt": [
+     "1 sobrecoxa de frango sem pele",
+     "1 mandioquinha (batata-baroa) média",
+     "Alho e cebola",
+     "Cheiro-verde picado",
+     "1 colher de chá de azeite"
+    ],
+    "en": [
+     "1 skinless chicken thigh",
+     "1 medium arracacha (or parsnip/carrot)",
+     "Garlic and onion",
+     "Chopped parsley and chives",
+     "1 teaspoon olive oil"
+    ],
+    "es": [
+     "1 contramuslo de pollo sin piel",
+     "1 arracacha mediana (o chirivía/zanahoria)",
+     "Ajo y cebolla",
+     "Perejil y cebollino picados",
+     "1 cucharadita de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Cozinhe a sobrecoxa em água com alho e cebola por cerca de 25 minutos, até soltar do osso e não ter parte rosada",
+     "Corte a mandioquinha em palitos do tamanho de um dedo e cozinhe até amassar fácil entre os dedos",
+     "Desfie o frango em tiras grandes, retirando ossos, pele e cartilagens",
+     "Se preferir, amasse o frango com um pouco do caldo para ficar bem úmido",
+     "Regue com azeite e cheiro-verde e sirva os palitos com o frango"
+    ],
+    "en": [
+     "Simmer the thigh in water with garlic and onion for about 25 minutes, until it falls off the bone and no pink remains",
+     "Cut the arracacha into finger-size sticks and cook until it squashes easily between your fingers",
+     "Shred the chicken into large strips, removing bones, skin and cartilage",
+     "If you prefer, mash the chicken with a little broth so it is very moist",
+     "Drizzle with oil and herbs and serve the sticks with the chicken"
+    ],
+    "es": [
+     "Cuece el contramuslo en agua con ajo y cebolla unos 25 minutos, hasta que se separe del hueso y no quede nada rosado",
+     "Corta la arracacha en bastones del tamaño de un dedo y cuécela hasta que se aplaste fácil entre los dedos",
+     "Deshebra el pollo en tiras grandes, quitando huesos, piel y cartílagos",
+     "Si prefieres, aplasta el pollo con un poco de caldo para que quede muy jugoso",
+     "Riega con aceite y hierbas y sirve los bastones con el pollo"
+    ]
+   },
+   "tip": {
+    "pt": "A sobrecoxa é mais macia e tem mais ferro que o peito. Guarde o caldo sem sal para umedecer outras refeições",
+    "en": "Thigh meat is softer and has more iron than breast. Keep the unsalted broth to moisten other meals",
+    "es": "El contramuslo es más tierno y tiene más hierro que la pechuga. Guarda el caldo sin sal para humedecer otras comidas"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Confira cada pedaço com os dedos: nenhum osso ou cartilagem.",
+    "en": "Check every piece with your fingers: no bones or cartilage.",
+    "es": "Revisa cada trozo con los dedos: ni huesos ni cartílagos."
+   },
+   "sources": [
+    "guia2019",
+    "ss_chicken"
+   ]
+  },
+  {
+   "id": "bolinho_tilapia_assado",
+   "icon": "🐟",
+   "category": "lunch",
+   "ageMonths": 6,
+   "prepTimeMinutes": 35,
+   "isAllergen": true,
+   "name": {
+    "pt": "Bolinho de Tilápia Assado",
+    "en": "Baked Tilapia Cakes",
+    "es": "Croquetas de Tilapia al Horno"
+   },
+   "ingredients": {
+    "pt": [
+     "150 g de filé de tilápia",
+     "1 batata média cozida",
+     "1 ovo",
+     "1 colher de sopa de aveia em flocos finos",
+     "1 colher de sopa de cheiro-verde picado"
+    ],
+    "en": [
+     "150 g tilapia fillet",
+     "1 medium cooked potato",
+     "1 egg",
+     "1 tablespoon quick oats",
+     "1 tablespoon chopped parsley and chives"
+    ],
+    "es": [
+     "150 g de filete de tilapia",
+     "1 patata mediana cocida",
+     "1 huevo",
+     "1 cucharada de copos finos de avena",
+     "1 cucharada de perejil y cebollino picados"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Cozinhe a tilápia no vapor por 8 a 10 minutos, até ficar opaca e desfiar",
+     "Desfie com os dedos conferindo se não há nenhuma espinha",
+     "Amasse a batata e misture o peixe, o ovo, a aveia e o cheiro-verde",
+     "Modele bolinhos achatados e compridos, do tamanho de um dedo",
+     "Asse a 200 °C por cerca de 20 minutos, virando na metade, até ficarem firmes também por dentro",
+     "Deixe amornar antes de servir"
+    ],
+    "en": [
+     "Steam the tilapia for 8 to 10 minutes until opaque and flaky",
+     "Flake it with your fingers, checking there are no bones",
+     "Mash the potato and mix in the fish, egg, oats and herbs",
+     "Shape flat, finger-length cakes",
+     "Bake at 200 °C (400 °F) for about 20 minutes, turning halfway, until firm all the way through",
+     "Let cool before serving"
+    ],
+    "es": [
+     "Cuece la tilapia al vapor de 8 a 10 minutos, hasta que esté opaca y se desmigue",
+     "Desmígala con los dedos comprobando que no quede ninguna espina",
+     "Aplasta la patata y mezcla el pescado, el huevo, la avena y las hierbas",
+     "Forma croquetas planas y alargadas, del largo de un dedo",
+     "Hornea a 200 °C unos 20 minutos, dándoles la vuelta a la mitad, hasta que estén firmes por dentro",
+     "Deja templar antes de servir"
+    ]
+   },
+   "tip": {
+    "pt": "Congela bem: guarde cru ou assado no freezer por até 30 dias e asse ou reaqueça sem descongelar",
+    "en": "Freezes well: keep them in the freezer for up to 30 days and bake or reheat from frozen",
+    "es": "Se congelan bien: guárdalas en el congelador hasta 30 días y hornéalas o recaliéntalas sin descongelar"
+   },
+   "allergens": [
+    "fish",
+    "egg"
+   ],
+   "safety_note": {
+    "pt": "Peixe e ovo são alergênicos: se for a primeira vez de algum deles, ofereça antes sozinho e observe por 2 horas.",
+    "en": "Fish and egg are allergens: if either is new, offer it alone first and watch for 2 hours.",
+    "es": "El pescado y el huevo son alérgenos: si alguno es nuevo, ofrécelo antes solo y observa 2 horas."
+   },
+   "sources": [
+    "ss_tilapia",
+    "fda_fish",
+    "ss_egg",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "figado_frango_batata_doce",
+   "icon": "🥔",
+   "category": "dinner",
+   "ageMonths": 6,
+   "prepTimeMinutes": 25,
+   "isAllergen": false,
+   "name": {
+    "pt": "Patê de Fígado de Frango com Batata-Doce",
+    "en": "Chicken Liver Pâté with Sweet Potato",
+    "es": "Paté de Hígado de Pollo con Boniato"
+   },
+   "ingredients": {
+    "pt": [
+     "2 fígados de frango (cerca de 50 g)",
+     "1 batata-doce pequena",
+     "1/4 de cebola picada",
+     "1 colher de chá de azeite",
+     "Água ou caldo de legumes sem sal"
+    ],
+    "en": [
+     "2 chicken livers (about 50 g)",
+     "1 small sweet potato",
+     "1/4 onion, chopped",
+     "1 teaspoon olive oil",
+     "Water or unsalted vegetable broth"
+    ],
+    "es": [
+     "2 hígados de pollo (unos 50 g)",
+     "1 boniato pequeño",
+     "1/4 de cebolla picada",
+     "1 cucharadita de aceite de oliva",
+     "Agua o caldo de verduras sin sal"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Limpe os fígados, retirando nervos e gordura",
+     "Refogue a cebola no azeite, junte os fígados e cozinhe virando até ficarem totalmente cozidos por dentro, sem nada rosado",
+     "Bata com um pouco de água ou caldo até virar um patê liso",
+     "Cozinhe a batata-doce em palitos do tamanho de um dedo até ficarem bem macios",
+     "Passe cerca de 1 colher de chá de patê nos palitos de batata-doce e sirva"
+    ],
+    "en": [
+     "Trim the livers, removing veins and fat",
+     "Sauté the onion in the oil, add the livers and cook, turning, until fully cooked inside with no pink",
+     "Blend with a little water or broth into a smooth pâté",
+     "Cook sweet potato sticks the size of a finger until very soft",
+     "Spread about 1 teaspoon of pâté on the sweet potato sticks and serve"
+    ],
+    "es": [
+     "Limpia los hígados quitando nervios y grasa",
+     "Sofríe la cebolla en el aceite, añade los hígados y cocínalos dándoles la vuelta hasta que estén bien hechos por dentro, sin nada rosado",
+     "Tritura con un poco de agua o caldo hasta obtener un paté liso",
+     "Cuece bastones de boniato del tamaño de un dedo hasta que estén muy blandos",
+     "Unta aproximadamente 1 cucharadita de paté sobre los bastones y sirve"
+    ]
+   },
+   "tip": {
+    "pt": "Fígado é um dos alimentos mais ricos em ferro. O de frango tem menos vitamina A que o de boi; congele o patê em forminhas de gelo",
+    "en": "Liver is one of the richest iron foods. Chicken liver has less vitamin A than beef liver; freeze the pâté in ice cube trays",
+    "es": "El hígado es de los alimentos más ricos en hierro. El de pollo tiene menos vitamina A que el de ternera; congela el paté en cubiteras"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Por causa da vitamina A, ofereça fígado em pouca quantidade (cerca de 1 colher de chá), no máximo 1 a 2 vezes por semana, sempre bem cozido.",
+    "en": "Because of its vitamin A, offer liver in small amounts (about 1 teaspoon), no more than 1-2 times a week, always fully cooked.",
+    "es": "Por su vitamina A, ofrece hígado en poca cantidad (alrededor de 1 cucharadita), como mucho 1 o 2 veces por semana y siempre bien cocido."
+   },
+   "sources": [
+    "ss_chicken_liver",
+    "ss_beef_liver",
+    "sbp_ferro_2021"
+   ]
+  },
+  {
+   "id": "fritada_forno_abobrinha",
+   "icon": "🥚",
+   "category": "breakfast",
+   "ageMonths": 6,
+   "prepTimeMinutes": 30,
+   "isAllergen": true,
+   "name": {
+    "pt": "Fritada de Forno com Abobrinha",
+    "en": "Baked Zucchini Frittata",
+    "es": "Tortilla de Calabacín al Horno"
+   },
+   "ingredients": {
+    "pt": [
+     "2 ovos",
+     "1/2 abobrinha ralada e bem espremida",
+     "1 colher de sopa de queijo muçarela ralado (opcional)",
+     "Orégano",
+     "Azeite para untar"
+    ],
+    "en": [
+     "2 eggs",
+     "1/2 zucchini, grated and squeezed dry",
+     "1 tablespoon grated mozzarella (optional)",
+     "Oregano",
+     "Olive oil for greasing"
+    ],
+    "es": [
+     "2 huevos",
+     "1/2 calabacín rallado y bien escurrido",
+     "1 cucharada de mozzarella rallada (opcional)",
+     "Orégano",
+     "Aceite de oliva para engrasar"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 180 °C e unte uma forma pequena",
+     "Bata os ovos e misture a abobrinha, o queijo e o orégano",
+     "Despeje na forma numa camada de cerca de 2 cm",
+     "Asse por 18 a 20 minutos, até o centro ficar firme e um palito sair limpo, sem nenhuma parte líquida",
+     "Espere amornar e corte em tiras do tamanho de um dedo adulto"
+    ],
+    "en": [
+     "Preheat the oven to 180 °C (350 °F) and grease a small dish",
+     "Beat the eggs and stir in the zucchini, cheese and oregano",
+     "Pour into the dish about 2 cm deep",
+     "Bake 18 to 20 minutes until the center is set and a toothpick comes out clean, with no runny egg",
+     "Let cool and cut into strips the size of an adult finger"
+    ],
+    "es": [
+     "Precalienta el horno a 180 °C y engrasa un molde pequeño",
+     "Bate los huevos y mezcla el calabacín, el queso y el orégano",
+     "Vierte en el molde en una capa de unos 2 cm",
+     "Hornea de 18 a 20 minutos, hasta que el centro esté firme y un palillo salga limpio, sin nada líquido",
+     "Deja templar y corta en tiras del tamaño de un dedo adulto"
+    ]
+   },
+   "tip": {
+    "pt": "Rende vários cafés da manhã: guarde as tiras na geladeira por até 3 dias ou congele",
+    "en": "Makes several breakfasts: keep the strips in the fridge up to 3 days or freeze them",
+    "es": "Da para varios desayunos: guarda las tiras en la nevera hasta 3 días o congélalas"
+   },
+   "allergens": [
+    "egg",
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "O ovo tem que estar totalmente firme, sem nenhuma parte líquida ou brilhante.",
+    "en": "The egg must be fully set, with no runny or shiny parts.",
+    "es": "El huevo debe estar totalmente cuajado, sin partes líquidas ni brillantes."
+   },
+   "sources": [
+    "ss_egg",
+    "nhs_avoid",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "cookie_banana_aveia",
+   "icon": "🍪",
+   "category": "snack",
+   "ageMonths": 6,
+   "prepTimeMinutes": 25,
+   "isAllergen": false,
+   "name": {
+    "pt": "Cookie Macio de Banana e Aveia",
+    "en": "Soft Banana Oat Cookies",
+    "es": "Galletas Blandas de Plátano y Avena"
+   },
+   "ingredients": {
+    "pt": [
+     "1 banana bem madura",
+     "4 colheres de sopa de aveia em flocos finos",
+     "Canela a gosto (opcional)"
+    ],
+    "en": [
+     "1 very ripe banana",
+     "4 tablespoons quick oats",
+     "Cinnamon to taste (optional)"
+    ],
+    "es": [
+     "1 plátano muy maduro",
+     "4 cucharadas de copos finos de avena",
+     "Canela al gusto (opcional)"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 180 °C e forre uma assadeira com papel-manteiga",
+     "Amasse bem a banana e misture a aveia e a canela até virar uma massa úmida",
+     "Modele cookies achatados e compridos, no formato de um palito grosso",
+     "Asse por 12 a 15 minutos, até firmarem por fora e continuarem macios por dentro",
+     "Espere esfriar: o cookie tem que amassar fácil entre os dedos"
+    ],
+    "en": [
+     "Preheat the oven to 180 °C (350 °F) and line a tray with baking paper",
+     "Mash the banana well and stir in the oats and cinnamon to a moist dough",
+     "Shape flat, long cookies, like thick sticks",
+     "Bake 12 to 15 minutes, until set outside but still soft inside",
+     "Let cool: the cookie should squash easily between your fingers"
+    ],
+    "es": [
+     "Precalienta el horno a 180 °C y cubre una bandeja con papel de horno",
+     "Aplasta bien el plátano y mezcla la avena y la canela hasta obtener una masa húmeda",
+     "Forma galletas planas y alargadas, como bastones gruesos",
+     "Hornea de 12 a 15 minutos, hasta que estén firmes por fuera y blandas por dentro",
+     "Deja enfriar: la galleta debe aplastarse fácil entre los dedos"
+    ]
+   },
+   "tip": {
+    "pt": "Sem açúcar: a doçura vem só da banana. Guarde na geladeira por até 2 dias",
+    "en": "No sugar: all the sweetness comes from the banana. Keep in the fridge up to 2 days",
+    "es": "Sin azúcar: todo el dulzor viene del plátano. Guarda en la nevera hasta 2 días"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Se o cookie ficar duro ou quebradiço, asse menos da próxima vez: biscoito duro esfarela e pode engasgar.",
+    "en": "If the cookie turns hard or crumbly, bake it less next time: hard crumbs are a choking risk.",
+    "es": "Si la galleta queda dura o se desmigaja, hornéala menos la próxima vez: las migas duras pueden atragantar."
+   },
+   "sources": [
+    "guia2019",
+    "ss_crackers"
+   ]
+  },
+  {
+   "id": "mingau_milho_verde",
+   "icon": "🌽",
+   "category": "breakfast",
+   "ageMonths": 6,
+   "prepTimeMinutes": 25,
+   "isAllergen": true,
+   "name": {
+    "pt": "Mingau de Milho Verde (Curau sem Açúcar)",
+    "en": "Sweet Corn Porridge (No Sugar)",
+    "es": "Crema de Maíz Dulce (Sin Azúcar)"
+   },
+   "ingredients": {
+    "pt": [
+     "1 espiga de milho verde (ou 1/2 xícara de milho cozido)",
+     "200 ml de água ou de leite integral (como ingrediente, pode a partir dos 6 meses)",
+     "Canela em pó (opcional)"
+    ],
+    "en": [
+     "1 ear of sweet corn (or 1/2 cup cooked kernels)",
+     "200 ml water or whole milk (fine as an ingredient from 6 months)",
+     "Ground cinnamon (optional)"
+    ],
+    "es": [
+     "1 mazorca de maíz dulce (o 1/2 taza de granos cocidos)",
+     "200 ml de agua o leche entera (como ingrediente, se puede desde los 6 meses)",
+     "Canela molida (opcional)"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Debulhe o milho e bata no liquidificador com a água ou o leite",
+     "Coe numa peneira, apertando bem, para tirar todas as cascas",
+     "Leve ao fogo baixo mexendo sem parar por cerca de 10 minutos, até engrossar",
+     "Polvilhe canela e espere amornar",
+     "Ofereça numa colher já carregada para o bebê pegar e levar à boca"
+    ],
+    "en": [
+     "Cut the kernels off the cob and blend with the water or milk",
+     "Strain through a sieve, pressing well, to remove all the skins",
+     "Cook over low heat, stirring constantly, for about 10 minutes until thick",
+     "Sprinkle with cinnamon and let cool",
+     "Offer on a preloaded spoon for baby to grab and bring to the mouth"
+    ],
+    "es": [
+     "Desgrana el maíz y tritúralo con el agua o la leche",
+     "Cuélalo con un colador, apretando bien, para quitar todas las pieles",
+     "Cuece a fuego bajo sin dejar de remover unos 10 minutos, hasta que espese",
+     "Espolvorea canela y deja templar",
+     "Ofrécelo en una cuchara ya cargada para que el bebé la coja y se la lleve a la boca"
+    ]
+   },
+   "tip": {
+    "pt": "O curau tradicional leva açúcar; para o bebê, o milho já é docinho. Até os 2 anos, nada de açúcar",
+    "en": "Traditional Brazilian curau has sugar; for babies the corn is sweet enough. No sugar until age 2",
+    "es": "El curau brasileño tradicional lleva azúcar; para el bebé el maíz ya es dulce. Nada de azúcar hasta los 2 años"
+   },
+   "allergens": [
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Coe bem: a casca do grão de milho é difícil de mastigar. Se usar leite de vaca, é só como ingrediente, nunca como a bebida do bebê.",
+    "en": "Strain well: corn skins are hard to chew. Cow's milk is fine only as an ingredient, never as baby's drink.",
+    "es": "Cuela bien: la piel del maíz es difícil de masticar. La leche de vaca, solo como ingrediente, nunca como bebida del bebé."
+   },
+   "sources": [
+    "ss_corn",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "carne_panela_mandioca",
+   "icon": "🥩",
+   "category": "dinner",
+   "ageMonths": 6,
+   "prepTimeMinutes": 60,
+   "isAllergen": false,
+   "name": {
+    "pt": "Carne de Panela Desfiada com Mandioca",
+    "en": "Pulled Pot Roast with Cassava",
+    "es": "Carne Guisada Deshebrada con Yuca"
+   },
+   "ingredients": {
+    "pt": [
+     "200 g de acém ou músculo",
+     "1 pedaço de mandioca (aipim)",
+     "1 tomate",
+     "Cebola, alho e cheiro-verde",
+     "1 colher de chá de azeite"
+    ],
+    "en": [
+     "200 g beef chuck or shank",
+     "1 piece of cassava (yuca)",
+     "1 tomato",
+     "Onion, garlic, parsley and chives",
+     "1 teaspoon olive oil"
+    ],
+    "es": [
+     "200 g de aguja o morcillo de ternera",
+     "1 trozo de yuca",
+     "1 tomate",
+     "Cebolla, ajo, perejil y cebollino",
+     "1 cucharadita de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Corte a carne em cubos grandes e doure com a cebola e o alho no azeite",
+     "Cubra com água, junte o tomate e cozinhe na pressão por cerca de 40 minutos, até desmanchar ao garfo",
+     "Separe a porção do bebê antes de salgar a panela da família",
+     "Cozinhe a mandioca até ficar bem macia, retire a fibra do meio e corte em palitos do tamanho de um dedo",
+     "Desfie a carne em tiras grandes e macias ou amasse com o caldo e sirva com a mandioca"
+    ],
+    "en": [
+     "Cut the beef into large cubes and brown with the onion and garlic in the oil",
+     "Cover with water, add the tomato and pressure-cook about 40 minutes (or simmer 2 hours) until it falls apart",
+     "Set aside baby's portion before salting the family pot",
+     "Cook the cassava until very soft, remove the woody core and cut finger-size sticks",
+     "Shred the beef into large soft strips or mash it with broth and serve with the cassava"
+    ],
+    "es": [
+     "Corta la carne en dados grandes y dórala con la cebolla y el ajo en el aceite",
+     "Cubre con agua, añade el tomate y cuece en olla exprés unos 40 minutos (o 2 horas a fuego lento) hasta que se deshaga",
+     "Separa la ración del bebé antes de salar la olla de la familia",
+     "Cuece la yuca hasta que esté muy blanda, quita la fibra central y córtala en bastones del tamaño de un dedo",
+     "Deshebra la carne en tiras grandes y tiernas o aplástala con el caldo y sírvela con la yuca"
+    ]
+   },
+   "tip": {
+    "pt": "A família come da mesma panela: é a comida de casa, só que sem sal na porção do bebê",
+    "en": "The whole family eats from the same pot: it is home food, just unsalted for baby",
+    "es": "Toda la familia come de la misma olla: es comida casera, solo que sin sal en la ración del bebé"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Retire a fibra central da mandioca. A carne tem que desmanchar ao toque: pedaço duro ou com nervo é difícil para o bebê.",
+    "en": "Remove the cassava's woody core. The beef must fall apart when touched: tough or sinewy pieces are hard for babies.",
+    "es": "Quita la fibra central de la yuca. La carne debe deshacerse al tocarla: los trozos duros o con nervios son difíciles para el bebé."
+   },
+   "sources": [
+    "ss_cassava",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "hamburguer_frango_cenoura",
+   "icon": "🍔",
+   "category": "lunch",
+   "ageMonths": 6,
+   "prepTimeMinutes": 30,
+   "isAllergen": false,
+   "name": {
+    "pt": "Hambúrguer Macio de Frango e Cenoura",
+    "en": "Soft Chicken and Carrot Patties",
+    "es": "Hamburguesitas Tiernas de Pollo y Zanahoria"
+   },
+   "ingredients": {
+    "pt": [
+     "200 g de frango moído (peito ou sobrecoxa)",
+     "1 cenoura pequena ralada fino",
+     "2 colheres de sopa de aveia em flocos finos",
+     "1 colher de sopa de cebola ralada",
+     "Salsinha picada",
+     "Azeite para untar"
+    ],
+    "en": [
+     "200 g ground chicken (breast or thigh)",
+     "1 small carrot, finely grated",
+     "2 tablespoons quick oats",
+     "1 tablespoon grated onion",
+     "Chopped parsley",
+     "Olive oil for greasing"
+    ],
+    "es": [
+     "200 g de pollo picado (pechuga o contramuslo)",
+     "1 zanahoria pequeña rallada fina",
+     "2 cucharadas de copos finos de avena",
+     "1 cucharada de cebolla rallada",
+     "Perejil picado",
+     "Aceite de oliva para engrasar"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Misture todos os ingredientes até a massa dar liga",
+     "Modele mini-hambúrgueres ovais e compridos, do tamanho de um dedo",
+     "Asse em assadeira untada a 200 °C por cerca de 20 minutos, virando na metade, ou grelhe em frigideira antiaderente com um fio de azeite",
+     "Abra um deles para conferir: o frango tem que estar cozido por dentro, sem nada rosado",
+     "Sirva inteiro para o bebê morder ou em tiras"
+    ],
+    "en": [
+     "Mix all ingredients until the mixture holds together",
+     "Shape small oval patties about the length of a finger",
+     "Bake on a greased tray at 200 °C (400 °F) for about 20 minutes, turning halfway, or cook in a nonstick pan with a drizzle of oil",
+     "Cut one open to check: the chicken must be cooked through with no pink",
+     "Serve whole for baby to bite or in strips"
+    ],
+    "es": [
+     "Mezcla todos los ingredientes hasta que la masa ligue",
+     "Forma hamburguesitas ovaladas y alargadas, del tamaño de un dedo",
+     "Hornea en bandeja engrasada a 200 °C unos 20 minutos, dándoles la vuelta a la mitad, o hazlas en sartén antiadherente con un hilo de aceite",
+     "Abre una para comprobar: el pollo debe estar hecho por dentro, sin nada rosado",
+     "Sírvelas enteras para que el bebé muerda o en tiras"
+    ]
+   },
+   "tip": {
+    "pt": "Congele cruas, separadas por papel-manteiga, e asse direto do freezer",
+    "en": "Freeze them raw, separated with baking paper, and bake straight from frozen",
+    "es": "Congélalas crudas, separadas con papel de horno, y hornéalas directamente congeladas"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Frango sempre cozido por completo. Hambúrguer pronto de mercado é ultraprocessado e salgado: faça em casa.",
+    "en": "Chicken must always be fully cooked. Store-bought patties are ultra-processed and salty: make them at home.",
+    "es": "El pollo siempre bien hecho. Las hamburguesas compradas son ultraprocesadas y saladas: hazlas en casa."
+   },
+   "sources": [
+    "ss_chicken",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "cuscuz_milho_ovo",
+   "icon": "🌽",
+   "category": "breakfast",
+   "ageMonths": 7,
+   "prepTimeMinutes": 25,
+   "isAllergen": true,
+   "name": {
+    "pt": "Cuscuz de Milho com Ovo",
+    "en": "Brazilian Corn Couscous with Egg",
+    "es": "Cuscús de Maíz Brasileño con Huevo"
+   },
+   "ingredients": {
+    "pt": [
+     "4 colheres de sopa de flocão de milho",
+     "Água para hidratar (sem sal)",
+     "1 ovo",
+     "1 colher de chá de manteiga sem sal"
+    ],
+    "en": [
+     "4 tablespoons Brazilian flaked corn flour (flocão)",
+     "Water to hydrate (no salt)",
+     "1 egg",
+     "1 teaspoon unsalted butter"
+    ],
+    "es": [
+     "4 cucharadas de harina de maíz en copos (flocão)",
+     "Agua para hidratar (sin sal)",
+     "1 huevo",
+     "1 cucharadita de mantequilla sin sal"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Hidrate o flocão com água, sem sal, por 10 minutos",
+     "Cozinhe no vapor, na cuscuzeira, por cerca de 10 minutos",
+     "Enquanto isso, cozinhe o ovo por 10 a 12 minutos, até clara e gema ficarem firmes",
+     "Misture a manteiga no cuscuz e umedeça com um pouco de água ou leite para ficar macio",
+     "Aperte o cuscuz em bolinhas alongadas e sirva com o ovo em gomos ou amassado"
+    ],
+    "en": [
+     "Hydrate the flaked corn with water, no salt, for 10 minutes",
+     "Steam it in a couscous steamer (or a sieve over boiling water) for about 10 minutes",
+     "Meanwhile, boil the egg for 10 to 12 minutes, until white and yolk are firm",
+     "Stir the butter into the couscous and moisten with a little water or milk so it is soft",
+     "Squeeze the couscous into small logs and serve with the egg in wedges or mashed"
+    ],
+    "es": [
+     "Hidrata la harina de maíz con agua, sin sal, durante 10 minutos",
+     "Cuécela al vapor (cuscusera o colador sobre agua hirviendo) unos 10 minutos",
+     "Mientras tanto, cuece el huevo de 10 a 12 minutos, hasta que clara y yema estén firmes",
+     "Mezcla la mantequilla en el cuscús y humedécelo con un poco de agua o leche para que quede blando",
+     "Aprieta el cuscús en rulos pequeños y sírvelo con el huevo en gajos o aplastado"
+    ]
+   },
+   "tip": {
+    "pt": "Café da manhã típico do Nordeste, feito só de milho: um cereal simples e sem aditivos",
+    "en": "A typical breakfast in northeastern Brazil, made from just corn: a whole-grain, additive-free cereal",
+    "es": "Desayuno típico del nordeste de Brasil, hecho solo de maíz: un cereal sencillo y sin aditivos"
+   },
+   "allergens": [
+    "egg",
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Cuscuz seco esfarela na boca: umedeça bem e aperte em bolinhas. Ovo sempre com gema firme.",
+    "en": "Dry couscous crumbles in the mouth: moisten well and squeeze into logs. Egg yolk always firm.",
+    "es": "El cuscús seco se desmigaja en la boca: humedécelo bien y apriétalo en rulos. Yema siempre firme."
+   },
+   "sources": [
+    "guia2019",
+    "ss_egg",
+    "ss_corn"
+   ]
+  },
+  {
+   "id": "bolinho_legumes_assado",
+   "icon": "🥕",
+   "category": "snack",
+   "ageMonths": 7,
+   "prepTimeMinutes": 35,
+   "isAllergen": true,
+   "name": {
+    "pt": "Bolinho de Legumes Assado",
+    "en": "Baked Veggie Fritters",
+    "es": "Buñuelos de Verduras al Horno"
+   },
+   "ingredients": {
+    "pt": [
+     "1 cenoura ralada",
+     "1/2 abobrinha ralada e bem espremida",
+     "2 colheres de sopa de brócolis cozido picado",
+     "1 ovo",
+     "3 colheres de sopa de farinha de trigo ou de aveia",
+     "1 colher de sopa de queijo ralado (opcional)"
+    ],
+    "en": [
+     "1 grated carrot",
+     "1/2 zucchini, grated and squeezed dry",
+     "2 tablespoons cooked broccoli, chopped",
+     "1 egg",
+     "3 tablespoons wheat flour or oat flour",
+     "1 tablespoon grated cheese (optional)"
+    ],
+    "es": [
+     "1 zanahoria rallada",
+     "1/2 calabacín rallado y bien escurrido",
+     "2 cucharadas de brócoli cocido picado",
+     "1 huevo",
+     "3 cucharadas de harina de trigo o de avena",
+     "1 cucharada de queso rallado (opcional)"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 200 °C e unte uma assadeira",
+     "Misture todos os ingredientes até formar uma massa úmida",
+     "Modele bolinhos achatados, do tamanho da palma da mão do bebê",
+     "Asse por 20 a 25 minutos, virando na metade, até ficarem firmes também por dentro",
+     "Espere amornar e confira se amassam entre os dedos antes de servir"
+    ],
+    "en": [
+     "Preheat the oven to 200 °C (400 °F) and grease a tray",
+     "Mix all the ingredients into a moist batter",
+     "Shape flat fritters about the size of baby's palm",
+     "Bake 20 to 25 minutes, turning halfway, until firm all the way through",
+     "Let cool and check they squash between your fingers before serving"
+    ],
+    "es": [
+     "Precalienta el horno a 200 °C y engrasa una bandeja",
+     "Mezcla todos los ingredientes hasta formar una masa húmeda",
+     "Forma buñuelos planos del tamaño de la palma de la mano del bebé",
+     "Hornea de 20 a 25 minutos, dándoles la vuelta a la mitad, hasta que estén firmes por dentro",
+     "Deja templar y comprueba que se aplastan entre los dedos antes de servir"
+    ]
+   },
+   "tip": {
+    "pt": "Ótimo jeito de aproveitar legumes da geladeira. Assado, sem fritura, e congela bem",
+    "en": "A great way to use up vegetables in the fridge. Baked, not fried, and freezes well",
+    "es": "Una buena forma de aprovechar las verduras de la nevera. Al horno, sin fritura, y se congelan bien"
+   },
+   "allergens": [
+    "egg",
+    "wheat",
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Contém ovo, trigo (se usar farinha de trigo) e leite (se usar queijo): cada um precisa ter sido oferecido antes, sozinho.",
+    "en": "Contains egg, wheat (if using wheat flour) and milk (if using cheese): each should have been offered alone before.",
+    "es": "Contiene huevo, trigo (si usas harina de trigo) y leche (si usas queso): cada uno debe haberse ofrecido antes por separado."
+   },
+   "sources": [
+    "guia2019",
+    "ss_egg"
+   ]
+  },
+  {
+   "id": "escondidinho_mandioca_carne",
+   "icon": "🥘",
+   "category": "dinner",
+   "ageMonths": 8,
+   "prepTimeMinutes": 50,
+   "isAllergen": true,
+   "name": {
+    "pt": "Escondidinho de Mandioca com Carne",
+    "en": "Cassava and Beef Shepherd's Pie",
+    "es": "Pastel de Yuca y Carne"
+   },
+   "ingredients": {
+    "pt": [
+     "300 g de mandioca (aipim)",
+     "150 g de carne moída",
+     "1 tomate sem pele picado",
+     "Cebola e alho picados",
+     "2 colheres de sopa de leite integral",
+     "1 colher de chá de manteiga sem sal",
+     "2 colheres de sopa de queijo muçarela ralado"
+    ],
+    "en": [
+     "300 g cassava (yuca)",
+     "150 g ground beef",
+     "1 peeled tomato, chopped",
+     "Chopped onion and garlic",
+     "2 tablespoons whole milk",
+     "1 teaspoon unsalted butter",
+     "2 tablespoons grated mozzarella"
+    ],
+    "es": [
+     "300 g de yuca",
+     "150 g de carne de ternera picada",
+     "1 tomate pelado y picado",
+     "Cebolla y ajo picados",
+     "2 cucharadas de leche entera",
+     "1 cucharadita de mantequilla sin sal",
+     "2 cucharadas de mozzarella rallada"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Cozinhe a mandioca até desmanchar, retire a fibra do meio e amasse com o leite e a manteiga",
+     "Refogue a cebola e o alho, junte a carne e cozinhe até não ter nada rosado; acrescente o tomate e cozinhe até virar um molho úmido",
+     "Num refratário pequeno, faça uma camada de carne, cubra com o purê e espalhe o queijo",
+     "Leve ao forno a 200 °C por 15 minutos, até gratinar",
+     "Espere esfriar bem e ofereça em porções que o bebê pegue com a mão ou na colher"
+    ],
+    "en": [
+     "Boil the cassava until it falls apart, remove the woody core and mash with the milk and butter",
+     "Sauté onion and garlic, add the beef and cook until no pink remains; add the tomato and simmer into a moist sauce",
+     "In a small baking dish, layer the beef, cover with the mash and sprinkle the cheese",
+     "Bake at 200 °C (400 °F) for 15 minutes until golden",
+     "Let it cool well and offer in portions baby can grab or scoop"
+    ],
+    "es": [
+     "Cuece la yuca hasta que se deshaga, quita la fibra central y aplástala con la leche y la mantequilla",
+     "Sofríe la cebolla y el ajo, añade la carne y cocina hasta que no quede nada rosado; añade el tomate y cuece hasta tener una salsa jugosa",
+     "En una fuente pequeña, pon una capa de carne, cubre con el puré y esparce el queso",
+     "Hornea a 200 °C durante 15 minutos, hasta gratinar",
+     "Deja enfriar bien y ofrécelo en porciones que el bebé pueda coger o tomar con cuchara"
+    ]
+   },
+   "tip": {
+    "pt": "Prato da família que funciona para o bebê: faça a carne sem sal e tempere só a parte dos adultos",
+    "en": "A family dish that works for baby: cook the beef unsalted and season only the adults' portion",
+    "es": "Un plato familiar que sirve para el bebé: cocina la carne sin sal y sazona solo la parte de los adultos"
+   },
+   "allergens": [
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Queijo derretido segura calor: espere esfriar e teste a temperatura antes de oferecer.",
+    "en": "Melted cheese holds heat: let it cool and test the temperature before serving.",
+    "es": "El queso fundido guarda el calor: deja enfriar y prueba la temperatura antes de ofrecerlo."
+   },
+   "sources": [
+    "ss_cassava",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "pescada_molho_tomate_arroz",
+   "icon": "🐟",
+   "category": "lunch",
+   "ageMonths": 8,
+   "prepTimeMinutes": 30,
+   "isAllergen": true,
+   "name": {
+    "pt": "Pescada ao Molho de Tomate com Arroz",
+    "en": "Hake in Tomato Sauce with Rice",
+    "es": "Merluza en Salsa de Tomate con Arroz"
+   },
+   "ingredients": {
+    "pt": [
+     "150 g de filé de pescada ou merluza",
+     "2 tomates maduros sem pele e sem sementes",
+     "Cebola e alho picados",
+     "Suco de meio limão",
+     "Salsinha picada",
+     "1 colher de chá de azeite",
+     "3 colheres de sopa de arroz cozido sem sal"
+    ],
+    "en": [
+     "150 g hake or whiting fillet",
+     "2 ripe tomatoes, peeled and seeded",
+     "Chopped onion and garlic",
+     "Juice of half a lemon",
+     "Chopped parsley",
+     "1 teaspoon olive oil",
+     "3 tablespoons cooked rice, no salt"
+    ],
+    "es": [
+     "150 g de filete de merluza o pescadilla",
+     "2 tomates maduros pelados y sin semillas",
+     "Cebolla y ajo picados",
+     "Zumo de medio limón",
+     "Perejil picado",
+     "1 cucharadita de aceite de oliva",
+     "3 cucharadas de arroz cocido sin sal"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Tempere o peixe com limão, alho e salsinha, sem sal",
+     "Refogue a cebola no azeite, junte o tomate picado e cozinhe até virar molho",
+     "Coloque o peixe no molho, tampe e cozinhe por 10 a 12 minutos, até ficar opaco e desfiar",
+     "Desfie em lascas grandes, conferindo com os dedos se não sobrou nenhuma espinha",
+     "Sirva as lascas com o molho e o arroz apertado em bolinhas"
+    ],
+    "en": [
+     "Season the fish with lemon, garlic and parsley, no salt",
+     "Sauté the onion in the oil, add the chopped tomato and cook into a sauce",
+     "Lay the fish in the sauce, cover and cook 10 to 12 minutes until opaque and flaky",
+     "Break into large flakes, checking with your fingers that no bones are left",
+     "Serve the flakes with the sauce and the rice squeezed into small balls"
+    ],
+    "es": [
+     "Sazona el pescado con limón, ajo y perejil, sin sal",
+     "Sofríe la cebolla en el aceite, añade el tomate picado y cuece hasta formar una salsa",
+     "Pon el pescado en la salsa, tapa y cuece de 10 a 12 minutos, hasta que esté opaco y se desmigue",
+     "Desmígalo en lascas grandes, comprobando con los dedos que no quede ninguna espina",
+     "Sirve las lascas con la salsa y el arroz apretado en bolitas"
+    ]
+   },
+   "tip": {
+    "pt": "Pescada e merluza são peixes brancos com pouco mercúrio. Ofereça peixe cerca de 2 vezes por semana",
+    "en": "Hake and whiting are low-mercury white fish. Aim for fish about twice a week",
+    "es": "La merluza y la pescadilla son pescados blancos con poco mercurio. Ofrece pescado unas 2 veces por semana"
+   },
+   "allergens": [
+    "fish"
+   ],
+   "safety_note": {
+    "pt": "Peixe é alergênico e pode ter espinhas finas: confira cada lasca com os dedos.",
+    "en": "Fish is an allergen and may have fine bones: check every flake with your fingers.",
+    "es": "El pescado es alérgeno y puede tener espinas finas: revisa cada lasca con los dedos."
+   },
+   "sources": [
+    "fda_fish",
+    "ss_hake",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "strogonoff_frango_iogurte",
+   "icon": "🍛",
+   "category": "dinner",
+   "ageMonths": 8,
+   "prepTimeMinutes": 30,
+   "isAllergen": true,
+   "name": {
+    "pt": "Strogonoff de Frango com Iogurte",
+    "en": "Chicken Stroganoff with Yogurt",
+    "es": "Strogonoff de Pollo con Yogur"
+   },
+   "ingredients": {
+    "pt": [
+     "150 g de frango (peito ou sobrecoxa) em tiras",
+     "1/2 cebola picada",
+     "2 tomates sem pele picados",
+     "3 colheres de sopa de iogurte natural integral sem açúcar",
+     "1 colher de chá de azeite",
+     "Arroz cozido sem sal para acompanhar"
+    ],
+    "en": [
+     "150 g chicken (breast or thigh) in strips",
+     "1/2 onion, chopped",
+     "2 peeled tomatoes, chopped",
+     "3 tablespoons plain whole-milk yogurt, unsweetened",
+     "1 teaspoon olive oil",
+     "Unsalted cooked rice to serve"
+    ],
+    "es": [
+     "150 g de pollo (pechuga o contramuslo) en tiras",
+     "1/2 cebolla picada",
+     "2 tomates pelados y picados",
+     "3 cucharadas de yogur natural entero sin azúcar",
+     "1 cucharadita de aceite de oliva",
+     "Arroz cocido sin sal para acompañar"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Refogue a cebola no azeite e junte o frango em tiras grandes",
+     "Cozinhe até o frango ficar branco por dentro, sem nada rosado",
+     "Junte o tomate e cozinhe até virar um molho",
+     "Desligue o fogo e misture o iogurte no lugar do creme de leite",
+     "Sirva com arroz: tiras grandes para o bebê segurar, ou picadinho a partir dos 9 meses"
+    ],
+    "en": [
+     "Sauté the onion in the oil and add the chicken in large strips",
+     "Cook until the chicken is white inside with no pink",
+     "Add the tomato and cook into a sauce",
+     "Turn off the heat and stir in the yogurt instead of cream",
+     "Serve with rice: large strips for baby to hold, or small pieces from 9 months"
+    ],
+    "es": [
+     "Sofríe la cebolla en el aceite y añade el pollo en tiras grandes",
+     "Cocina hasta que el pollo esté blanco por dentro, sin nada rosado",
+     "Añade el tomate y cuece hasta formar una salsa",
+     "Apaga el fuego y mezcla el yogur en lugar de la nata",
+     "Sirve con arroz: tiras grandes para que el bebé las sujete, o trocitos a partir de los 9 meses"
+    ]
+   },
+   "tip": {
+    "pt": "Versão do prato preferido da família sem ketchup, mostarda nem creme de leite de caixinha",
+    "en": "A take on a Brazilian family favorite, without ketchup, mustard or boxed cream",
+    "es": "Versión del plato favorito de la familia sin kétchup, mostaza ni nata de brick"
+   },
+   "allergens": [
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Ketchup, mostarda e creme de leite de caixinha são ultraprocessados ou salgados: fora do prato do bebê até os 2 anos.",
+    "en": "Ketchup, mustard and boxed cream are ultra-processed or salty: keep them off baby's plate until age 2.",
+    "es": "El kétchup, la mostaza y la nata de brick son ultraprocesados o salados: fuera del plato del bebé hasta los 2 años."
+   },
+   "sources": [
+    "guia2019",
+    "ss_yogurt",
+    "ss_chicken"
+   ]
+  },
+  {
+   "id": "sopa_feijao_macarrao",
+   "icon": "🍲",
+   "category": "dinner",
+   "ageMonths": 8,
+   "prepTimeMinutes": 40,
+   "isAllergen": true,
+   "name": {
+    "pt": "Sopa de Feijão com Macarrão",
+    "en": "Bean Soup with Little Pasta",
+    "es": "Sopa de Alubias con Pasta"
+   },
+   "ingredients": {
+    "pt": [
+     "1 concha de feijão cozido sem sal, com caldo",
+     "2 colheres de sopa de macarrão pequeno (conchinha ou argolinha)",
+     "1/2 cenoura em cubos",
+     "1/2 chuchu em cubos",
+     "1 folha de couve picada bem fininha",
+     "1 colher de chá de azeite"
+    ],
+    "en": [
+     "1 ladle cooked beans, no salt, with broth",
+     "2 tablespoons small pasta (shells or rings)",
+     "1/2 carrot, diced",
+     "1/2 chayote, diced",
+     "1 collard green leaf, very finely chopped",
+     "1 teaspoon olive oil"
+    ],
+    "es": [
+     "1 cazo de alubias cocidas sin sal, con caldo",
+     "2 cucharadas de pasta pequeña (conchitas o anillos)",
+     "1/2 zanahoria en dados",
+     "1/2 chayote en dados",
+     "1 hoja de berza picada muy fina",
+     "1 cucharadita de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Bata metade do feijão com o caldo para engrossar a sopa",
+     "Cozinhe a cenoura e o chuchu nesse caldo até ficarem macios",
+     "Junte o macarrão e o restante do feijão e cozinhe até o macarrão ficar bem mole",
+     "Acrescente a couve nos últimos 2 minutos",
+     "Amasse levemente com o garfo, regue com azeite e sirva morna, em colher já carregada ou para o bebê pegar os pedaços"
+    ],
+    "en": [
+     "Blend half the beans with the broth to thicken the soup",
+     "Cook the carrot and chayote in that broth until soft",
+     "Add the pasta and the remaining beans and cook until the pasta is very soft",
+     "Add the greens for the last 2 minutes",
+     "Mash lightly with a fork, drizzle with oil and serve warm, on a preloaded spoon or as pieces to grab"
+    ],
+    "es": [
+     "Tritura la mitad de las alubias con el caldo para espesar la sopa",
+     "Cuece la zanahoria y el chayote en ese caldo hasta que estén blandos",
+     "Añade la pasta y el resto de las alubias y cuece hasta que la pasta esté muy blanda",
+     "Incorpora la berza en los 2 últimos minutos",
+     "Aplasta un poco con el tenedor, riega con aceite y sirve templada, en cuchara cargada o en trozos para coger"
+    ]
+   },
+   "tip": {
+    "pt": "Feijão, legume e verdura no mesmo prato: uma refeição completa e barata, com ferro e fibra",
+    "en": "Beans, vegetables and greens in one bowl: a complete, budget-friendly meal with iron and fiber",
+    "es": "Legumbre, verdura y hortaliza en un plato: una comida completa y económica, con hierro y fibra"
+   },
+   "allergens": [
+    "wheat"
+   ],
+   "safety_note": {
+    "pt": "Couve sempre picada bem fininha e cozida: folha grande e crua gruda no céu da boca. Amasse os grãos de feijão.",
+    "en": "Always chop greens very finely and cook them: large raw leaves stick to the roof of the mouth. Mash the beans.",
+    "es": "La berza, siempre picada muy fina y cocida: las hojas grandes y crudas se pegan al paladar. Aplasta las alubias."
+   },
+   "sources": [
+    "guia2019",
+    "ss_black_beans",
+    "ss_lettuce"
+   ]
+  },
+  {
+   "id": "picadinho_carne_legumes",
+   "icon": "🍲",
+   "category": "lunch",
+   "ageMonths": 9,
+   "prepTimeMinutes": 45,
+   "isAllergen": false,
+   "name": {
+    "pt": "Picadinho de Carne com Legumes",
+    "en": "Beef and Vegetable Stew Bites",
+    "es": "Guiso de Carne en Trocitos con Verduras"
+   },
+   "ingredients": {
+    "pt": [
+     "150 g de patinho ou acém em cubos pequenos",
+     "1 batata em cubos",
+     "1 cenoura em cubos",
+     "Um punhado de vagem picada",
+     "1 tomate sem pele",
+     "Cebola e alho",
+     "1 colher de chá de azeite"
+    ],
+    "en": [
+     "150 g lean beef in small cubes",
+     "1 potato, diced",
+     "1 carrot, diced",
+     "A handful of green beans, chopped",
+     "1 peeled tomato",
+     "Onion and garlic",
+     "1 teaspoon olive oil"
+    ],
+    "es": [
+     "150 g de ternera magra en dados pequeños",
+     "1 patata en dados",
+     "1 zanahoria en dados",
+     "Un puñado de judías verdes picadas",
+     "1 tomate pelado",
+     "Cebolla y ajo",
+     "1 cucharadita de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Doure a carne com a cebola e o alho no azeite",
+     "Junte o tomate e água e cozinhe na pressão por 25 a 30 minutos, até a carne ficar bem macia",
+     "Acrescente batata, cenoura e vagem e cozinhe mais 10 minutos, até tudo amassar fácil",
+     "Separe a porção do bebê antes de salgar a da família",
+     "Corte tudo em pedacinhos do tamanho de um grão-de-bico para o bebê pegar com a pinça dos dedos"
+    ],
+    "en": [
+     "Brown the beef with the onion and garlic in the oil",
+     "Add the tomato and water and pressure-cook 25 to 30 minutes (or simmer about 1.5 hours) until the beef is very tender",
+     "Add potato, carrot and green beans and cook 10 more minutes, until everything squashes easily",
+     "Set aside baby's portion before salting the family's",
+     "Cut everything into chickpea-size pieces for baby to pick up with a pincer grasp"
+    ],
+    "es": [
+     "Dora la carne con la cebolla y el ajo en el aceite",
+     "Añade el tomate y agua y cuece en olla exprés de 25 a 30 minutos (o 1 hora y media a fuego lento) hasta que la carne esté muy tierna",
+     "Añade la patata, la zanahoria y las judías y cuece 10 minutos más, hasta que todo se aplaste fácil",
+     "Separa la ración del bebé antes de salar la de la familia",
+     "Corta todo en trocitos del tamaño de un garbanzo para que el bebé los coja en pinza"
+    ]
+   },
+   "tip": {
+    "pt": "Por volta dos 9 meses o bebê começa a fazer pinça: pedacinhos macios treinam essa habilidade",
+    "en": "Around 9 months babies develop the pincer grasp: soft small pieces help practice it",
+    "es": "Hacia los 9 meses el bebé empieza a hacer la pinza: los trocitos blandos ayudan a practicarla"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Pedaços do tamanho de um grão-de-bico, macios a ponto de amassar entre os dedos; nunca carne dura ou com nervos.",
+    "en": "Chickpea-size pieces, soft enough to squash between fingers; never tough or sinewy meat.",
+    "es": "Trocitos del tamaño de un garbanzo, tan blandos que se aplasten entre los dedos; nunca carne dura o con nervios."
+   },
+   "sources": [
+    "guia2019",
+    "who2023"
+   ]
+  },
+  {
+   "id": "torta_liquidificador_legumes",
+   "icon": "🥧",
+   "category": "dinner",
+   "ageMonths": 9,
+   "prepTimeMinutes": 55,
+   "isAllergen": true,
+   "name": {
+    "pt": "Torta de Liquidificador com Frango e Legumes",
+    "en": "Blender Savory Pie with Chicken and Veggies",
+    "es": "Pastel Salado de Batidora con Pollo y Verduras"
+   },
+   "ingredients": {
+    "pt": [
+     "2 ovos",
+     "1 xícara de leite integral",
+     "3 colheres de sopa de óleo ou azeite",
+     "1 xícara de farinha de trigo",
+     "1 colher de chá de fermento químico",
+     "Recheio: 1/2 xícara de frango cozido desfiado, 1 cenoura ralada e 1/2 xícara de brócolis cozido picado"
+    ],
+    "en": [
+     "2 eggs",
+     "1 cup whole milk",
+     "3 tablespoons oil or olive oil",
+     "1 cup wheat flour",
+     "1 teaspoon baking powder",
+     "Filling: 1/2 cup cooked shredded chicken, 1 grated carrot and 1/2 cup cooked chopped broccoli"
+    ],
+    "es": [
+     "2 huevos",
+     "1 taza de leche entera",
+     "3 cucharadas de aceite o aceite de oliva",
+     "1 taza de harina de trigo",
+     "1 cucharadita de levadura química",
+     "Relleno: 1/2 taza de pollo cocido deshebrado, 1 zanahoria rallada y 1/2 taza de brócoli cocido picado"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 180 °C e unte uma forma pequena",
+     "Bata no liquidificador os ovos, o leite, o óleo e a farinha, sem sal; misture o fermento com uma colher",
+     "Coloque metade da massa na forma, espalhe o recheio e cubra com o restante",
+     "Asse por 35 a 40 minutos, até dourar e um palito sair limpo do centro",
+     "Espere esfriar e corte em quadradinhos ou tiras"
+    ],
+    "en": [
+     "Preheat the oven to 180 °C (350 °F) and grease a small pan",
+     "Blend the eggs, milk, oil and flour, no salt; stir in the baking powder with a spoon",
+     "Pour half the batter in the pan, spread the filling and cover with the rest",
+     "Bake 35 to 40 minutes, until golden and a toothpick comes out clean from the center",
+     "Let cool and cut into small squares or strips"
+    ],
+    "es": [
+     "Precalienta el horno a 180 °C y engrasa un molde pequeño",
+     "Bate en la batidora los huevos, la leche, el aceite y la harina, sin sal; incorpora la levadura con una cuchara",
+     "Vierte la mitad de la masa en el molde, reparte el relleno y cubre con el resto",
+     "Hornea de 35 a 40 minutos, hasta que dore y un palillo salga limpio del centro",
+     "Deja enfriar y corta en cuadraditos o tiras"
+    ]
+   },
+   "tip": {
+    "pt": "Clássico das casas brasileiras que aproveita sobras de frango e legumes. Congela em porções",
+    "en": "A Brazilian home classic that uses up leftover chicken and vegetables. Freezes in portions",
+    "es": "Un clásico de las casas brasileñas que aprovecha sobras de pollo y verduras. Se congela en porciones"
+   },
+   "allergens": [
+    "egg",
+    "milk",
+    "wheat"
+   ],
+   "safety_note": {
+    "pt": "O centro tem que estar totalmente assado (palito limpo): massa crua com ovo não pode.",
+    "en": "The center must be fully baked (clean toothpick): no raw egg batter.",
+    "es": "El centro debe estar totalmente cocido (palillo limpio): nada de masa cruda con huevo."
+   },
+   "sources": [
+    "guia2019",
+    "ss_egg"
+   ]
+  },
+  {
+   "id": "pao_banana_sem_acucar",
+   "icon": "🍌",
+   "category": "snack",
+   "ageMonths": 9,
+   "prepTimeMinutes": 50,
+   "isAllergen": true,
+   "name": {
+    "pt": "Pão de Banana sem Açúcar",
+    "en": "No-Sugar Banana Bread",
+    "es": "Pan de Plátano sin Azúcar"
+   },
+   "ingredients": {
+    "pt": [
+     "3 bananas bem maduras",
+     "2 ovos",
+     "1 xícara de farinha de trigo integral ou de aveia",
+     "3 colheres de sopa de azeite ou óleo",
+     "1 colher de chá de fermento químico",
+     "Canela a gosto"
+    ],
+    "en": [
+     "3 very ripe bananas",
+     "2 eggs",
+     "1 cup whole wheat flour or oat flour",
+     "3 tablespoons olive oil or oil",
+     "1 teaspoon baking powder",
+     "Cinnamon to taste"
+    ],
+    "es": [
+     "3 plátanos muy maduros",
+     "2 huevos",
+     "1 taza de harina integral de trigo o de avena",
+     "3 cucharadas de aceite de oliva o aceite",
+     "1 cucharadita de levadura química",
+     "Canela al gusto"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 180 °C e unte uma forma de bolo inglês",
+     "Amasse as bananas e misture os ovos e o azeite",
+     "Junte a farinha, a canela e por último o fermento",
+     "Asse por 35 a 40 minutos, até um palito sair limpo",
+     "Espere esfriar e sirva em fatias cortadas em tiras ou em pedacinhos"
+    ],
+    "en": [
+     "Preheat the oven to 180 °C (350 °F) and grease a loaf pan",
+     "Mash the bananas and mix in the eggs and oil",
+     "Add the flour, cinnamon and finally the baking powder",
+     "Bake 35 to 40 minutes, until a toothpick comes out clean",
+     "Let cool and serve slices cut into strips or small pieces"
+    ],
+    "es": [
+     "Precalienta el horno a 180 °C y engrasa un molde de bizcocho",
+     "Aplasta los plátanos y mezcla los huevos y el aceite",
+     "Añade la harina, la canela y al final la levadura",
+     "Hornea de 35 a 40 minutos, hasta que un palillo salga limpio",
+     "Deja enfriar y sirve rebanadas cortadas en tiras o trocitos"
+    ]
+   },
+   "tip": {
+    "pt": "Doce de verdade só com a fruta: até os 2 anos, nada de açúcar, mel, achocolatado ou adoçante",
+    "en": "Sweet only from the fruit: no sugar, honey, chocolate drink mix or sweeteners until age 2",
+    "es": "Dulce solo por la fruta: nada de azúcar, miel, cacao azucarado ni edulcorantes hasta los 2 años"
+   },
+   "allergens": [
+    "egg",
+    "wheat"
+   ],
+   "safety_note": {
+    "pt": "Fatia muito fofa pode embolar na boca: sirva em tiras firmes ou pedacinhos, com o bebê sentado.",
+    "en": "A very soft slice can clump in the mouth: serve firm strips or small pieces, baby seated.",
+    "es": "Una rebanada muy esponjosa puede apelmazarse en la boca: sirve tiras firmes o trocitos, con el bebé sentado."
+   },
+   "sources": [
+    "guia2019",
+    "ss_bread",
+    "nhs_avoid"
+   ]
+  },
+  {
+   "id": "nhoque_mandioquinha_sugo",
+   "icon": "🍝",
+   "category": "dinner",
+   "ageMonths": 10,
+   "prepTimeMinutes": 50,
+   "isAllergen": true,
+   "name": {
+    "pt": "Nhoque de Mandioquinha ao Sugo",
+    "en": "Arracacha Gnocchi with Tomato Sauce",
+    "es": "Ñoquis de Arracacha con Salsa de Tomate"
+   },
+   "ingredients": {
+    "pt": [
+     "300 g de mandioquinha cozida e amassada",
+     "1 ovo",
+     "1/2 xícara de farinha de trigo (aprox.)",
+     "Molho de tomate caseiro sem sal",
+     "Manjericão picado"
+    ],
+    "en": [
+     "300 g cooked mashed arracacha (or potato)",
+     "1 egg",
+     "About 1/2 cup wheat flour",
+     "Homemade unsalted tomato sauce",
+     "Chopped basil"
+    ],
+    "es": [
+     "300 g de arracacha (o patata) cocida y aplastada",
+     "1 huevo",
+     "Aproximadamente 1/2 taza de harina de trigo",
+     "Salsa de tomate casera sin sal",
+     "Albahaca picada"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Misture a mandioquinha amassada com o ovo e vá juntando farinha até a massa soltar das mãos",
+     "Faça rolinhos finos e corte em pedaços de 2 cm",
+     "Cozinhe em água fervente até subirem e conte mais 1 minuto",
+     "Escorra e misture ao molho de tomate com manjericão",
+     "Corte cada nhoque ao meio e ofereça poucos de cada vez"
+    ],
+    "en": [
+     "Mix the mashed arracacha with the egg and add flour until the dough no longer sticks to your hands",
+     "Roll thin ropes and cut into 2 cm pieces",
+     "Cook in boiling water until they float, then 1 more minute",
+     "Drain and toss with the tomato sauce and basil",
+     "Cut each gnocchi in half and offer a few at a time"
+    ],
+    "es": [
+     "Mezcla la arracacha aplastada con el huevo y añade harina hasta que la masa no se pegue a las manos",
+     "Forma rulos finos y córtalos en trozos de 2 cm",
+     "Cuécelos en agua hirviendo hasta que suban y cuenta 1 minuto más",
+     "Escurre y mezcla con la salsa de tomate y la albahaca",
+     "Corta cada ñoqui por la mitad y ofrece pocos cada vez"
+    ]
+   },
+   "tip": {
+    "pt": "Faça uma fornada e congele os nhoques crus espalhados numa bandeja; depois guarde em saquinho",
+    "en": "Make a batch and freeze the raw gnocchi spread on a tray, then bag them",
+    "es": "Haz una tanda y congela los ñoquis crudos extendidos en una bandeja; luego guárdalos en bolsa"
+   },
+   "allergens": [
+    "egg",
+    "wheat"
+   ],
+   "safety_note": {
+    "pt": "Massa macia e grudenta pode embolar: corte cada nhoque ao meio e ofereça poucos por vez.",
+    "en": "Soft, sticky dough can clump: halve each gnocchi and offer a few at a time.",
+    "es": "La masa blanda y pegajosa puede apelmazarse: corta cada ñoqui por la mitad y ofrece pocos cada vez."
+   },
+   "sources": [
+    "ss_bread",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "falafel_assado_grao_de_bico",
+   "icon": "🧆",
+   "category": "lunch",
+   "ageMonths": 10,
+   "prepTimeMinutes": 40,
+   "isAllergen": true,
+   "name": {
+    "pt": "Falafel Assado de Grão-de-Bico",
+    "en": "Baked Chickpea Falafel",
+    "es": "Falafel de Garbanzos al Horno"
+   },
+   "ingredients": {
+    "pt": [
+     "1 xícara de grão-de-bico cozido em casa, sem sal",
+     "1/4 de cebola",
+     "1 dente de alho",
+     "Salsinha e coentro",
+     "1 pitada de cominho",
+     "2 colheres de sopa de farinha de aveia",
+     "1 colher de sopa de azeite",
+     "Molho: iogurte natural sem açúcar (opcional)"
+    ],
+    "en": [
+     "1 cup home-cooked chickpeas, no salt",
+     "1/4 onion",
+     "1 garlic clove",
+     "Parsley and cilantro",
+     "1 pinch of cumin",
+     "2 tablespoons oat flour",
+     "1 tablespoon olive oil",
+     "Dip: plain unsweetened yogurt (optional)"
+    ],
+    "es": [
+     "1 taza de garbanzos cocidos en casa, sin sal",
+     "1/4 de cebolla",
+     "1 diente de ajo",
+     "Perejil y cilantro",
+     "1 pizca de comino",
+     "2 cucharadas de harina de avena",
+     "1 cucharada de aceite de oliva",
+     "Salsa: yogur natural sin azúcar (opcional)"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 200 °C e unte uma assadeira",
+     "Bata no processador o grão-de-bico, a cebola, o alho, as ervas, o cominho e o azeite até não sobrar nenhum grão inteiro",
+     "Junte a farinha de aveia e modele bolinhos achatados",
+     "Asse por cerca de 20 minutos, virando na metade",
+     "Sirva partido ao meio ou em pedacinhos, com o iogurte para molhar"
+    ],
+    "en": [
+     "Preheat the oven to 200 °C (400 °F) and grease a tray",
+     "Process the chickpeas, onion, garlic, herbs, cumin and oil until no whole chickpea is left",
+     "Add the oat flour and shape flat patties",
+     "Bake about 20 minutes, turning halfway",
+     "Serve halved or in small pieces, with yogurt for dipping"
+    ],
+    "es": [
+     "Precalienta el horno a 200 °C y engrasa una bandeja",
+     "Tritura en el procesador los garbanzos, la cebolla, el ajo, las hierbas, el comino y el aceite hasta que no quede ningún garbanzo entero",
+     "Añade la harina de avena y forma tortitas planas",
+     "Hornea unos 20 minutos, dándoles la vuelta a la mitad",
+     "Sirve partido por la mitad o en trocitos, con el yogur para mojar"
+    ]
+   },
+   "tip": {
+    "pt": "Grão-de-bico tem ferro e proteína: boa opção para os dias sem carne",
+    "en": "Chickpeas bring iron and protein: a good option for meat-free days",
+    "es": "Los garbanzos aportan hierro y proteína: buena opción para los días sin carne"
+   },
+   "allergens": [
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Grão-de-bico inteiro é risco de engasgo: bata bem. Se servir com iogurte, contém leite.",
+    "en": "Whole chickpeas are a choking risk: process well. Contains milk if served with yogurt.",
+    "es": "El garbanzo entero es riesgo de atragantamiento: tritúralo bien. Contiene leche si se sirve con yogur."
+   },
+   "sources": [
+    "ss_chickpea",
+    "guia2019"
+   ]
+  },
+  {
+   "id": "sardinha_pressao_torradinha",
+   "icon": "🐟",
+   "category": "snack",
+   "ageMonths": 11,
+   "prepTimeMinutes": 50,
+   "isAllergen": true,
+   "name": {
+    "pt": "Sardinha na Pressão na Torradinha",
+    "en": "Pressure-Cooked Sardines on Toast",
+    "es": "Sardinas a Presión sobre Tostada"
+   },
+   "ingredients": {
+    "pt": [
+     "4 sardinhas frescas limpas (sem cabeça e sem vísceras)",
+     "2 tomates em rodelas",
+     "1 cebola em rodelas",
+     "1 colher de sopa de azeite",
+     "1/2 xícara de água",
+     "1 fatia de pão integral com pouco sal"
+    ],
+    "en": [
+     "4 fresh sardines, cleaned (head and guts removed)",
+     "2 tomatoes, sliced",
+     "1 onion, sliced",
+     "1 tablespoon olive oil",
+     "1/2 cup water",
+     "1 slice of low-sodium whole-grain bread"
+    ],
+    "es": [
+     "4 sardinas frescas limpias (sin cabeza ni vísceras)",
+     "2 tomates en rodajas",
+     "1 cebolla en rodajas",
+     "1 cucharada de aceite de oliva",
+     "1/2 taza de agua",
+     "1 rebanada de pan integral con poca sal"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Na panela de pressão, faça camadas de cebola, tomate e sardinha e regue com azeite e água",
+     "Cozinhe por 40 minutos depois que pegar pressão, até as espinhas ficarem moles",
+     "Amasse a sardinha com o garfo e esmague cada espinha entre os dedos; retire as que não amassarem",
+     "Toste levemente o pão e corte em tiras de dois dedos de largura",
+     "Espalhe a pasta de sardinha com o tomate sobre as tiras"
+    ],
+    "en": [
+     "In a pressure cooker, layer onion, tomato and sardines and drizzle with oil and water",
+     "Cook 40 minutes once at pressure, until the bones are soft",
+     "Mash the sardines with a fork and crush every bone between your fingers; remove any that don't crush",
+     "Lightly toast the bread and cut into strips two fingers wide",
+     "Spread the sardine and tomato mash over the strips"
+    ],
+    "es": [
+     "En la olla exprés, coloca capas de cebolla, tomate y sardina y riega con aceite y agua",
+     "Cuece 40 minutos desde que suba la presión, hasta que las espinas estén blandas",
+     "Aplasta la sardina con un tenedor y desmenuza cada espina entre los dedos; quita las que no se deshagan",
+     "Tuesta un poco el pan y córtalo en tiras de dos dedos de ancho",
+     "Unta el puré de sardina con tomate sobre las tiras"
+    ]
+   },
+   "tip": {
+    "pt": "Sardinha é barata, tem pouco mercúrio e é rica em ômega-3; as espinhas amolecidas viram cálcio",
+    "en": "Sardines are cheap, low in mercury and rich in omega-3; the softened bones add calcium",
+    "es": "La sardina es barata, tiene poco mercurio y mucho omega-3; las espinas ablandadas aportan calcio"
+   },
+   "allergens": [
+    "fish",
+    "wheat"
+   ],
+   "safety_note": {
+    "pt": "Esmague cada espinha entre os dedos antes de servir. Sardinha em lata costuma ser bem salgada: prefira a fresca.",
+    "en": "Crush every bone between your fingers before serving. Canned sardines are usually very salty: prefer fresh.",
+    "es": "Desmenuza cada espina entre los dedos antes de servir. La sardina en lata suele ser muy salada: mejor fresca."
+   },
+   "sources": [
+    "ss_sardines",
+    "fda_fish",
+    "ss_bread"
+   ]
+  },
+  {
+   "id": "bolo_cenoura_banana",
+   "icon": "🥕",
+   "category": "snack",
+   "ageMonths": 12,
+   "prepTimeMinutes": 50,
+   "isAllergen": true,
+   "name": {
+    "pt": "Bolo de Cenoura e Banana sem Açúcar",
+    "en": "No-Sugar Carrot and Banana Cake",
+    "es": "Bizcocho de Zanahoria y Plátano sin Azúcar"
+   },
+   "ingredients": {
+    "pt": [
+     "2 cenouras médias picadas",
+     "2 bananas bem maduras",
+     "2 ovos",
+     "1/3 de xícara de óleo",
+     "1 e 1/2 xícara de farinha de trigo (ou metade integral)",
+     "1 colher de sopa de fermento químico"
+    ],
+    "en": [
+     "2 medium carrots, chopped",
+     "2 very ripe bananas",
+     "2 eggs",
+     "1/3 cup oil",
+     "1 1/2 cups wheat flour (or half whole wheat)",
+     "1 tablespoon baking powder"
+    ],
+    "es": [
+     "2 zanahorias medianas troceadas",
+     "2 plátanos muy maduros",
+     "2 huevos",
+     "1/3 de taza de aceite",
+     "1 taza y 1/2 de harina de trigo (o mitad integral)",
+     "1 cucharada de levadura química"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 180 °C e unte uma forma",
+     "Bata no liquidificador a cenoura, a banana, os ovos e o óleo até ficar liso",
+     "Passe para uma tigela, misture a farinha e por último o fermento",
+     "Asse por 35 a 40 minutos, até um palito sair limpo",
+     "Sirva sem cobertura, em fatias ou quadradinhos"
+    ],
+    "en": [
+     "Preheat the oven to 180 °C (350 °F) and grease a pan",
+     "Blend the carrots, bananas, eggs and oil until smooth",
+     "Transfer to a bowl, stir in the flour and finally the baking powder",
+     "Bake 35 to 40 minutes, until a toothpick comes out clean",
+     "Serve without frosting, in slices or small squares"
+    ],
+    "es": [
+     "Precalienta el horno a 180 °C y engrasa un molde",
+     "Tritura la zanahoria, el plátano, los huevos y el aceite hasta que quede liso",
+     "Pásalo a un bol, mezcla la harina y al final la levadura",
+     "Hornea de 35 a 40 minutos, hasta que un palillo salga limpio",
+     "Sírvelo sin cobertura, en porciones o cuadraditos"
+    ]
+   },
+   "tip": {
+    "pt": "Bolo para o aniversário de 1 ano sem açúcar: a banana adoça e a família inteira pode comer",
+    "en": "A sugar-free first-birthday cake: the banana sweetens it and the whole family can share",
+    "es": "Un bizcocho sin azúcar para el primer cumpleaños: el plátano endulza y toda la familia puede comerlo"
+   },
+   "allergens": [
+    "egg",
+    "wheat"
+   ],
+   "safety_note": {
+    "pt": "Sem cobertura de chocolate ou brigadeiro: o Guia Alimentar recomenda zero açúcar até os 2 anos.",
+    "en": "No chocolate frosting or candy toppings: Brazil's dietary guide advises no sugar until age 2.",
+    "es": "Sin cobertura de chocolate ni dulces: la guía alimentaria de Brasil recomienda nada de azúcar hasta los 2 años."
+   },
+   "sources": [
+    "guia2019",
+    "who2023"
+   ]
+  },
+  {
+   "id": "galinhada_familia",
+   "icon": "🍛",
+   "category": "lunch",
+   "ageMonths": 12,
+   "prepTimeMinutes": 45,
+   "isAllergen": false,
+   "name": {
+    "pt": "Galinhada da Família",
+    "en": "Brazilian Chicken and Turmeric Rice",
+    "es": "Arroz con Pollo y Cúrcuma a la Brasileña"
+   },
+   "ingredients": {
+    "pt": [
+     "2 sobrecoxas de frango sem pele, em pedaços",
+     "1 xícara de arroz",
+     "1 colher de chá de açafrão-da-terra (cúrcuma)",
+     "1/2 xícara de ervilha fresca ou congelada",
+     "1 tomate picado",
+     "Cebola, alho e cheiro-verde",
+     "1 colher de sopa de azeite"
+    ],
+    "en": [
+     "2 skinless chicken thighs, in pieces",
+     "1 cup rice",
+     "1 teaspoon ground turmeric",
+     "1/2 cup fresh or frozen peas",
+     "1 chopped tomato",
+     "Onion, garlic, parsley and chives",
+     "1 tablespoon olive oil"
+    ],
+    "es": [
+     "2 contramuslos de pollo sin piel, troceados",
+     "1 taza de arroz",
+     "1 cucharadita de cúrcuma",
+     "1/2 taza de guisantes frescos o congelados",
+     "1 tomate picado",
+     "Cebolla, ajo, perejil y cebollino",
+     "1 cucharada de aceite de oliva"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Doure o frango no azeite com a cebola e o alho até não ter nada rosado",
+     "Junte o tomate, o açafrão e o arroz e refogue por 1 minuto",
+     "Cubra com água quente (2 e 1/2 xícaras) e cozinhe em fogo baixo até o arroz ficar macio, juntando a ervilha no fim",
+     "Separe a porção do bebê antes de salgar o restante",
+     "Desfie o frango tirando os ossos, amasse as ervilhas e finalize com cheiro-verde"
+    ],
+    "en": [
+     "Brown the chicken in the oil with onion and garlic until no pink remains",
+     "Add the tomato, turmeric and rice and stir for 1 minute",
+     "Cover with hot water (2 1/2 cups) and simmer until the rice is soft, adding the peas at the end",
+     "Set aside baby's portion before salting the rest",
+     "Shred the chicken off the bone, squash the peas and finish with herbs"
+    ],
+    "es": [
+     "Dora el pollo en el aceite con la cebolla y el ajo hasta que no quede nada rosado",
+     "Añade el tomate, la cúrcuma y el arroz y rehoga 1 minuto",
+     "Cubre con agua caliente (2 tazas y 1/2) y cuece a fuego bajo hasta que el arroz esté tierno, añadiendo los guisantes al final",
+     "Separa la ración del bebé antes de salar el resto",
+     "Deshebra el pollo quitando los huesos, aplasta los guisantes y termina con las hierbas"
+    ]
+   },
+   "tip": {
+    "pt": "Depois de 1 ano o bebê come a comida da família, picada e na mesma consistência: só falta separar a porção dele antes do sal",
+    "en": "After age 1 babies eat the family's food, chopped and with the same texture: just set their portion aside before salting",
+    "es": "Después del año el bebé come la comida de la familia, picada y con la misma textura: solo hay que apartar su ración antes de salar"
+   },
+   "allergens": [],
+   "safety_note": {
+    "pt": "Ervilha inteira e redonda: amasse levemente até os 2 anos. Confira se não sobrou osso no frango.",
+    "en": "Whole peas are round: squash them lightly until age 2. Check no bones are left in the chicken.",
+    "es": "Los guisantes enteros son redondos: aplástalos un poco hasta los 2 años. Comprueba que no quede ningún hueso en el pollo."
+   },
+   "sources": [
+    "guia2019",
+    "ss_chicken",
+    "nhs_avoid"
+   ]
+  },
+  {
+   "id": "mini_pizza_pao_sirio",
+   "icon": "🍕",
+   "category": "dinner",
+   "ageMonths": 12,
+   "prepTimeMinutes": 15,
+   "isAllergen": true,
+   "name": {
+    "pt": "Mini Pizza de Pão Sírio",
+    "en": "Mini Pita Pizza",
+    "es": "Mini Pizza de Pan de Pita"
+   },
+   "ingredients": {
+    "pt": [
+     "1 pão sírio pequeno, de preferência integral",
+     "2 colheres de sopa de molho de tomate caseiro sem sal",
+     "2 colheres de sopa de muçarela ralada",
+     "Abobrinha e tomate em fatias finas",
+     "Orégano"
+    ],
+    "en": [
+     "1 small pita, preferably whole wheat",
+     "2 tablespoons homemade unsalted tomato sauce",
+     "2 tablespoons grated mozzarella",
+     "Thinly sliced zucchini and tomato",
+     "Oregano"
+    ],
+    "es": [
+     "1 pan de pita pequeño, mejor integral",
+     "2 cucharadas de salsa de tomate casera sin sal",
+     "2 cucharadas de mozzarella rallada",
+     "Calabacín y tomate en láminas finas",
+     "Orégano"
+    ]
+   },
+   "instructions": {
+    "pt": [
+     "Preaqueça o forno a 200 °C",
+     "Espalhe o molho de tomate sobre o pão sírio",
+     "Cubra com os legumes, o queijo e o orégano",
+     "Asse por 8 a 10 minutos, até o queijo derreter",
+     "Espere esfriar e corte em tiras finas"
+    ],
+    "en": [
+     "Preheat the oven to 200 °C (400 °F)",
+     "Spread the tomato sauce over the pita",
+     "Top with the vegetables, cheese and oregano",
+     "Bake 8 to 10 minutes, until the cheese melts",
+     "Let cool and cut into thin strips"
+    ],
+    "es": [
+     "Precalienta el horno a 200 °C",
+     "Unta la salsa de tomate sobre el pan de pita",
+     "Cubre con las verduras, el queso y el orégano",
+     "Hornea de 8 a 10 minutos, hasta que el queso se funda",
+     "Deja enfriar y corta en tiras finas"
+    ]
+   },
+   "tip": {
+    "pt": "Noite de pizza com a família: monte a do bebê primeiro, sem calabresa, presunto ou bacon",
+    "en": "Family pizza night: make baby's first, with no pepperoni, ham or bacon",
+    "es": "Noche de pizza en familia: prepara primero la del bebé, sin chorizo, jamón ni beicon"
+   },
+   "allergens": [
+    "wheat",
+    "milk"
+   ],
+   "safety_note": {
+    "pt": "Embutidos (calabresa, presunto, salame) são ultraprocessados e muito salgados: fora até os 2 anos. Queijo derretido segura calor.",
+    "en": "Processed meats (pepperoni, ham, salami) are ultra-processed and very salty: avoid until 2. Melted cheese holds heat.",
+    "es": "Los embutidos (chorizo, jamón, salami) son ultraprocesados y muy salados: fuera hasta los 2 años. El queso fundido guarda el calor."
+   },
+   "sources": [
+    "guia2019",
+    "ss_bread"
+   ]
+  }
+ ],
+ "info_sections": [
+  {
+   "id": "how_much_to_offer",
+   "key_prefix": "infoHowMuch",
+   "title": {
+    "pt": "Quanto oferecer: fome e saciedade",
+    "en": "How much to offer: hunger and fullness",
+    "es": "Cuánto ofrecer: hambre y saciedad"
+   },
+   "intro": {
+    "pt": "Você decide o que, quando e onde o bebê come. Ele decide se come e quanto come.",
+    "en": "You decide what, when and where baby eats. Baby decides whether to eat and how much.",
+    "es": "Tú decides qué, cuándo y dónde come el bebé. Él decide si come y cuánto."
+   },
+   "items": [
+    {
+     "pt": "Quantidade de referência por almoço ou jantar, no total: 6 meses, 2 a 3 colheres de sopa; 7-8 meses, 3 a 4; 9-11 meses, 4 a 5; 1 a 2 anos, 5 a 6. É só um ponto de partida, não uma meta.",
+     "en": "Rough amount per lunch or dinner, in total: 6 months, 2-3 tablespoons; 7-8 months, 3-4; 9-11 months, 4-5; 1-2 years, 5-6. It is a starting point, not a target.",
+     "es": "Cantidad orientativa por comida o cena, en total: 6 meses, 2-3 cucharadas; 7-8 meses, 3-4; 9-11 meses, 4-5; de 1 a 2 años, 5-6. Es un punto de partida, no una meta."
+    },
+    {
+     "pt": "Sinais de fome: inclina o corpo para a comida, abre a boca, aponta ou pega o alimento, fica animado ao ver a comida.",
+     "en": "Hunger signs: leans toward the food, opens the mouth, points at or grabs food, gets excited when seeing food.",
+     "es": "Señales de hambre: se inclina hacia la comida, abre la boca, señala o coge el alimento, se emociona al ver la comida."
+    },
+    {
+     "pt": "Sinais de saciedade: vira o rosto, fecha a boca, empurra a comida ou a sua mão, come mais devagar, segura a comida na boca sem engolir, brinca com ela ou joga longe.",
+     "en": "Fullness signs: turns the head away, closes the mouth, pushes the food or your hand away, slows down, holds food in the mouth without swallowing, plays with it or throws it.",
+     "es": "Señales de saciedad: gira la cara, cierra la boca, aparta la comida o tu mano, come más despacio, retiene la comida en la boca sin tragar, juega con ella o la tira."
+    },
+    {
+     "pt": "Viu sinal de saciedade? Encerre a refeição. Não insista para raspar o prato.",
+     "en": "See fullness signs? End the meal. Don't push to finish the plate.",
+     "es": "¿Ves señales de saciedad? Termina la comida. No insistas en que deje el plato limpio."
+    },
+    {
+     "pt": "Nada de recompensa, chantagem ou distração (doce, brinquedo, tela) para fazer comer mais.",
+     "en": "No rewards, bribes or distractions (sweets, toys, screens) to make baby eat more.",
+     "es": "Nada de premios, chantajes ni distracciones (dulces, juguetes, pantallas) para que coma más."
+    },
+    {
+     "pt": "Recusou a refeição? Não troque por lanche ou pelo alimento preferido: espere e ofereça de novo mais tarde ou na próxima refeição.",
+     "en": "Refused the meal? Don't swap it for a snack or a favorite food: wait and offer it again later or at the next meal.",
+     "es": "¿Rechazó la comida? No la cambies por un tentempié o su comida favorita: espera y vuelve a ofrecerla más tarde o en la siguiente comida."
+    },
+    {
+     "pt": "O apetite muda de um dia para o outro. Depois de 1 ano o bebê cresce mais devagar e costuma comer menos: é esperado. Quem mostra se ele come o suficiente é a curva de crescimento na Caderneta da Criança.",
+     "en": "Appetite varies day to day. After age 1, growth slows and toddlers often eat less: that is expected. The growth chart at check-ups shows whether they eat enough.",
+     "es": "El apetito cambia de un día a otro. Después del año el bebé crece más despacio y suele comer menos: es lo esperado. La curva de crecimiento en las revisiones muestra si come lo suficiente."
+    }
+   ],
+   "subsections": [],
+   "footer": null,
+   "sources": [
+    "guia2019",
+    "cdc_hunger_full",
+    "who2023",
+    "satter_dor"
+   ],
+   "why_high_value": "The #1 worry of mothers ('is my baby eating enough?') and the app has no portion or cue guidance. Quantities and cue lists come verbatim from Guia 2019 p.114-127 and CDC."
+  },
+  {
+   "id": "milk_and_drinks",
+   "key_prefix": "infoMilkDrinks",
+   "title": {
+    "pt": "Leite, água e outras bebidas",
+    "en": "Milk, water and other drinks",
+    "es": "Leche, agua y otras bebidas"
+   },
+   "intro": {
+    "pt": "Até 1 ano, o leite materno (ou a fórmula) continua sendo o principal alimento. A comida complementa, não substitui.",
+    "en": "Until age 1, breast milk (or formula) is still the main food. Solids complement it, they don't replace it.",
+    "es": "Hasta el año, la leche materna (o la fórmula) sigue siendo el alimento principal. La comida la complementa, no la sustituye."
+   },
+   "items": [
+    {
+     "pt": "Leite materno: em livre demanda, até 2 anos ou mais. Não é preciso trocar por leite de vaca nem por fórmula.",
+     "en": "Breast milk: on demand, up to 2 years or beyond. No need to replace it with cow's milk or formula.",
+     "es": "Leche materna: a demanda, hasta los 2 años o más. No hace falta sustituirla por leche de vaca ni por fórmula."
+    },
+    {
+     "pt": "Fórmula: prepare exatamente como o rótulo indica, sem diluir nem concentrar, no volume orientado pelo pediatra.",
+     "en": "Formula: prepare exactly as the label says, never diluted or concentrated, in the amount your pediatrician advises.",
+     "es": "Fórmula: prepárala exactamente como indica la etiqueta, sin diluir ni concentrar, en la cantidad que indique el pediatra."
+    },
+    {
+     "pt": "Leite de vaca: antes de 1 ano, só como ingrediente (mingau, purê, bolo). Como bebida, a partir de 1 ano, integral e até cerca de 500 ml por dia; mais do que isso tira o apetite e favorece a anemia.",
+     "en": "Cow's milk: before age 1, only as an ingredient (porridge, mash, baking). As a drink from age 1, whole milk, up to about 500 ml (2 cups) a day; more than that dulls appetite and raises anemia risk.",
+     "es": "Leche de vaca: antes del año, solo como ingrediente (papilla, puré, bizcocho). Como bebida desde el año, entera y hasta unos 500 ml al día; más que eso quita el apetito y favorece la anemia."
+    },
+    {
+     "pt": "Composto lácteo não é leite nem fórmula: tem açúcar e aditivos e não é indicado antes dos 2 anos. O rótulo é parecido com o da fórmula; procure as palavras 'composto lácteo'.",
+     "en": "In Brazil, 'composto lácteo' (milk-based drink powder) is neither milk nor formula: it has sugar and additives and isn't suitable before age 2. Check the label carefully.",
+     "es": "Las bebidas lácteas en polvo ('composto lácteo' en Brasil) no son leche ni fórmula: llevan azúcar y aditivos y no son adecuadas antes de los 2 años. Lee bien la etiqueta."
+    },
+    {
+     "pt": "Água: a partir dos 6 meses, em copo aberto ou de transição, entre as refeições. Referência: cerca de 120 a 240 ml por dia dos 6 aos 12 meses e 1 a 4 copos por dia de 1 a 2 anos. Use água filtrada ou fervida.",
+     "en": "Water: from 6 months, in an open or transition cup, between meals. Rough guide: about 120-240 ml (4-8 oz) a day from 6 to 12 months and 1-4 cups a day from 1 to 2 years. Use filtered or boiled water.",
+     "es": "Agua: desde los 6 meses, en vaso abierto o de transición, entre comidas. Orientación: unos 120-240 ml al día de 6 a 12 meses y de 1 a 4 vasos al día de 1 a 2 años. Usa agua filtrada o hervida."
+    },
+    {
+     "pt": "Suco: nenhum antes de 1 ano, nem natural. Depois, prefira a fruta inteira; se oferecer, no máximo 120 ml por dia, no copo, junto de uma refeição.",
+     "en": "Juice: none before age 1, not even fresh. After that, prefer whole fruit; if you offer juice, no more than 120 ml (4 oz) a day, in a cup, with a meal.",
+     "es": "Zumo: nada antes del año, ni natural. Después, mejor la fruta entera; si lo ofreces, como mucho 120 ml al día, en vaso y con una comida."
+    },
+    {
+     "pt": "Água de coco, chás e outras bebidas não substituem a água. Café, mate, chá preto, chá verde e refrigerante têm cafeína: nada disso até os 2 anos.",
+     "en": "Coconut water, teas and other drinks don't replace water. Coffee, maté, black or green tea and soda contain caffeine: none of these until age 2.",
+     "es": "El agua de coco, las infusiones y otras bebidas no sustituyen al agua. El café, el mate, el té negro o verde y los refrescos llevan cafeína: nada de eso hasta los 2 años."
+    }
+   ],
+   "subsections": [],
+   "footer": null,
+   "sources": [
+    "guia2019",
+    "aap_drinks",
+    "aap_starting_solids",
+    "ss_juice"
+   ],
+   "why_high_value": "Mothers ask daily how much milk/water and when cow's milk is allowed; the existing hydration card has no amounts and nothing about 'composto lácteo', a Brazil-specific trap (Guia p.144). Note: the Guia allows swapping formula for whole cow's milk from 9 months; AAP/NHS say 12 months. The block uses the 12-month rule, consistent with the audit's never_before list."
+  },
+  {
+   "id": "meal_routine_by_age",
+   "key_prefix": "infoRoutine",
+   "title": {
+    "pt": "Rotina de refeições por idade",
+    "en": "Meal routine by age",
+    "es": "Rutina de comidas por edad"
+   },
+   "intro": {
+    "pt": "Segundo o Guia Alimentar do Ministério da Saúde. Leite materno sempre que o bebê quiser; com fórmula, ela entra nos horários do leite.",
+    "en": "Based on Brazil's Ministry of Health dietary guide. Breast milk on demand; formula goes in the milk slots.",
+    "es": "Según la guía alimentaria del Ministerio de Salud de Brasil. Leche materna a demanda; la fórmula ocupa los momentos de leche."
+   },
+   "items": [],
+   "subsections": [
+    {
+     "title": {
+      "pt": "6 meses",
+      "en": "6 months",
+      "es": "6 meses"
+     },
+     "items": [
+      {
+       "pt": "Lanche da manhã: fruta. Almoço: o prato completo. Lanche da tarde: fruta.",
+       "en": "Morning snack: fruit. Lunch: the full plate. Afternoon snack: fruit.",
+       "es": "Media mañana: fruta. Comida: el plato completo. Merienda: fruta."
+      },
+      {
+       "pt": "Até completar 7 meses, chegue a 3 refeições: almoço e 2 lanches, ou almoço, jantar e 1 lanche.",
+       "en": "By 7 months, reach 3 meals: lunch and 2 snacks, or lunch, dinner and 1 snack.",
+       "es": "Antes de los 7 meses, llega a 3 comidas: comida y 2 tentempiés, o comida, cena y 1 tentempié."
+      },
+      {
+       "pt": "Comida bem amassada com garfo (sem liquidificar nem peneirar) ou em palitos macios para pegar com a mão.",
+       "en": "Food well mashed with a fork (not blended or sieved) or as soft sticks to hold.",
+       "es": "Comida bien aplastada con tenedor (sin triturar ni colar) o en bastones blandos para coger con la mano."
+      }
+     ],
+     "example_day": {
+      "pt": [
+       "Acordar: leite materno",
+       "Lanche da manhã: manga em tiras",
+       "Almoço: arroz, feijão amassado, carne moída e abóbora",
+       "Lanche da tarde: banana",
+       "Noite: leite materno"
+      ],
+      "en": [
+       "Wake-up: breast milk or formula",
+       "Morning snack: mango strips",
+       "Lunch: rice, mashed beans, ground beef and squash",
+       "Afternoon snack: banana",
+       "Evening: breast milk or formula"
+      ],
+      "es": [
+       "Al despertar: leche materna o fórmula",
+       "Media mañana: mango en tiras",
+       "Comida: arroz, alubias aplastadas, carne picada y calabaza",
+       "Merienda: plátano",
+       "Noche: leche materna o fórmula"
+      ]
+     }
+    },
+    {
+     "title": {
+      "pt": "7 e 8 meses",
+      "en": "7 to 8 months",
+      "es": "7 y 8 meses"
+     },
+     "items": [
+      {
+       "pt": "4 refeições: almoço, jantar e 2 lanches com fruta, além do leite.",
+       "en": "4 meals: lunch, dinner and 2 fruit snacks, plus milk.",
+       "es": "4 comidas: comida, cena y 2 tentempiés de fruta, además de la leche."
+      },
+      {
+       "pt": "Comida menos amassada ou bem picada e mais pedaços macios para comer sozinho.",
+       "en": "Less mashed or finely chopped food and more soft pieces to self-feed.",
+       "es": "Comida menos aplastada o bien picada y más trozos blandos para comer solo."
+      }
+     ],
+     "example_day": {
+      "pt": [
+       "Acordar: leite materno",
+       "Lanche da manhã: mamão em tiras",
+       "Almoço: arroz, feijão, frango desfiado e cenoura + pedaço de laranja",
+       "Lanche da tarde: pera madura em tiras",
+       "Jantar: polenta mole com carne e brócolis",
+       "Antes de dormir: leite materno"
+      ],
+      "en": [
+       "Wake-up: breast milk or formula",
+       "Morning snack: papaya strips",
+       "Lunch: rice, beans, shredded chicken and carrot + a piece of orange",
+       "Afternoon snack: ripe pear strips",
+       "Dinner: soft polenta with beef and broccoli",
+       "Bedtime: breast milk or formula"
+      ],
+      "es": [
+       "Al despertar: leche materna o fórmula",
+       "Media mañana: papaya en tiras",
+       "Comida: arroz, alubias, pollo deshebrado y zanahoria + un trozo de naranja",
+       "Merienda: pera madura en tiras",
+       "Cena: polenta blanda con carne y brócoli",
+       "Antes de dormir: leche materna o fórmula"
+      ]
+     }
+    },
+    {
+     "title": {
+      "pt": "9 a 11 meses",
+      "en": "9 to 11 months",
+      "es": "9 a 11 meses"
+     },
+     "items": [
+      {
+       "pt": "Mesmas 4 refeições. Comida picada na consistência da família; carnes desfiadas.",
+       "en": "Same 4 meals. Chopped family-texture food; shredded meats.",
+       "es": "Las mismas 4 comidas. Comida picada con la textura de la familia; carnes deshebradas."
+      },
+      {
+       "pt": "Pedacinhos macios para treinar a pinça e colher própria para ele tentar sozinho.",
+       "en": "Small soft pieces to practice the pincer grasp and a baby spoon to try alone.",
+       "es": "Trocitos blandos para practicar la pinza y una cuchara para que lo intente solo."
+      }
+     ],
+     "example_day": {
+      "pt": [
+       "Acordar: leite materno",
+       "Lanche da manhã: banana com aveia",
+       "Almoço: arroz, lentilha, picadinho de carne com legumes + mexerica",
+       "Lanche da tarde: melancia sem sementes em tiras",
+       "Jantar: macarrão com molho de tomate, frango e abobrinha",
+       "Antes de dormir: leite materno"
+      ],
+      "en": [
+       "Wake-up: breast milk or formula",
+       "Morning snack: banana with oats",
+       "Lunch: rice, lentils, beef and vegetable bites + tangerine",
+       "Afternoon snack: seedless watermelon strips",
+       "Dinner: pasta with tomato sauce, chicken and zucchini",
+       "Bedtime: breast milk or formula"
+      ],
+      "es": [
+       "Al despertar: leche materna o fórmula",
+       "Media mañana: plátano con avena",
+       "Comida: arroz, lentejas, trocitos de carne con verduras + mandarina",
+       "Merienda: sandía sin pepitas en tiras",
+       "Cena: pasta con tomate, pollo y calabacín",
+       "Antes de dormir: leche materna o fórmula"
+      ]
+     }
+    },
+    {
+     "title": {
+      "pt": "1 a 2 anos",
+      "en": "1 to 2 years",
+      "es": "1 a 2 años"
+     },
+     "items": [
+      {
+       "pt": "Café da manhã, lanche da manhã, almoço, lanche da tarde e jantar, além do leite.",
+       "en": "Breakfast, morning snack, lunch, afternoon snack and dinner, plus milk.",
+       "es": "Desayuno, media mañana, comida, merienda y cena, además de la leche."
+      },
+      {
+       "pt": "No café e no lanche da tarde: fruta, ou cereal (pão caseiro, aveia, cuscuz de milho), ou raiz (aipim, batata-doce, inhame).",
+       "en": "Breakfast and afternoon snack: fruit, or a grain (homemade bread, oats, corn couscous), or a root (cassava, sweet potato, yam).",
+       "es": "Desayuno y merienda: fruta, o un cereal (pan casero, avena, cuscús de maíz), o un tubérculo (yuca, boniato, ñame)."
+      },
+      {
+       "pt": "Come a comida da família, em pedaços maiores. A porção dele sai da panela antes do sal.",
+       "en": "Eats the family's food in bigger pieces. Their portion leaves the pot before the salt goes in.",
+       "es": "Come la comida de la familia en trozos más grandes. Su ración sale de la olla antes de echar la sal."
+      }
+     ],
+     "example_day": {
+      "pt": [
+       "Café da manhã: leite e cuscuz de milho com ovo",
+       "Lanche da manhã: goiaba",
+       "Almoço: arroz, feijão, carne de panela, couve refogada + laranja",
+       "Lanche da tarde: batata-doce cozida e leite",
+       "Jantar: galinhada com legumes",
+       "Antes de dormir: leite"
+      ],
+      "en": [
+       "Breakfast: milk and corn couscous with egg",
+       "Morning snack: guava",
+       "Lunch: rice, beans, pot roast, sautéed greens + orange",
+       "Afternoon snack: boiled sweet potato and milk",
+       "Dinner: chicken and turmeric rice with vegetables",
+       "Bedtime: milk"
+      ],
+      "es": [
+       "Desayuno: leche y cuscús de maíz con huevo",
+       "Media mañana: guayaba",
+       "Comida: arroz, alubias, carne guisada, verdura salteada + naranja",
+       "Merienda: boniato cocido y leche",
+       "Cena: arroz con pollo y verduras",
+       "Antes de dormir: leche"
+      ]
+     }
+    }
+   ],
+   "footer": {
+    "pt": "Horários são flexíveis: o importante é ter rotina, com intervalos entre as refeições, sem beliscar.",
+    "en": "Times are flexible: what matters is a routine with gaps between meals and no grazing.",
+    "es": "Los horarios son flexibles: lo importante es tener rutina, con intervalos entre comidas y sin picoteo."
+   },
+   "sources": [
+    "guia2019",
+    "who2023"
+   ],
+   "why_high_value": "Competitors sell meal plans as premium (BLW Meals monthly plans, Solid Starts daily plan). This gives a free-to-show, Brazil-official routine plus one example day per age, built only from foods/recipes already in the app."
+  },
+  {
+   "id": "build_the_plate",
+   "key_prefix": "infoPlate",
+   "title": {
+    "pt": "Monte o prato do almoço e do jantar",
+    "en": "Build the lunch and dinner plate",
+    "es": "Cómo montar el plato de la comida y la cena"
+   },
+   "intro": {
+    "pt": "A fórmula do Guia Alimentar, em toda refeição principal:",
+    "en": "Brazil's dietary guide formula, at every main meal:",
+    "es": "La fórmula de la guía alimentaria de Brasil, en cada comida principal:"
+   },
+   "items": [
+    {
+     "pt": "1 cereal ou raiz: arroz, milho, macarrão, batata, mandioca, inhame, mandioquinha",
+     "en": "1 grain or root: rice, corn, pasta, potato, cassava, yam, arracacha",
+     "es": "1 cereal o tubérculo: arroz, maíz, pasta, patata, yuca, ñame, arracacha"
+    },
+    {
+     "pt": "1 do grupo dos feijões: feijão, lentilha, grão-de-bico, ervilha seca",
+     "en": "1 legume: beans, lentils, chickpeas, split peas",
+     "es": "1 legumbre: alubias, lentejas, garbanzos, guisantes secos"
+    },
+    {
+     "pt": "1 ou mais legumes e verduras",
+     "en": "1 or more vegetables and greens",
+     "es": "1 o más verduras y hortalizas"
+    },
+    {
+     "pt": "1 carne ou ovo: boi, frango, peixe, porco, fígado ou ovo bem cozido",
+     "en": "1 meat or egg: beef, chicken, fish, pork, liver or well-cooked egg",
+     "es": "1 carne o huevo: ternera, pollo, pescado, cerdo, hígado o huevo bien cocido"
+    },
+    {
+     "pt": "Um pedaço pequeno de fruta junto da refeição ajuda a absorver o ferro",
+     "en": "A small piece of fruit with the meal helps iron absorption",
+     "es": "Un trocito de fruta con la comida ayuda a absorber el hierro"
+    },
+    {
+     "pt": "Alimentos separados no prato, para o bebê conhecer cada sabor e cor; umedeça com o caldo do cozimento",
+     "en": "Keep foods separate on the plate so baby learns each flavor and color; moisten with cooking liquid",
+     "es": "Alimentos separados en el plato para que el bebé conozca cada sabor y color; humedece con el caldo de cocción"
+    },
+    {
+     "pt": "Tempere com alho, cebola, ervas e especiarias; nada de caldo pronto em cubo ou tempero industrializado",
+     "en": "Season with garlic, onion, herbs and spices; no stock cubes or ready-made seasoning mixes",
+     "es": "Condimenta con ajo, cebolla, hierbas y especias; nada de pastillas de caldo ni sazonadores industriales"
+    }
+   ],
+   "subsections": [],
+   "footer": null,
+   "sources": [
+    "guia2019"
+   ],
+   "why_high_value": "Turns the existing generic 'Alimentação equilibrada' card into the concrete 4-group plate the Brazilian pediatric system teaches (Guia p.117/120/123/127); mothers recognize it from the UBS."
+  },
+  {
+   "id": "iron_and_supplements",
+   "key_prefix": "infoIronSupp",
+   "title": {
+    "pt": "Ferro e vitaminas: o que vale saber",
+    "en": "Iron and vitamins: what to know",
+    "es": "Hierro y vitaminas: lo que conviene saber"
+   },
+   "intro": {
+    "pt": "Por volta dos 6 meses as reservas de ferro do bebê acabam, e a anemia é comum no Brasil nessa fase.",
+    "en": "Around 6 months baby's iron stores run low, and anemia is common at this age.",
+    "es": "Hacia los 6 meses se agotan las reservas de hierro del bebé y la anemia es frecuente a esta edad."
+   },
+   "items": [
+    {
+     "pt": "Ofereça uma fonte de ferro em todo almoço e jantar: carne vermelha, coxa de frango, peixe, ovo, feijão, lentilha, grão-de-bico.",
+     "en": "Offer an iron source at every lunch and dinner: red meat, chicken thigh, fish, egg, beans, lentils, chickpeas.",
+     "es": "Ofrece una fuente de hierro en cada comida y cena: carne roja, contramuslo de pollo, pescado, huevo, alubias, lentejas, garbanzos."
+    },
+    {
+     "pt": "Fígado é campeão de ferro, mas tem muita vitamina A: pouca quantidade, 1 a 2 vezes por semana.",
+     "en": "Liver is an iron champion but very high in vitamin A: small amounts, 1-2 times a week.",
+     "es": "El hígado es campeón en hierro pero tiene mucha vitamina A: poca cantidad, 1 o 2 veces por semana."
+    },
+    {
+     "pt": "Junte vitamina C na mesma refeição: laranja, acerola, goiaba, mexerica, tomate.",
+     "en": "Add vitamin C at the same meal: orange, guava, tangerine, kiwi, tomato.",
+     "es": "Añade vitamina C en la misma comida: naranja, guayaba, mandarina, kiwi, tomate."
+    },
+    {
+     "pt": "Leite de vaca em excesso, café, mate, chá preto e refrigerante de cola atrapalham a absorção de ferro.",
+     "en": "Too much cow's milk, coffee, maté, black tea and cola reduce iron absorption.",
+     "es": "El exceso de leche de vaca, el café, el mate, el té negro y los refrescos de cola dificultan la absorción del hierro."
+    },
+    {
+     "pt": "Suplemento de ferro: a Sociedade Brasileira de Pediatria e o Ministério da Saúde recomendam ferro em gotas para os bebês, em geral dos 6 aos 24 meses (antes, a partir dos 3 meses, se houver fator de risco; prematuros, mais cedo). A dose é do pediatra.",
+     "en": "Iron drops: Brazil's pediatric society (SBP) and Ministry of Health recommend preventive iron drops for babies, usually from 6 to 24 months (from 3 months with risk factors; earlier for preemies). Your pediatrician sets the dose.",
+     "es": "Hierro en gotas: la Sociedad Brasileña de Pediatría y el Ministerio de Salud recomiendan hierro preventivo, en general de los 6 a los 24 meses (desde los 3 meses si hay factores de riesgo; antes en prematuros). La dosis la decide el pediatra."
+    },
+    {
+     "pt": "Vitamina D: a SBP e a Academia Americana de Pediatria recomendam 400 UI por dia no primeiro ano (600 UI no segundo, pela SBP). Confirme com o pediatra.",
+     "en": "Vitamin D: the AAP and Brazil's SBP recommend 400 IU a day in the first year (600 IU after). Check with your pediatrician.",
+     "es": "Vitamina D: la Academia Americana de Pediatría y la SBP recomiendan 400 UI al día el primer año (600 UI después). Confírmalo con el pediatra."
+    },
+    {
+     "pt": "Ferro em gotas pode escurecer o cocô e manchar os dentes: dê com um pouco de água e limpe a boca depois.",
+     "en": "Iron drops can darken stools and stain teeth: give with a little water and wipe the mouth afterwards.",
+     "es": "El hierro en gotas puede oscurecer las heces y manchar los dientes: dalo con un poco de agua y limpia la boca después."
+    }
+   ],
+   "subsections": [],
+   "footer": {
+    "pt": "Nunca dê suplemento sem a orientação do pediatra.",
+    "en": "Never give supplements without your pediatrician's advice.",
+    "es": "Nunca des suplementos sin indicación del pediatra."
+   },
+   "sources": [
+    "sbp_ferro_2021",
+    "sbp_vitamina_d",
+    "aap_vitamin_d",
+    "guia2019",
+    "ss_chicken_liver",
+    "ss_beef_liver"
+   ],
+   "why_high_value": "Extends the existing ironRich card (foods + vitamin C) with what Brazilian pediatricians actually prescribe (SBP 2021: 1 mg/kg/day 180 days to 24 months; vitamin D 400/600 UI) and the liver limit. Note for the reviewer: the 'darkens stools / stains teeth' line is common pediatric counseling but is NOT in the cited sources; drop it if the owner wants every line sourced."
+  },
+  {
+   "id": "poop_constipation",
+   "key_prefix": "infoPoop",
+   "title": {
+    "pt": "Cocô e intestino preso",
+    "en": "Poop changes and constipation",
+    "es": "Cambios en las heces y estreñimiento"
+   },
+   "intro": {
+    "pt": "Quando a comida entra, o cocô muda. Quase sempre é normal.",
+    "en": "When solids start, poop changes. It is almost always normal.",
+    "es": "Cuando empieza la comida, las heces cambian. Casi siempre es normal."
+   },
+   "items": [
+    {
+     "pt": "Normal: fezes mais firmes e com cheiro mais forte, de cor variada pela comida (laranja da cenoura, vermelho da beterraba, verde das folhas) e com pedaços inteiros de feijão, milho ou casca de tomate.",
+     "en": "Normal: firmer, smellier stools, colored by food (orange from carrot, red from beet, green from greens), with whole bits of beans, corn or tomato skin.",
+     "es": "Normal: heces más firmes y con más olor, de color variado por la comida (naranja de la zanahoria, rojo de la remolacha, verde de las hojas) y con trocitos enteros de alubias, maíz o piel de tomate."
+    },
+    {
+     "pt": "Esforço, careta e rosto vermelho para fazer cocô são comuns e não significam intestino preso, se o cocô sai macio.",
+     "en": "Straining, grimacing and a red face while pooping are common and don't mean constipation if the stool comes out soft.",
+     "es": "Hacer fuerza, poner caras o ponerse rojo al hacer caca es habitual y no significa estreñimiento si las heces salen blandas."
+    },
+    {
+     "pt": "Intestino preso: cocô duro, em bolinhas, que dói para sair, ou muito menos vezes que o normal do seu bebê.",
+     "en": "Constipation: hard, pellet-like stools that hurt to pass, or far fewer poops than your baby's usual.",
+     "es": "Estreñimiento: heces duras, en bolitas, que duelen al salir, o muchas menos veces de lo habitual en tu bebé."
+    },
+    {
+     "pt": "O que ajuda: água em copo várias vezes ao dia, entre as refeições; frutas como mamão, ameixa, pera, laranja com bagaço e kiwi; feijão, legumes, verduras e aveia.",
+     "en": "What helps: water from a cup several times a day, between meals; fruits like papaya, prunes, pears and kiwi; beans, vegetables, greens and oats.",
+     "es": "Lo que ayuda: agua en vaso varias veces al día, entre comidas; frutas como papaya, ciruelas, pera y kiwi; legumbres, verduras, hortalizas y avena."
+    },
+    {
+     "pt": "Prefira a fruta inteira ao suco: o suco coado perde a fibra que solta o intestino.",
+     "en": "Prefer whole fruit to juice: strained juice loses the fiber that keeps things moving.",
+     "es": "Mejor la fruta entera que el zumo: el zumo colado pierde la fibra que ayuda al intestino."
+    },
+    {
+     "pt": "Procure o pediatra se houver sangue no cocô, choro intenso, barriga muito estufada, vômito, mais de 10 minutos de esforço sem conseguir, ou se não melhorar com a alimentação.",
+     "en": "See your pediatrician if there is blood in the stool, intense crying, a very swollen belly, vomiting, more than 10 minutes of straining without success, or no improvement with diet.",
+     "es": "Consulta al pediatra si hay sangre en las heces, llanto intenso, barriga muy hinchada, vómitos, más de 10 minutos de esfuerzo sin éxito o si no mejora con la alimentación."
+    }
+   ],
+   "subsections": [],
+   "footer": null,
+   "sources": [
+    "guia2019",
+    "aap_constipation"
+   ],
+   "why_high_value": "Constipation is one of the most common reasons mothers search during weaning and the app says nothing about it (Guia p.84/108; AAP)."
+  },
+  {
+   "id": "store_freeze_reheat",
+   "key_prefix": "infoStorage",
+   "title": {
+    "pt": "Guardar, congelar e esquentar",
+    "en": "Storing, freezing and reheating",
+    "es": "Guardar, congelar y recalentar"
+   },
+   "intro": {
+    "pt": "Cozinhar uma vez e guardar porções economiza tempo, desde que com estes cuidados:",
+    "en": "Batch cooking saves time, as long as you follow these rules:",
+    "es": "Cocinar una vez y guardar porciones ahorra tiempo, siempre con estos cuidados:"
+   },
+   "items": [
+    {
+     "pt": "Não deixe a comida esfriando em cima do fogão: guarde na geladeira em até 1 a 2 horas, em potes tampados.",
+     "en": "Don't leave food cooling on the stove: refrigerate within 1-2 hours, in covered containers.",
+     "es": "No dejes la comida enfriándose sobre el fuego: guárdala en la nevera en 1-2 horas como máximo, en recipientes tapados."
+    },
+    {
+     "pt": "Geladeira: use em até 2 dias. Peixe cozido e arroz, em até 1 dia.",
+     "en": "Fridge: use within 2 days. Cooked fish and rice, within 1 day.",
+     "es": "Nevera: consúmela en 2 días como máximo. Pescado cocido y arroz, en 1 día."
+    },
+    {
+     "pt": "Congelador da geladeira de uma porta: até 10 dias. Freezer: até 30 dias. Congele em forminhas de gelo ou potinhos com a data.",
+     "en": "Freezer compartment of a single-door fridge: up to 10 days. Separate freezer: up to 30 days. Freeze in ice cube trays or small pots labeled with the date.",
+     "es": "Congelador de una nevera de una puerta: hasta 10 días. Congelador independiente: hasta 30 días. Congela en cubiteras o tarritos con la fecha."
+    },
+    {
+     "pt": "Descongele na geladeira ou na função descongelar do micro-ondas, nunca na pia. Use em até 24 horas e nunca congele de novo.",
+     "en": "Thaw in the fridge or with the microwave's defrost setting, never on the counter. Use within 24 hours and never refreeze.",
+     "es": "Descongela en la nevera o con la función de descongelar del microondas, nunca en la encimera. Úsala en 24 horas y nunca la vuelvas a congelar."
+    },
+    {
+     "pt": "Esquente até sair vapor por igual, mexa bem (o micro-ondas deixa pontos muito quentes), espere amornar e teste a temperatura. Reaqueça só uma vez.",
+     "en": "Reheat until steaming all the way through, stir well (microwaves leave hot spots), let it cool and test the temperature. Reheat only once.",
+     "es": "Recalienta hasta que humee por igual, remueve bien (el microondas deja puntos muy calientes), deja templar y prueba la temperatura. Recalienta solo una vez."
+    },
+    {
+     "pt": "O que sobrou no prato do bebê vai para o lixo, mesmo que ele não tenha tocado: não guarde para a próxima refeição.",
+     "en": "Whatever is left on baby's plate goes in the bin, even if untouched: don't keep it for the next meal.",
+     "es": "Lo que sobra en el plato del bebé se tira, aunque no lo haya tocado: no lo guardes para la siguiente comida."
+    },
+    {
+     "pt": "Leite materno ordenhado: até 12 horas na prateleira de cima da geladeira (nunca na porta) e até 15 dias no congelador ou freezer.",
+     "en": "Expressed breast milk: up to 12 hours on the top shelf of the fridge (never the door) and up to 15 days in the freezer.",
+     "es": "Leche materna extraída: hasta 12 horas en la balda superior de la nevera (nunca en la puerta) y hasta 15 días en el congelador."
+    }
+   ],
+   "subsections": [],
+   "footer": null,
+   "sources": [
+    "guia2019",
+    "nhs_storing"
+   ],
+   "why_high_value": "Batch-cooking is how working mothers make BLW viable; nothing in the app covers food safety of leftovers. Times: Guia p.169 (fridge 3 days for cooked food; 10 days freezer compartment; 30 days freezer; cooked fish 1 day) and NHS (baby food 2 days, rice 24 h, reheat once). The block uses the stricter of the two. Breast-milk storage from Guia p.59."
+  },
+  {
+   "id": "labels_ultraprocessed",
+   "key_prefix": "infoLabels",
+   "title": {
+    "pt": "Rótulos: o que parece de bebê e não é",
+    "en": "Labels: looks like baby food, but isn't",
+    "es": "Etiquetas: parece para bebés y no lo es"
+   },
+   "intro": {
+    "pt": "Até os 2 anos, nada de açúcar nem ultraprocessados. Muitos produtos vendidos para crianças são exatamente isso.",
+    "en": "Until age 2, no sugar and no ultra-processed foods. Many products marketed for kids are exactly that.",
+    "es": "Hasta los 2 años, nada de azúcar ni ultraprocesados. Muchos productos para niños son justamente eso."
+   },
+   "items": [
+    {
+     "pt": "Leia a lista de ingredientes: 5 ou mais ingredientes, com nomes que você não usa em casa, indicam um ultraprocessado.",
+     "en": "Read the ingredient list: 5 or more ingredients, with names you don't use at home, signal an ultra-processed food.",
+     "es": "Lee la lista de ingredientes: 5 o más ingredientes, con nombres que no usas en casa, indican un ultraprocesado."
+    },
+    {
+     "pt": "O açúcar se esconde com outros nomes: maltodextrina, dextrose, xarope de milho, xarope de malte, açúcar invertido.",
+     "en": "Sugar hides under other names: maltodextrin, dextrose, corn syrup, malt syrup, invert sugar.",
+     "es": "El azúcar se esconde con otros nombres: maltodextrina, dextrosa, jarabe de maíz, jarabe de malta, azúcar invertido."
+    },
+    {
+     "pt": "Adoçante também não: aspartame, sucralose, ciclamato, acessulfame, estévia, xilitol e sorbitol não são indicados para crianças.",
+     "en": "No sweeteners either: aspartame, sucralose, cyclamate, acesulfame, stevia, xylitol and sorbitol are not recommended for children.",
+     "es": "Tampoco edulcorantes: aspartamo, sucralosa, ciclamato, acesulfamo, estevia, xilitol y sorbitol no se recomiendan en niños."
+    },
+    {
+     "pt": "Parece leite, mas não é: iogurte com sabor, petit suisse, bebida láctea, achocolatado, leite fermentado e composto lácteo.",
+     "en": "Looks like dairy but isn't: flavored yogurt, fromage frais pots, yogurt drinks, chocolate milk, fermented milk drinks and milk-based drink powders.",
+     "es": "Parece leche pero no lo es: yogur de sabores, petit suisse, bebidas lácteas, batidos de cacao, leches fermentadas y preparados lácteos en polvo."
+    },
+    {
+     "pt": "Biscoitos (maisena, água e sal, cream cracker, recheados), farinhas instantâneas com açúcar para mingau, gelatina, suco de caixinha, salgadinho, nugget, salsicha e macarrão instantâneo ficam fora até os 2 anos.",
+     "en": "Biscuits and crackers, sugary instant cereal mixes, flavored gelatin, boxed juice, chips, nuggets, hot dogs and instant noodles stay off the menu until age 2.",
+     "es": "Galletas, harinas instantáneas azucaradas para papilla, gelatina de sabores, zumo de brick, snacks de bolsa, nuggets, salchichas y fideos instantáneos quedan fuera hasta los 2 años."
+    },
+    {
+     "pt": "Papinha pronta não é necessária: a comida de casa, amassada ou em pedaços, é mais nutritiva e ensina o sabor real dos alimentos.",
+     "en": "Ready-made baby food isn't needed: home food, mashed or in pieces, is more nutritious and teaches the real taste of food.",
+     "es": "Los potitos no son necesarios: la comida casera, aplastada o en trozos, es más nutritiva y enseña el sabor real de los alimentos."
+    }
+   ],
+   "subsections": [],
+   "footer": null,
+   "sources": [
+    "guia2019"
+   ],
+   "why_high_value": "Brazil-specific and the most actionable 'what NOT to buy' guidance (Guia p.69-75, 88, 144). The audit's never_before list says 'no ultra-processed before 2' but not how to recognize them in the supermarket."
+  },
+  {
+   "id": "daycare_outings_sick",
+   "key_prefix": "infoRoutineChanges",
+   "title": {
+    "pt": "Creche, passeios e dias de doença",
+    "en": "Daycare, outings and sick days",
+    "es": "Guardería, salidas y días de enfermedad"
+   },
+   "intro": null,
+   "items": [],
+   "subsections": [
+    {
+     "title": {
+      "pt": "Creche e cuidadores",
+      "en": "Daycare and caregivers",
+      "es": "Guardería y cuidadores"
+     },
+     "items": [
+      {
+       "pt": "Conte à equipe o que o bebê já come, como ele come (BLW, colher ou os dois) e as alergias. Em caso de alergia, leve relatório médico.",
+       "en": "Tell the staff what baby already eats, how (BLW, spoon or both) and any allergies. For allergies, bring a doctor's note.",
+       "es": "Cuenta al personal qué come ya el bebé, cómo (BLW, cuchara o ambos) y sus alergias. Si tiene alergias, lleva un informe médico."
+      },
+      {
+       "pt": "Peça o cardápio: é direito da família. Biscoitos, achocolatados e outras bebidas adoçadas não deveriam estar nele.",
+       "en": "Ask for the menu: you have the right to see it. Cookies, chocolate drinks and other sweetened drinks shouldn't be on it.",
+       "es": "Pide el menú: tienes derecho a conocerlo. Las galletas, el cacao azucarado y otras bebidas dulces no deberían estar en él."
+      },
+      {
+       "pt": "Na volta para casa, não precisa repetir a refeição: veja o que ele aceitou, a que horas comeu e o apetite.",
+       "en": "Back home, no need to repeat the meal: check what baby ate, when, and how hungry they are.",
+       "es": "Al volver a casa no hace falta repetir la comida: mira qué aceptó, a qué hora comió y cuánta hambre tiene."
+      }
+     ]
+    },
+    {
+     "title": {
+      "pt": "Passeios, festas e restaurante",
+      "en": "Outings, parties and eating out",
+      "es": "Salidas, fiestas y restaurantes"
+     },
+     "items": [
+      {
+       "pt": "Leve de casa uma fruta ou um lanche que ele goste: evita doces, balas e salgadinhos.",
+       "en": "Bring fruit or a snack baby likes from home: it avoids sweets and chips.",
+       "es": "Lleva de casa una fruta o un tentempié que le guste: evita dulces y snacks."
+      },
+      {
+       "pt": "No restaurante, escolha pratos simples (arroz, feijão, legumes, carne grelhada), peça sem sal quando possível e corte no formato da idade.",
+       "en": "At restaurants, pick simple dishes (rice, beans, vegetables, grilled meat), ask for no salt when possible and cut to the right shape for age.",
+       "es": "En el restaurante, elige platos sencillos (arroz, legumbres, verduras, carne a la plancha), pide sin sal si es posible y corta según la edad."
+      },
+      {
+       "pt": "Mesmo fora de casa: bebê sentado, um adulto olhando, nunca comendo no carro ou no carrinho.",
+       "en": "Even away from home: baby seated, an adult watching, never eating in the car or stroller.",
+       "es": "Incluso fuera de casa: bebé sentado, un adulto mirando y nunca comiendo en el coche o en la silla de paseo."
+      }
+     ]
+    },
+    {
+     "title": {
+      "pt": "Quando o bebê está doente",
+      "en": "When baby is sick",
+      "es": "Cuando el bebé está enfermo"
+     },
+     "items": [
+      {
+       "pt": "É normal comer menos. Ofereça o peito mais vezes e porções pequenas com mais frequência, na textura que ele preferir.",
+       "en": "Eating less is normal. Offer breast milk more often and small portions more frequently, in the texture baby prefers.",
+       "es": "Es normal que coma menos. Ofrece el pecho más a menudo y raciones pequeñas con más frecuencia, con la textura que prefiera."
+      },
+      {
+       "pt": "Com febre, vômito ou diarreia, ofereça mais água entre as refeições. Não é preciso tirar nenhum alimento natural do cardápio.",
+       "en": "With fever, vomiting or diarrhea, offer extra water between meals. There is no need to cut any whole food from the menu.",
+       "es": "Con fiebre, vómitos o diarrea, ofrece más agua entre comidas. No hace falta quitar ningún alimento natural del menú."
+      },
+      {
+       "pt": "Na recuperação o apetite volta, às vezes maior: aumente as porções.",
+       "en": "During recovery appetite returns, sometimes bigger: increase portions.",
+       "es": "En la recuperación vuelve el apetito, a veces mayor: aumenta las raciones."
+      },
+      {
+       "pt": "Procure atendimento se ele recusar líquidos, fizer pouco xixi, estiver muito molinho ou com dificuldade para respirar.",
+       "en": "Seek care if baby refuses fluids, has few wet diapers, is very floppy or has trouble breathing.",
+       "es": "Busca atención si rechaza los líquidos, moja pocos pañales, está muy decaído o le cuesta respirar."
+      }
+     ]
+    }
+   ],
+   "footer": null,
+   "sources": [
+    "guia2019"
+   ],
+   "why_high_value": "Covers the three real-life moments where BLW routines break (Guia p.124, 192-194, 200-201). The 'seek care' red flags in the sick-day list are standard pediatric counseling and not a quote from the Guia."
+  }
+ ],
+ "ui_placement": [
+  {
+   "block": "recipes (25 new)",
+   "screen": "lib/data/recipes_data.dart + recipes_screen.dart (reached from the Foods tab shortcut)",
+   "how": "Append each recipe at the END of _recipesPtBR/_recipesEnUS/_recipesEsES (same id in the 3 lists). No UI change needed: they render in the existing list and RecipeDetailScreen. If the allergens/safety_note fields land, show safety_note as a one-line red-tinted row right under the info badges in RecipeDetailScreen, above Ingredients.",
+   "ui_change": "none (data only); optional 1 row for safety_note"
+  },
+  {
+   "block": "how_much_to_offer",
+   "screen": "tips_screen.dart > Getting Started (new 4th card, after howToCut)",
+   "how": "One _buildTipCard with icon CupertinoIcons.chart_bar_alt_fill. Render intro as the first paragraph and items as bullets joined with '\\n\\n• ' into the existing content String, so no widget change is needed.",
+   "ui_change": "1 new card, existing widget"
+  },
+  {
+   "block": "meal_routine_by_age",
+   "screen": "tips_screen.dart > new section header 'Rotina por idade / Routine by age / Rutina por edad' placed right after Getting Started (before Safety only if the safety section is not moved to the top; the audit moves Safety first, so this goes after Safety)",
+   "how": "4 _buildTipCards, one per age band (6m, 7-8m, 9-11m, 1-2y), each content = items + a 'Um dia de exemplo:' line with example_day joined by line breaks. Optional improvement: auto-expand the card matching the baby's current age (babyAge already exists in storage/onboarding).",
+   "ui_change": "1 section header + 4 cards, existing widget"
+  },
+  {
+   "block": "build_the_plate",
+   "screen": "tips_screen.dart > Nutrition (REPLACES the content of balancedDiet)",
+   "how": "Keep the balancedDiet card and key; swap balancedDietContent for intro + items. Title becomes 'Monte o prato / Build the plate / Cómo montar el plato'. Same card count as today.",
+   "ui_change": "text only"
+  },
+  {
+   "block": "iron_and_supplements",
+   "screen": "tips_screen.dart > Nutrition (EXTENDS ironRich)",
+   "how": "Replace ironRichContent with this block (it keeps the food list + vitamin C tip the audit fixed and adds supplements, liver limit, inhibitors). Footer line in bold at the end.",
+   "ui_change": "text only"
+  },
+  {
+   "block": "milk_and_drinks",
+   "screen": "tips_screen.dart > Practical Tips (REPLACES the content of hydration)",
+   "how": "Rename the 'Água e hidratação' card to 'Leite, água e outras bebidas' and use intro + items as its content. Same card, same icon (drop).",
+   "ui_change": "text only"
+  },
+  {
+   "block": "poop_constipation",
+   "screen": "tips_screen.dart > Nutrition (new card after varietyTip)",
+   "how": "New _buildTipCard after varietyTip, icon CupertinoIcons.info_circle_fill. Content = intro + items as bullets.",
+   "ui_change": "1 new card"
+  },
+  {
+   "block": "store_freeze_reheat",
+   "screen": "recipes_screen.dart (top) + tips_screen.dart > Practical Tips",
+   "how": "Primary: a collapsible card 'Guardar e congelar' under the existing _buildSafetyNotice on RecipesScreen (mothers batch-cook from recipes). Secondary: the same content as a tip card in Practical Tips. Reuse the same l10n keys in both places.",
+   "ui_change": "1 collapsible card on Recipes + 1 tip card"
+  },
+  {
+   "block": "labels_ultraprocessed",
+   "screen": "tips_screen.dart > Safety (after the audit's never_before / forbiddenFoods card)",
+   "how": "New _buildTipCard titled 'Rótulos: o que parece de bebê e não é'. It complements, not repeats, the before_2_years list: that list says WHAT to avoid; this card says HOW to spot it.",
+   "ui_change": "1 new card"
+  },
+  {
+   "block": "daycare_outings_sick",
+   "screen": "tips_screen.dart > Practical Tips (new card after familyMeals)",
+   "how": "One _buildTipCard with 3 bold sub-headers (Creche / Passeios / Doente) inside the content String.",
+   "ui_change": "1 new card"
+  },
+  {
+   "block": "foods_to_add (10)",
+   "screen": "lib/data/foods_data.dart + app_localizations.dart (food_<id>/prep_<id>/allergen_<id> keys in pt/en/es) + foods_screen.dart",
+   "how": "Add as normal Food entries. For the 4 avoid-type entries (suco_fruta, iogurte_com_sabor, biscoito_industrializado, cafe_cha) reuse whatever the implementer does for mel/salsicha from the audit (an 'avoid' category or an 'Evitar até X' badge driven by avoid_before_months); minimumAge stays afterOneYear because AgeGroup has no 24-month value.",
+   "ui_change": "data + same badge mechanism as the audit's avoid foods"
+  },
+  {
+   "block": "paywall note",
+   "screen": "recipes_data.dart freeRecipeIds()",
+   "how": "Appending keeps today's free set (first 2 per category). If the owner wants the new Brazilian staples to sell the app, move 1-2 of them (e.g. feijao_arroz_amassadinho, frango_mandioquinha) to the top of their category so they become free samples. The info_sections should stay free: they are safety/health guidance.",
+   "ui_change": "decision for the owner"
+  }
+ ],
+ "foods_to_add": [
+  {
+   "id": "acerola",
+   "names": {
+    "pt": "Acerola",
+    "en": "Acerola (Barbados cherry)",
+    "es": "Acerola"
+   },
+   "icon": "🍒",
+   "category": "fruits",
+   "minimumAge": "sixMonths",
+   "prep": {
+    "pt": "Retire os caroços e ofereça só a polpa, amassada ou misturada em iogurte natural, mingau ou outra fruta amassada. Nunca inteira: é pequena, redonda e tem caroço. Ótima para servir junto do almoço, porque a vitamina C ajuda a absorver o ferro.",
+    "en": "Remove the seeds and serve only the pulp, mashed or stirred into plain yogurt, porridge or another mashed fruit. Never whole: it is small, round and has seeds. Great alongside lunch, as its vitamin C helps iron absorption.",
+    "es": "Quita las semillas y ofrece solo la pulpa, aplastada o mezclada con yogur natural, papilla u otra fruta aplastada. Nunca entera: es pequeña, redonda y tiene semillas. Ideal con la comida, porque su vitamina C ayuda a absorber el hierro."
+   },
+   "isAllergen": false,
+   "allergenInfo": null,
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Acerola inteira é como uva e ainda tem caroço: alto risco de engasgo.",
+    "en": "Whole acerola is like a grape and has seeds: high choking risk.",
+    "es": "La acerola entera es como una uva y además tiene semillas: alto riesgo de atragantamiento."
+   },
+   "sources": [
+    "guia2019",
+    "cdc_choking"
+   ],
+   "reason": "Very common Brazilian fruit (listed in Guia p.83), usually eaten whole by adults; same small-round-with-seed hazard as grapes and jabuticaba. Not in the app nor in the audits."
+  },
+  {
+   "id": "acai",
+   "names": {
+    "pt": "Açaí (polpa pura)",
+    "en": "Açaí (pure pulp)",
+    "es": "Açaí (pulpa pura)"
+   },
+   "icon": "🫐",
+   "category": "fruits",
+   "minimumAge": "sixMonths",
+   "prep": {
+    "pt": "Use polpa pura, sem açúcar e pasteurizada, misturada em iogurte natural, mingau ou banana amassada. O açaí na tigela de lanchonete leva xarope de guaraná, açúcar, granola e leite condensado: não é para o bebê.",
+    "en": "Use pure, unsweetened, pasteurized pulp stirred into plain yogurt, porridge or mashed banana. Açaí bowls from shops contain guaraná syrup, sugar, granola and condensed milk: not for babies.",
+    "es": "Usa pulpa pura, sin azúcar y pasteurizada, mezclada con yogur natural, papilla o plátano aplastado. Los bols de açaí de cafetería llevan jarabe de guaraná, azúcar, granola y leche condensada: no son para bebés."
+   },
+   "isAllergen": false,
+   "allergenInfo": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Compre polpa pasteurizada ou branqueada, de origem confiável: açaí mal processado já transmitiu doença de Chagas. O fruto inteiro tem caroço: nunca ofereça.",
+    "en": "Buy pasteurized or blanched pulp from a trusted source: poorly processed açaí has transmitted Chagas disease. The whole berry has a pit: never offer it.",
+    "es": "Compra pulpa pasteurizada o escaldada de origen fiable: el açaí mal procesado ha transmitido la enfermedad de Chagas. La baya entera tiene hueso: nunca la ofrezcas."
+   },
+   "sources": [
+    "guia2019",
+    "ss_acai",
+    "sp_chagas_oral"
+   ],
+   "reason": "Hugely popular in Brazil and almost always eaten sweetened; Guia p.83 explicitly warns about origin (Chagas) and p.69 lists sweetened açaí drinks among ultra-processed foods."
+  },
+  {
+   "id": "pescada",
+   "names": {
+    "pt": "Pescada / Merluza",
+    "en": "Hake / Whiting",
+    "es": "Merluza / Pescadilla"
+   },
+   "icon": "🐟",
+   "category": "proteins",
+   "minimumAge": "sixMonths",
+   "prep": {
+    "pt": "Cozinhe no vapor, assada ou ensopada até ficar opaca e desfiar fácil. 6 a 9 meses: lascas grandes ou amassada com caldo. A partir dos 9 meses: lascas pequenas. Confira cada lasca com os dedos para tirar as espinhas.",
+    "en": "Steam, bake or stew until opaque and easily flaked. 6-9 months: large flakes or mashed with broth. From 9 months: small flakes. Check every flake with your fingers for bones.",
+    "es": "Cuécela al vapor, al horno o guisada hasta que esté opaca y se desmigue fácil. De 6 a 9 meses: lascas grandes o aplastada con caldo. Desde los 9 meses: lascas pequeñas. Revisa cada lasca con los dedos para quitar las espinas."
+   },
+   "isAllergen": true,
+   "allergenInfo": {
+    "pt": "Peixe é um alergênico comum. Na primeira vez, ofereça sozinho e em pouca quantidade e observe nas 2 horas seguintes. Pescada e merluza têm pouco mercúrio e podem entrar cerca de 2 vezes por semana.",
+    "en": "Fish is a common allergen. The first time, offer it alone, in a small amount, and watch for 2 hours. Hake and whiting are low in mercury and can be served about twice a week.",
+    "es": "El pescado es un alérgeno frecuente. La primera vez, ofrécelo solo, en poca cantidad, y observa 2 horas. La merluza y la pescadilla tienen poco mercurio y pueden servirse unas 2 veces por semana."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Espinhas finas: confira cada lasca antes de servir.",
+    "en": "Fine bones: check every flake before serving.",
+    "es": "Espinas finas: revisa cada lasca antes de servir."
+   },
+   "sources": [
+    "fda_fish",
+    "ss_hake",
+    "guia2019"
+   ],
+   "reason": "The cheapest and most common white fish in Brazilian markets and day-care menus; the app only has tilápia, salmão, sardinha and atum (atum has higher mercury). FDA Best Choice."
+  },
+  {
+   "id": "alface",
+   "names": {
+    "pt": "Alface e folhas cruas",
+    "en": "Lettuce and raw leafy greens",
+    "es": "Lechuga y hojas crudas"
+   },
+   "icon": "🥬",
+   "category": "vegetables",
+   "minimumAge": "sixMonths",
+   "prep": {
+    "pt": "6 a 9 meses: ofereça o talo grande da folha para o bebê morder, ou folha cozida picada bem fininha misturada na comida. A partir dos 9 meses: salada picada bem fininha, com azeite, e água no copo por perto. Higienize bem as folhas antes.",
+    "en": "6-9 months: offer the large lettuce rib to gnaw, or cooked leaves very finely chopped into food. From 9 months: very finely chopped salad with olive oil, and water in a cup nearby. Wash and sanitize leaves first.",
+    "es": "De 6 a 9 meses: ofrece el nervio grande de la hoja para morder, o la hoja cocida y picada muy fina mezclada en la comida. Desde los 9 meses: ensalada picada muy fina con aceite, y agua en un vaso cerca. Lava y desinfecta bien las hojas."
+   },
+   "isAllergen": false,
+   "allergenInfo": null,
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Pedacinhos de folha crua grudam no céu da boca e podem ser aspirados: pique bem fino ou ofereça o talo grande.",
+    "en": "Small shreds of raw leaf stick to the roof of the mouth and can be inhaled: chop very finely or offer the large rib.",
+    "es": "Los trocitos de hoja cruda se pegan al paladar y pueden aspirarse: pícalos muy finos u ofrece el nervio grande."
+   },
+   "sources": [
+    "ss_lettuce",
+    "guia2019"
+   ],
+   "reason": "Salad is on every Brazilian family table and raw leaves are a frequent gagging trigger; the app has cooked greens (couve, espinafre, acelga) but no raw-leaf guidance."
+  },
+  {
+   "id": "ervas_frescas",
+   "names": {
+    "pt": "Ervas frescas (salsinha, cebolinha, coentro, manjericão)",
+    "en": "Fresh herbs (parsley, chives, cilantro, basil)",
+    "es": "Hierbas frescas (perejil, cebollino, cilantro, albahaca)"
+   },
+   "icon": "🌿",
+   "category": "vegetables",
+   "minimumAge": "sixMonths",
+   "prep": {
+    "pt": "Pique bem fino e misture na comida pronta, ou cozinhe junto. Ervas, alho e cebola são o jeito de dar sabor sem sal.",
+    "en": "Chop very finely and stir into cooked food, or cook them in. Herbs, garlic and onion are how you add flavor without salt.",
+    "es": "Pícalas muy finas y mézclalas en la comida hecha, o cuécelas con ella. Las hierbas, el ajo y la cebolla dan sabor sin sal."
+   },
+   "isAllergen": false,
+   "allergenInfo": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Use sempre picadas, nunca ramos inteiros.",
+    "en": "Always chopped, never whole sprigs.",
+    "es": "Siempre picadas, nunca ramitas enteras."
+   },
+   "sources": [
+    "guia2019",
+    "ss_parsley"
+   ],
+   "reason": "Guia 2019 recommends seasoning baby food with natural herbs instead of salt; giving mothers a 'food' entry for herbs makes the no-salt rule practical."
+  },
+  {
+   "id": "suco_fruta",
+   "names": {
+    "pt": "Suco de fruta",
+    "en": "Fruit juice",
+    "es": "Zumo de fruta"
+   },
+   "icon": "🧃",
+   "category": "fruits",
+   "minimumAge": "afterOneYear",
+   "prep": {
+    "pt": "Antes de 1 ano, não ofereça, nem natural: dê a fruta. Depois de 1 ano, prefira a fruta inteira; se der suco, natural, sem açúcar, no copo e junto de uma refeição, no máximo 120 ml por dia. Suco de caixinha, néctar e refresco em pó, nunca até os 2 anos.",
+    "en": "Before age 1, don't offer it, not even fresh: give the fruit. After age 1, prefer whole fruit; if you give juice, fresh, unsweetened, in a cup and with a meal, no more than 120 ml (4 oz) a day. Boxed juice, nectar and powdered drink mixes: never before age 2.",
+    "es": "Antes del año, no lo ofrezcas, ni natural: da la fruta. Después del año, mejor la fruta entera; si das zumo, natural, sin azúcar, en vaso y con una comida, como mucho 120 ml al día. Zumos de brick, néctares y refrescos en polvo: nunca antes de los 2 años."
+   },
+   "isAllergen": false,
+   "allergenInfo": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Suco tem o açúcar da fruta sem a fibra: favorece cárie e tira o apetite para a comida.",
+    "en": "Juice has the fruit's sugar without the fiber: it promotes cavities and spoils appetite for food.",
+    "es": "El zumo tiene el azúcar de la fruta sin la fibra: favorece las caries y quita el apetito."
+   },
+   "sources": [
+    "aap_drinks",
+    "ss_juice",
+    "guia2019"
+   ],
+   "reason": "'Suquinho' is one of the most common first drinks given in Brazil; the app only mentions juice in passing inside the hydration card. A searchable food entry answers 'can my baby have juice?'.",
+   "avoid_before_months": 12
+  },
+  {
+   "id": "iogurte_com_sabor",
+   "names": {
+    "pt": "Iogurte com sabor, petit suisse e bebida láctea",
+    "en": "Flavored yogurt, kids' yogurt pots and yogurt drinks",
+    "es": "Yogur de sabores, petit suisse y bebidas lácteas"
+   },
+   "icon": "🍓",
+   "category": "dairy",
+   "minimumAge": "afterOneYear",
+   "prep": {
+    "pt": "Até os 2 anos, troque por iogurte natural integral sem açúcar com fruta amassada. Estes produtos têm açúcar, corantes e aromatizantes, mesmo os vendidos como 'infantis'.",
+    "en": "Until age 2, swap them for plain unsweetened whole-milk yogurt with mashed fruit. These products contain sugar, colorings and flavorings, even those marketed for kids.",
+    "es": "Hasta los 2 años, cámbialos por yogur natural entero sin azúcar con fruta aplastada. Estos productos llevan azúcar, colorantes y aromas, incluso los que se venden como 'infantiles'."
+   },
+   "isAllergen": true,
+   "allergenInfo": {
+    "pt": "Derivado do leite de vaca (alergênico).",
+    "en": "Made from cow's milk (allergen).",
+    "es": "Derivado de la leche de vaca (alérgeno)."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Ultraprocessado com açúcar: o Guia Alimentar recomenda evitar até os 2 anos.",
+    "en": "Ultra-processed with added sugar: Brazil's dietary guide advises avoiding it until age 2.",
+    "es": "Ultraprocesado con azúcar: la guía alimentaria de Brasil recomienda evitarlo hasta los 2 años."
+   },
+   "sources": [
+    "guia2019"
+   ],
+   "reason": "Petit suisse and flavored yogurts are among the first 'kids' foods' Brazilian families buy; the Guia names them explicitly (p.73, 88). The existing iogurte_natural entry does not warn about them.",
+   "avoid_before_months": 24,
+   "category_note": "Avoid-type entry: use the 'avoid' category the audit proposed for mel if the implementer creates it; otherwise dairy with a red 'Evitar até 2 anos' badge."
+  },
+  {
+   "id": "biscoito_industrializado",
+   "names": {
+    "pt": "Biscoitos de pacote (maisena, água e sal, rosquinha)",
+    "en": "Packaged biscuits and crackers",
+    "es": "Galletas de paquete (María, saladas, rosquillas)"
+   },
+   "icon": "🍘",
+   "category": "grains",
+   "minimumAge": "afterOneYear",
+   "prep": {
+    "pt": "Até os 2 anos, prefira lanches de verdade: fruta, pão caseiro, cuscuz de milho, batata-doce ou aipim. Biscoito de pacote tem açúcar, sal, gordura e aditivos, inclusive o de maisena e o de água e sal.",
+    "en": "Until age 2, prefer real snacks: fruit, homemade bread, corn couscous, sweet potato or cassava. Packaged biscuits and crackers contain sugar, salt, fat and additives, even the 'plain' ones.",
+    "es": "Hasta los 2 años, mejor tentempiés de verdad: fruta, pan casero, cuscús de maíz, boniato o yuca. Las galletas de paquete llevan azúcar, sal, grasa y aditivos, incluso las 'sencillas'."
+   },
+   "isAllergen": true,
+   "allergenInfo": {
+    "pt": "Contém trigo (glúten) e muitas vezes leite, ovo ou soja: leia o rótulo.",
+    "en": "Contains wheat (gluten) and often milk, egg or soy: read the label.",
+    "es": "Contiene trigo (gluten) y a menudo leche, huevo o soja: lee la etiqueta."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Biscoito duro esfarela em pedaços secos e cortantes: é risco de engasgo para bebês.",
+    "en": "Hard biscuits break into dry, sharp crumbs: a choking risk for babies.",
+    "es": "Las galletas duras se rompen en migas secas y cortantes: riesgo de atragantamiento para bebés."
+   },
+   "sources": [
+    "guia2019",
+    "ss_crackers",
+    "cdc_choking"
+   ],
+   "reason": "'Bolacha de maisena' is the classic first snack in Brazil; the Guia lists maria, maizena, cream cracker and água e sal biscuits as ultra-processed (p.73). The audit only covers rice cakes.",
+   "avoid_before_months": 24,
+   "category_note": "Avoid-type entry (see iogurte_com_sabor)."
+  },
+  {
+   "id": "pao_de_queijo",
+   "names": {
+    "pt": "Pão de queijo",
+    "en": "Brazilian cheese bread (pão de queijo)",
+    "es": "Pan de queso brasileño"
+   },
+   "icon": "🧀",
+   "category": "grains",
+   "minimumAge": "afterOneYear",
+   "prep": {
+    "pt": "Depois de 1 ano, de vez em quando: de preferência caseiro e com pouco sal, morno e não quente, partido em tiras finas. Ofereça um pedaço por vez, com água no copo por perto. O congelado de mercado costuma ter mais sal e aditivos.",
+    "en": "After age 1, occasionally: ideally homemade with little salt, warm not hot, torn into thin strips. Offer one piece at a time with water in a cup nearby. Store-bought frozen ones usually have more salt and additives.",
+    "es": "Después del año, de vez en cuando: mejor casero y con poca sal, templado y no caliente, en tiras finas. Ofrece un trozo cada vez, con agua en un vaso cerca. Los congelados de supermercado suelen tener más sal y aditivos."
+   },
+   "isAllergen": true,
+   "allergenInfo": {
+    "pt": "Contém leite (queijo) e ovo.",
+    "en": "Contains milk (cheese) and egg.",
+    "es": "Contiene leche (queso) y huevo."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Massa elástica e grudenta pode embolar na boca: tiras finas, um pedaço por vez, bebê sentado.",
+    "en": "Chewy, sticky dough can clump in the mouth: thin strips, one piece at a time, baby seated.",
+    "es": "La masa elástica y pegajosa puede apelmazarse en la boca: tiras finas, un trozo cada vez, bebé sentado."
+   },
+   "sources": [
+    "ss_bread",
+    "nhs_avoid",
+    "guia2019"
+   ],
+   "reason": "One of the most-asked foods by Brazilian parents and not covered anywhere. No source covers pão de queijo specifically: the advice extrapolates Solid Starts' soft/gummy bread clumping risk plus NHS/Guia salt guidance, and is deliberately conservative (afterOneYear)."
+  },
+  {
+   "id": "cafe_cha",
+   "names": {
+    "pt": "Café, mate e chás",
+    "en": "Coffee, maté and teas",
+    "es": "Café, mate e infusiones"
+   },
+   "icon": "☕",
+   "category": "grains",
+   "minimumAge": "afterOneYear",
+   "prep": {
+    "pt": "Café, mate, chimarrão, chá preto e chá verde têm cafeína e atrapalham a absorção de ferro e cálcio: nada até os 2 anos, nem 'só um pouquinho' no café com leite. Chás de ervas (camomila, erva-cidreira, hortelã) podem a partir dos 6 meses, sem açúcar e sem mel, desde que não substituam água, leite ou refeição.",
+    "en": "Coffee, maté, black and green tea contain caffeine and reduce iron and calcium absorption: none until age 2, not even a splash in milky coffee. Herbal teas (chamomile, lemon balm, mint) are fine from 6 months, without sugar or honey, as long as they don't replace water, milk or meals.",
+    "es": "El café, el mate, el té negro y el té verde llevan cafeína y dificultan la absorción de hierro y calcio: nada hasta los 2 años, ni 'un poquito' en el café con leche. Las infusiones de hierbas (manzanilla, melisa, menta) se pueden desde los 6 meses, sin azúcar ni miel, siempre que no sustituyan al agua, la leche o las comidas."
+   },
+   "isAllergen": false,
+   "allergenInfo": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Café com leite não é bebida de criança: o Guia Alimentar não recomenda antes dos 2 anos.",
+    "en": "Milky coffee is not a children's drink: Brazil's dietary guide advises against it before age 2.",
+    "es": "El café con leche no es bebida infantil: la guía alimentaria de Brasil lo desaconseja antes de los 2 años."
+   },
+   "sources": [
+    "guia2019",
+    "ss_coffee",
+    "ss_tea"
+   ],
+   "reason": "'Café com leite' and 'chazinho' are deeply cultural in Brazil; Guia p.87 addresses both explicitly (caffeine no; herbal teas from 6 months without sugar).",
+   "avoid_before_months": 24,
+   "applies_to": "caffeinated drinks only; herbal teas allowed from 6 months",
+   "category_note": "Avoid-type entry (see iogurte_com_sabor). Not a grain: grains is only the fallback because the enum has no drinks/avoid category."
+  }
+ ]
+}

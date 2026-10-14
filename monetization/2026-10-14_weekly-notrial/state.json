@@ -1,0 +1,89 @@
+{
+  "requests": 213,
+  "new_sub_id": "6822838129",
+  "availability_id": "6822838129",
+  "localizations": {
+    "en-US": "91430c40-4d7d-41d4-bd90-301dc3905c0e",
+    "es-ES": "bc8a319f-47d0-4e7f-a9dd-bbd83d0b97b4",
+    "es-MX": "51150259-7e65-4682-947c-1447a63c3475",
+    "pt-BR": "56d098b1-6584-40ab-8aa1-87434b3c27ec"
+  },
+  "group_level": 1,
+  "price_diff": {
+    "equal": 175,
+    "different": 0,
+    "missing": 0,
+    "extra": 0
+  },
+  "review_screenshot": {
+    "id": "be3ca295-1638-43fa-92ce-2ddde27fc4d2",
+    "md5": "9ebc347f7dc868a5d6303828b8bba1d8",
+    "state": "COMPLETE"
+  },
+  "final": {
+    "attributes": {
+      "name": "BLW Pro Weekly (no trial)",
+      "productId": "com.bemestar.poc.pro.weekly.notrial",
+      "familySharable": true,
+      "state": "READY_TO_SUBMIT",
+      "subscriptionPeriod": "ONE_WEEK",
+      "reviewNote": "Fruit and vegetable preparation recipes (weekly plan without free trial)",
+      "groupLevel": 1,
+      "multiSeatStatus": "ENABLED",
+      "marketSettings": [
+        "APP_STORE"
+      ]
+    },
+    "intro_offers": 0,
+    "territories": 175,
+    "territories_match_original": true,
+    "availableInNewTerritories": true,
+    "localizations": [
+      [
+        "es-MX",
+        "BLW Pro Semanal",
+        "Acceso total a BLW Pro",
+        "PREPARE_FOR_SUBMISSION"
+      ],
+      [
+        "pt-BR",
+        "BLW Pro Semanal",
+        "Acesso total ao BLW Pro",
+        "PREPARE_FOR_SUBMISSION"
+      ],
+      [
+        "es-ES",
+        "BLW Pro Semanal",
+        "Acceso total a BLW Pro",
+        "PREPARE_FOR_SUBMISSION"
+      ],
+      [
+        "en-US",
+        "BLW Pro Weekly",
+        "Full access to BLW Pro",
+        "PREPARE_FOR_SUBMISSION"
+      ]
+    ],
+    "review_screenshot": "COMPLETE",
+    "group": [
+      [
+        "6780053806",
+        "com.bemestar.poc.pro.weekly",
+        1,
+        "APPROVED"
+      ],
+      [
+        "6822838129",
+        "com.bemestar.poc.pro.weekly.notrial",
+        1,
+        "READY_TO_SUBMIT"
+      ],
+      [
+        "6780053808",
+        "com.bemestar.poc.pro.yearly",
+        2,
+        "APPROVED"
+      ]
+    ]
+  }
+}

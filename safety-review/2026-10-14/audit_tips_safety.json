@@ -1,0 +1,2477 @@
+{
+  "sources": [
+    {
+      "id": "aap_starting_solids",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+    },
+    {
+      "id": "aap_choking_prevention",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+    },
+    {
+      "id": "aap_allergens",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/when-to-introduce-egg-peanut-butter-and-other-common-food-allergens-to-your-baby-food-allergy-prevention-tips.aspx"
+    },
+    {
+      "id": "aap_2019_atopy_report",
+      "url": "https://publications.aap.org/pediatrics/article/143/4/e20190281/37226"
+    },
+    {
+      "id": "niaid_2017_peanut",
+      "url": "https://www.niaid.nih.gov/sites/default/files/peanut-allergy-prevention-guidelines-clinician-summary.pdf"
+    },
+    {
+      "id": "cdc_choking",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+    },
+    {
+      "id": "cdc_avoid",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    },
+    {
+      "id": "cdc_cows_milk",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/cows-milk-and-milk-alternatives.html"
+    },
+    {
+      "id": "nhs_first_foods",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/"
+    },
+    {
+      "id": "nhs_6_months",
+      "url": "https://www.nhs.uk/start-for-life/baby/weaning/what-to-feed-your-baby/around-6-months/"
+    },
+    {
+      "id": "nhs_avoid",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+    },
+    {
+      "id": "nhs_gag_choke",
+      "url": "https://www.nhs.uk/start-for-life/baby/weaning/safe-weaning/choking-and-gagging-on-food/"
+    },
+    {
+      "id": "nhs_choking_first_aid",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"
+    },
+    {
+      "id": "nhs_allergies",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/"
+    },
+    {
+      "id": "who_2023_cf",
+      "url": "https://www.who.int/publications/i/item/9789240081864"
+    },
+    {
+      "id": "br_guia_2019",
+      "url": "https://portaldeboaspraticas.iff.fiocruz.br/wp-content/uploads/2019/11/guia_da_crianca_2019.pdf"
+    },
+    {
+      "id": "br_guia_2019_resumido",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_versao_resumida.pdf"
+    },
+    {
+      "id": "sbp_blw_2017",
+      "url": "https://www.sbp.com.br/fileadmin/user_upload/19491c-GP_-_AlimCompl_-_Metodo_BLW.pdf"
+    },
+    {
+      "id": "bliss_choking_2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27647715/"
+    },
+    {
+      "id": "solidstarts_shapes",
+      "url": "https://www.solidstarts.com/safe-food-sizes-shapes-for-babies/"
+    },
+    {
+      "id": "fda_fish",
+      "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+    }
+  ],
+  "notes": {
+    "reviewer_claim_check": "The 1-star review targets watermelon and garlic at 6 months. Neither is unsafe per se: the Brazilian guide recommends seasoning baby food with natural herbs/spices of the family (garlic and onion cooked as seasoning are fine), and Solid Starts lists seedless watermelon from 6 months in large finger-length strips. What made the app read as dangerous is that prep_melancia ('Muito refrescante!') and prep_alho give no shape/safety framing and the app has no visible safety layer (readiness, gag vs choke, first aid, disclaimer). The per-food fix belongs to the foods agents; this file fixes the guidance screens.",
+    "global_issue_accents": "Almost every pt/es guidance string has NO accents ('introducao', 'bebe', 'Seguranca'). In Spanish this produces 'Hasta 1 ano' / 'antes de 1 ano' / 'Despues de 1 ano' (ano = anus, not 'año') in forbiddenFoodsContent, importantTipsContent, hydrationContent, afterOneYear, allergen_leite_vaca and allergen_camarao. Unaccented health text reads as careless and directly undermines trust. Every 'new' value below is fully accented.",
+    "fallback": "get() falls back to the PT map when a key is missing in the active locale, and unsupported device languages resolve to en_US (main.dart localeResolutionCallback). Any new key must exist in all three maps or English users will see Portuguese (today 'babyAge' is missing in EN)."
+  },
+  "existing_text_fixes": [
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whenToStart",
+      "lang": "pt",
+      "old": "Quando comecar?",
+      "new": "Quando começar?",
+      "reason": "Accents (pt/es); Spanish needs opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whenToStart",
+      "lang": "es",
+      "old": "Cuando empezar?",
+      "new": "¿Cuándo empezar?",
+      "reason": "Accents (pt/es); Spanish needs opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whenToStartContent",
+      "lang": "pt",
+      "old": "A introducao alimentar deve comecar aos 6 meses de idade, quando o bebe:\n\n- Consegue sentar com apoio minimo\n- Perdeu o reflexo de protrusao da lingua\n- Demonstra interesse pela comida\n- Consegue pegar objetos e leva-los a boca",
+      "new": "A introdução alimentar começa por volta dos 6 meses (nunca antes dos 4 meses), mantendo o leite materno ou a fórmula. O bebê está pronto quando mostra todos estes sinais juntos:\n\n• Senta com pouco ou nenhum apoio e firma bem a cabeça\n• Mostra interesse pela comida\n• Pega objetos e leva à boca\n• Não empurra mais a comida para fora com a língua\n\nBebê prematuro, com atraso no desenvolvimento ou com dificuldade para engolir: combine o início com o pediatra.",
+      "reason": "Overstated/incomplete: 'should start at 6 months' is a hard date; guidelines say AROUND 6 months, never before 4 months (17 weeks), with signs appearing TOGETHER. Missing head control, continued breast milk/formula, and the pediatrician caveat for prematurity, developmental delay or swallowing problems. No accents.",
+      "sources": [
+        "aap_starting_solids",
+        "nhs_first_foods",
+        "who_2023_cf",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whenToStartContent",
+      "lang": "en",
+      "old": "Food introduction should start at 6 months of age, when the baby:\n\n- Can sit with minimal support\n- Has lost the tongue thrust reflex\n- Shows interest in food\n- Can grasp objects and bring them to mouth",
+      "new": "Start solids around 6 months (never before 4 months), while continuing breast milk or formula. Your baby is ready when all of these signs show up together:\n\n• Sits with little or no support and holds their head steady\n• Shows interest in food\n• Grabs objects and brings them to the mouth\n• No longer pushes food out with the tongue\n\nPremature baby, developmental delay or trouble swallowing? Plan the start with your pediatrician.",
+      "reason": "Overstated/incomplete: 'should start at 6 months' is a hard date; guidelines say AROUND 6 months, never before 4 months (17 weeks), with signs appearing TOGETHER. Missing head control, continued breast milk/formula, and the pediatrician caveat for prematurity, developmental delay or swallowing problems. No accents.",
+      "sources": [
+        "aap_starting_solids",
+        "nhs_first_foods",
+        "who_2023_cf",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whenToStartContent",
+      "lang": "es",
+      "old": "La introduccion alimentaria debe comenzar a los 6 meses de edad, cuando el bebe:\n\n- Puede sentarse con apoyo minimo\n- Perdio el reflejo de protrusion de la lengua\n- Muestra interes por la comida\n- Puede agarrar objetos y llevarlos a la boca",
+      "new": "La alimentación complementaria empieza alrededor de los 6 meses (nunca antes de los 4), manteniendo la leche materna o de fórmula. Tu bebé está listo cuando muestra todas estas señales a la vez:\n\n• Se sienta con poco o ningún apoyo y sostiene bien la cabeza\n• Muestra interés por la comida\n• Agarra objetos y se los lleva a la boca\n• Ya no empuja la comida hacia fuera con la lengua\n\n¿Bebé prematuro, con retraso en el desarrollo o dificultad para tragar? Planifica el inicio con tu pediatra.",
+      "reason": "Overstated/incomplete: 'should start at 6 months' is a hard date; guidelines say AROUND 6 months, never before 4 months (17 weeks), with signs appearing TOGETHER. Missing head control, continued breast milk/formula, and the pediatrician caveat for prematurity, developmental delay or swallowing problems. No accents.",
+      "sources": [
+        "aap_starting_solids",
+        "nhs_first_foods",
+        "who_2023_cf",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whatIsBLW",
+      "lang": "pt",
+      "old": "O que e BLW?",
+      "new": "O que é BLW?",
+      "reason": "Accents (pt/es); Spanish needs opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whatIsBLW",
+      "lang": "es",
+      "old": "Que es BLW?",
+      "new": "¿Qué es el BLW?",
+      "reason": "Accents (pt/es); Spanish needs opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whatIsBLWContent",
+      "lang": "pt",
+      "old": "Baby-Led Weaning (BLW) e um metodo de introducao alimentar onde o bebe se alimenta sozinho desde o inicio.\n\nO bebe pega os alimentos com as proprias maos e decide o que, quanto e em que ritmo comer.\n\nIsso estimula a autonomia, coordenacao motora e autorregulacao.",
+      "new": "No BLW (Baby-Led Weaning), o bebê come sozinho, com as mãos, desde o início: você oferece alimentos seguros, no formato certo para a idade, e ele decide o que e quanto comer.\n\nIsso estimula a autonomia, a coordenação motora e a autorregulação do apetite.\n\nUm estudo com 206 bebês (BLISS, 2016) mostrou que, com formatos seguros e supervisão, o bebê não engasga mais do que com a papinha na colher. A Sociedade Brasileira de Pediatria lembra que o BLW não é o único jeito certo: você pode combinar os dois, deixando o bebê explorar com as mãos e oferecendo também na colher.",
+      "reason": "Presents BLW without any safety framing. Add the condition under which BLW is as safe as spoon-feeding (BLISS RCT: safe shapes + supervision -> no more choking) and the Brazilian Society of Pediatrics position that BLW is not the only correct method and can be combined with spoon-feeding. This is what makes a Brazilian parent (and pediatrician) trust the app. No accents.",
+      "sources": [
+        "sbp_blw_2017",
+        "bliss_choking_2016"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whatIsBLWContent",
+      "lang": "en",
+      "old": "Baby-Led Weaning (BLW) is a method of food introduction where the baby feeds themselves from the start.\n\nThe baby picks up food with their own hands and decides what, how much, and at what pace to eat.\n\nThis encourages autonomy, motor coordination, and self-regulation.",
+      "new": "With BLW (Baby-Led Weaning), your baby feeds themselves with their hands from the start: you offer safe foods in the right shape for their age, and baby decides what and how much to eat.\n\nIt encourages independence, motor skills and appetite self-regulation.\n\nA trial with 206 babies (BLISS, 2016) found that, with safe shapes and supervision, babies did not choke more often than with spoon-feeding. BLW is not the only right way: you can combine both, letting your baby explore with their hands and also offering food on a spoon.",
+      "reason": "Presents BLW without any safety framing. Add the condition under which BLW is as safe as spoon-feeding (BLISS RCT: safe shapes + supervision -> no more choking) and the Brazilian Society of Pediatrics position that BLW is not the only correct method and can be combined with spoon-feeding. This is what makes a Brazilian parent (and pediatrician) trust the app. No accents.",
+      "sources": [
+        "sbp_blw_2017",
+        "bliss_choking_2016"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "whatIsBLWContent",
+      "lang": "es",
+      "old": "Baby-Led Weaning (BLW) es un metodo de introduccion alimentaria donde el bebe se alimenta solo desde el inicio.\n\nEl bebe toma los alimentos con sus propias manos y decide que, cuanto y a que ritmo comer.\n\nEsto estimula la autonomia, coordinacion motora y autorregulacion.",
+      "new": "En el BLW (Baby-Led Weaning), el bebé come solo, con las manos, desde el principio: tú ofreces alimentos seguros, con la forma adecuada para su edad, y él decide qué y cuánto comer.\n\nEsto estimula la autonomía, la coordinación motora y la autorregulación del apetito.\n\nUn estudio con 206 bebés (BLISS, 2016) mostró que, con formas seguras y supervisión, los bebés no se atragantan más que con la papilla en cuchara. El BLW no es la única forma correcta: puedes combinar ambas, dejando que explore con las manos y ofreciéndole también comida con cuchara.",
+      "reason": "Presents BLW without any safety framing. Add the condition under which BLW is as safe as spoon-feeding (BLISS RCT: safe shapes + supervision -> no more choking) and the Brazilian Society of Pediatrics position that BLW is not the only correct method and can be combined with spoon-feeding. This is what makes a Brazilian parent (and pediatrician) trust the app. No accents.",
+      "sources": [
+        "sbp_blw_2017",
+        "bliss_choking_2016"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "howToCut",
+      "lang": "es",
+      "old": "Como cortar los alimentos?",
+      "new": "¿Cómo cortar los alimentos?",
+      "reason": "Spanish accents and opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "howToCutContent",
+      "lang": "pt",
+      "old": "Para bebes de 6-9 meses:\n- Corte em formato de palitos (tamanho do seu dedo)\n- O alimento deve ser macio o suficiente para amassar com os dedos\n\nApos 9 meses (movimento de pinca):\n- Pode oferecer pedacos menores\n- Cubos de 1-2 cm",
+      "new": "Por volta dos 6 meses (o bebê pega com a mão inteira):\n• Palitos do tamanho do seu dedo, para ele segurar numa ponta e morder a outra\n• Macios a ponto de amassar entre o polegar e o indicador\n\nPor volta dos 9 meses (movimento de pinça):\n• Pedaços pequenos e macios, do tamanho de um grão-de-bico\n\nEm qualquer idade:\n• Uva, tomate-cereja e outros alimentos pequenos e redondos: sempre cortados em 4, no sentido do comprimento\n• Mirtilo e grão-de-bico: amassados\n• Legumes duros: cozidos até ficarem macios. Maçã e cenoura cruas: só raladas\n• Nunca em rodelas (salsicha, cenoura)",
+      "reason": "Incomplete for safety: '6-9 months sticks / after 9 months 1-2 cm cubes' omits the squish test between thumb and finger, round foods quartered lengthwise, flattening blueberries, cooking hard vegetables / grating raw apple and carrot, and the ban on coin shapes. The pincer grasp appears AROUND 9 months, not on a fixed date. No accents.",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention",
+        "cdc_choking",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "howToCutContent",
+      "lang": "en",
+      "old": "For babies 6-9 months:\n- Cut into stick shapes (size of your finger)\n- Food should be soft enough to mash with fingers\n\nAfter 9 months (pincer grasp):\n- Can offer smaller pieces\n- 1-2 cm cubes",
+      "new": "Around 6 months (baby grabs with the whole hand):\n• Finger-length strips, so baby can hold one end and munch the other\n• Soft enough to squash between your thumb and index finger\n\nAround 9 months (pincer grasp):\n• Small, soft bite-size pieces, about the size of a chickpea\n\nAt any age:\n• Grapes, cherry tomatoes and other small round foods: always cut into quarters lengthwise\n• Blueberries and chickpeas: flattened\n• Hard vegetables: cooked until soft. Raw apple and carrot: grated only\n• Never in coins or rounds (sausage, carrot)",
+      "reason": "Incomplete for safety: '6-9 months sticks / after 9 months 1-2 cm cubes' omits the squish test between thumb and finger, round foods quartered lengthwise, flattening blueberries, cooking hard vegetables / grating raw apple and carrot, and the ban on coin shapes. The pincer grasp appears AROUND 9 months, not on a fixed date. No accents.",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention",
+        "cdc_choking",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "howToCutContent",
+      "lang": "es",
+      "old": "Para bebes de 6-9 meses:\n- Corta en forma de palitos (tamano de tu dedo)\n- El alimento debe ser suave para aplastar con los dedos\n\nDespues de 9 meses (movimiento de pinza):\n- Puede ofrecer pedazos mas pequenos\n- Cubos de 1-2 cm",
+      "new": "Alrededor de los 6 meses (el bebé agarra con toda la mano):\n• Bastones del tamaño de tu dedo, para que sujete un extremo y muerda el otro\n• Tan blandos que se aplasten entre el pulgar y el índice\n\nAlrededor de los 9 meses (pinza):\n• Trocitos pequeños y blandos, del tamaño de un garbanzo\n\nA cualquier edad:\n• Uvas, tomates cherry y otros alimentos pequeños y redondos: siempre cortados en 4 a lo largo\n• Arándanos y garbanzos: aplastados\n• Verduras duras: cocidas hasta que estén blandas. Manzana y zanahoria crudas: solo ralladas\n• Nunca en rodajas (salchicha, zanahoria)",
+      "reason": "Incomplete for safety: '6-9 months sticks / after 9 months 1-2 cm cubes' omits the squish test between thumb and finger, round foods quartered lengthwise, flattening blueberries, cooking hard vegetables / grating raw apple and carrot, and the ban on coin shapes. The pincer grasp appears AROUND 9 months, not on a fixed date. No accents.",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention",
+        "cdc_choking",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "chokingVsGag",
+      "lang": "pt",
+      "old": "Engasgo vs. Gag Reflex",
+      "new": "Gag x engasgo",
+      "reason": "'Engasgo vs. Gag Reflex' mixes languages and 'Reflejo nauseoso' is clinical; parents search for 'gag x engasgo' / 'arcadas vs atragantamiento'.",
+      "sources": [
+        "nhs_gag_choke"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "chokingVsGag",
+      "lang": "en",
+      "old": "Choking vs. Gag Reflex",
+      "new": "Gagging vs. choking",
+      "reason": "'Engasgo vs. Gag Reflex' mixes languages and 'Reflejo nauseoso' is clinical; parents search for 'gag x engasgo' / 'arcadas vs atragantamiento'.",
+      "sources": [
+        "nhs_gag_choke"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "chokingVsGag",
+      "lang": "es",
+      "old": "Atragantamiento vs. Reflejo Nauseoso",
+      "new": "Arcadas vs. atragantamiento",
+      "reason": "'Engasgo vs. Gag Reflex' mixes languages and 'Reflejo nauseoso' is clinical; parents search for 'gag x engasgo' / 'arcadas vs atragantamiento'.",
+      "sources": [
+        "nhs_gag_choke"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "chokingVsGagContent",
+      "lang": "pt",
+      "old": "GAG (reflexo de nausea):\n- E normal e protetor\n- O bebe faz barulho, tosse, fica vermelho\n- Nao interfira, ele esta aprendendo\n\nENGASGO (obstrucao):\n- Silencioso, bebe nao consegue tossir\n- Fica roxo/azulado\n- Requer intervencao imediata",
+      "new": "GAG (reflexo de ânsia): normal e protetor\n• É barulhento: o bebê tosse, faz ânsia, lacrimeja, pode ficar vermelho\n• Fique calmo e por perto e deixe que ele resolva\n• Não coloque o dedo na boca dele: isso pode empurrar o alimento\n\nENGASGO (via aérea bloqueada): emergência\n• É silencioso: não consegue chorar, tossir ou respirar direito\n• Pode fazer um som agudo; lábios, gengivas ou unhas ficam arroxeados\n\nSe o bebê (menor de 1 ano) engasgar:\n1. Peça ajuda e ligue para a emergência (SAMU 192)\n2. Deite-o de bruços sobre o seu antebraço, com a cabeça mais baixa que o tronco, segurando o queixo\n3. Dê até 5 golpes firmes entre as escápulas com a base da mão\n4. Vire-o de barriga para cima e faça até 5 compressões com 2 dedos no centro do peito, logo abaixo da linha dos mamilos\n5. Repita até o alimento sair ou a ajuda chegar. Se ele desmaiar, comece a RCP\n\nFaça um curso de primeiros socorros para bebês antes de começar.",
+      "reason": "Says choking 'requires immediate intervention' but never says WHAT to do. A safety-critical card must give the infant first-aid sequence (back blows + chest thrusts, call emergency, CPR if unresponsive), warn against blind finger sweeps and recommend a course. 'Turns blue' alone misses weak cough/high-pitched sound and is harder to see on darker skin (NHS). No accents.",
+      "sources": [
+        "nhs_gag_choke",
+        "nhs_choking_first_aid",
+        "aap_choking_prevention",
+        "cdc_choking"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "chokingVsGagContent",
+      "lang": "en",
+      "old": "GAG (gag reflex):\n- It's normal and protective\n- Baby makes noise, coughs, turns red\n- Don't interfere, they're learning\n\nCHOKING (obstruction):\n- Silent, baby can't cough\n- Turns blue/purple\n- Requires immediate intervention",
+      "new": "GAGGING: normal and protective\n• It's loud: baby coughs, retches, eyes water, may turn red\n• Stay calm, stay close and let baby work it out\n• Don't put your finger in their mouth: it can push food further in\n\nCHOKING (blocked airway): emergency\n• It's silent: baby can't cry, cough or breathe properly\n• May make a high-pitched sound; lips, gums or nails turn bluish\n\nIf your baby (under 1) is choking:\n1. Shout for help and call emergency services\n2. Lay baby face down along your forearm, head lower than the chest, supporting the jaw\n3. Give up to 5 firm back blows between the shoulder blades with the heel of your hand\n4. Turn baby face up and give up to 5 chest thrusts with 2 fingers in the center of the chest, just below the nipple line\n5. Repeat until the food comes out or help arrives. If baby becomes unresponsive, start CPR\n\nTake an infant first-aid course before you start.",
+      "reason": "Says choking 'requires immediate intervention' but never says WHAT to do. A safety-critical card must give the infant first-aid sequence (back blows + chest thrusts, call emergency, CPR if unresponsive), warn against blind finger sweeps and recommend a course. 'Turns blue' alone misses weak cough/high-pitched sound and is harder to see on darker skin (NHS). No accents.",
+      "sources": [
+        "nhs_gag_choke",
+        "nhs_choking_first_aid",
+        "aap_choking_prevention",
+        "cdc_choking"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "chokingVsGagContent",
+      "lang": "es",
+      "old": "REFLEJO NAUSEOSO:\n- Es normal y protector\n- El bebe hace ruido, tose, se pone rojo\n- No interfieras, esta aprendiendo\n\nATRAGANTAMIENTO (obstruccion):\n- Silencioso, el bebe no puede toser\n- Se pone morado/azulado\n- Requiere intervencion inmediata",
+      "new": "ARCADAS: normales y protectoras\n• Son ruidosas: el bebé tose, hace arcadas, le lloran los ojos, puede ponerse rojo\n• Mantén la calma, quédate cerca y deja que lo resuelva\n• No le metas el dedo en la boca: puedes empujar el alimento\n\nATRAGANTAMIENTO (vía aérea bloqueada): emergencia\n• Es silencioso: no puede llorar, toser ni respirar bien\n• Puede hacer un sonido agudo; labios, encías o uñas se ponen azulados\n\nSi tu bebé (menor de 1 año) se atraganta:\n1. Pide ayuda y llama a emergencias (112 en España)\n2. Colócalo boca abajo sobre tu antebrazo, con la cabeza más baja que el pecho, sujetándole la mandíbula\n3. Dale hasta 5 golpes firmes entre los omóplatos con el talón de la mano\n4. Ponlo boca arriba y haz hasta 5 compresiones con 2 dedos en el centro del pecho, justo debajo de la línea de los pezones\n5. Repite hasta que salga el alimento o llegue la ayuda. Si pierde el conocimiento, inicia la RCP\n\nHaz un curso de primeros auxilios para bebés antes de empezar.",
+      "reason": "Says choking 'requires immediate intervention' but never says WHAT to do. A safety-critical card must give the infant first-aid sequence (back blows + chest thrusts, call emergency, CPR if unresponsive), warn against blind finger sweeps and recommend a course. 'Turns blue' alone misses weak cough/high-pitched sound and is harder to see on darker skin (NHS). No accents.",
+      "sources": [
+        "nhs_gag_choke",
+        "nhs_choking_first_aid",
+        "aap_choking_prevention",
+        "cdc_choking"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "forbiddenFoods",
+      "lang": "pt",
+      "old": "Alimentos proibidos",
+      "new": "Alimentos a evitar",
+      "reason": "'Proibidos/Forbidden' sounds alarmist and is inaccurate (cow's milk and salt are age-gated, not forbidden). 'Foods to avoid' is the wording NHS/CDC use.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "forbiddenFoods",
+      "lang": "en",
+      "old": "Forbidden foods",
+      "new": "Foods to avoid",
+      "reason": "'Proibidos/Forbidden' sounds alarmist and is inaccurate (cow's milk and salt are age-gated, not forbidden). 'Foods to avoid' is the wording NHS/CDC use.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "forbiddenFoods",
+      "lang": "es",
+      "old": "Alimentos prohibidos",
+      "new": "Alimentos que evitar",
+      "reason": "'Proibidos/Forbidden' sounds alarmist and is inaccurate (cow's milk and salt are age-gated, not forbidden). 'Foods to avoid' is the wording NHS/CDC use.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "forbiddenFoodsContent",
+      "lang": "pt",
+      "old": "ATE 1 ANO - EVITAR:\n- Mel (risco de botulismo)\n- Sal e acucar\n- Leite de vaca como bebida\n- Alimentos ultraprocessados\n\nRISCO DE ENGASGO:\n- Uvas inteiras (corte em 4)\n- Tomate cereja inteiro\n- Oleaginosas inteiras\n- Pipoca\n- Alimentos duros e redondos",
+      "new": "ANTES DE 1 ANO\n• Mel, nem em receitas (risco de botulismo). O Guia Alimentar brasileiro recomenda esperar até os 2 anos\n• Leite de vaca como bebida (em preparações, no iogurte natural e no queijo pode)\n• Sal adicionado: separe a porção do bebê antes de salgar a comida da família\n• Suco, mesmo natural: ofereça a fruta\n\nANTES DE 2 ANOS\n• Açúcar e alimentos adoçados\n• Ultraprocessados: biscoito recheado, salgadinho, embutidos, refrigerante\n\nRISCO DE ENGASGO (pelo menos até os 4 anos)\n• Castanhas e amendoim inteiros (até os 5 anos): só moídos ou em pasta fina\n• Pipoca, bala dura, chiclete, marshmallow\n• Uva e tomate-cereja inteiros: corte em 4 no comprimento\n• Salsicha em rodelas; cenoura e maçã cruas em pedaços\n\nNUNCA PARA O BEBÊ\n• Ovo cru ou mole; carne, peixe e frutos do mar crus ou malpassados\n• Leite e queijo não pasteurizados\n• Peixes com muito mercúrio: cação (tubarão), espadarte, marlim, cavala-rei, atum-patudo\n• Bebida de arroz no lugar do leite",
+      "reason": "Wrong/incomplete: (1) groups sugar with salt 'until 1 year' - the Brazilian guide and WHO say no added sugar and no ultra-processed foods before 2 YEARS; (2) Brazilian guide says no honey before 2 years (botulism risk is before 1); (3) cow's milk is fine in cooking/yogurt/cheese, only not as the main drink; (4) juice missing (AAP/CDC/Brazil: none before 1 year); (5) choking list misses sausage coins, raw apple/carrot pieces, hard candy, gum, marshmallow, and the 'until at least 4-5 years' horizon; (6) missing raw/undercooked egg, unpasteurised cheese, high-mercury fish (shark is sold as 'cação' in Brazil) and rice drinks. Spanish 'Hasta 1 ano' must be 'año'.",
+      "sources": [
+        "cdc_avoid",
+        "cdc_cows_milk",
+        "cdc_choking",
+        "nhs_avoid",
+        "aap_starting_solids",
+        "aap_choking_prevention",
+        "br_guia_2019",
+        "who_2023_cf",
+        "fda_fish"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "forbiddenFoodsContent",
+      "lang": "en",
+      "old": "UNTIL 1 YEAR - AVOID:\n- Honey (botulism risk)\n- Salt and sugar\n- Cow's milk as a drink\n- Ultra-processed foods\n\nCHOKING RISK:\n- Whole grapes (cut in 4)\n- Whole cherry tomatoes\n- Whole nuts\n- Popcorn\n- Hard and round foods",
+      "new": "BEFORE 1 YEAR\n• Honey, even in baked goods (risk of botulism)\n• Cow's milk as a drink (fine in cooking, plain yogurt and cheese)\n• Added salt: set baby's portion aside before salting family food\n• Juice, even 100% fruit: offer the fruit instead\n\nBEFORE 2 YEARS\n• Added sugar and sweetened foods\n• Ultra-processed foods: cookies, chips, processed meats, soda\n\nCHOKING HAZARDS (until at least age 4)\n• Whole nuts and peanuts (until age 5): only ground or as a thin spread\n• Popcorn, hard candy, gum, marshmallows\n• Whole grapes and cherry tomatoes: cut into quarters lengthwise\n• Hot dog or sausage coins; raw carrot and apple chunks\n\nNEVER FOR BABIES\n• Raw or runny eggs; raw or undercooked meat, fish and shellfish\n• Unpasteurized milk and cheese\n• High-mercury fish: shark, swordfish, marlin, king mackerel, bigeye tuna, tilefish\n• Rice drinks instead of milk",
+      "reason": "Wrong/incomplete: (1) groups sugar with salt 'until 1 year' - the Brazilian guide and WHO say no added sugar and no ultra-processed foods before 2 YEARS; (2) Brazilian guide says no honey before 2 years (botulism risk is before 1); (3) cow's milk is fine in cooking/yogurt/cheese, only not as the main drink; (4) juice missing (AAP/CDC/Brazil: none before 1 year); (5) choking list misses sausage coins, raw apple/carrot pieces, hard candy, gum, marshmallow, and the 'until at least 4-5 years' horizon; (6) missing raw/undercooked egg, unpasteurised cheese, high-mercury fish (shark is sold as 'cação' in Brazil) and rice drinks. Spanish 'Hasta 1 ano' must be 'año'.",
+      "sources": [
+        "cdc_avoid",
+        "cdc_cows_milk",
+        "cdc_choking",
+        "nhs_avoid",
+        "aap_starting_solids",
+        "aap_choking_prevention",
+        "br_guia_2019",
+        "who_2023_cf",
+        "fda_fish"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "forbiddenFoodsContent",
+      "lang": "es",
+      "old": "HASTA 1 ANO - EVITAR:\n- Miel (riesgo de botulismo)\n- Sal y azucar\n- Leche de vaca como bebida\n- Alimentos ultraprocesados\n\nRIESGO DE ATRAGANTAMIENTO:\n- Uvas enteras (cortar en 4)\n- Tomates cherry enteros\n- Frutos secos enteros\n- Palomitas\n- Alimentos duros y redondos",
+      "new": "ANTES DE 1 AÑO\n• Miel, ni siquiera en recetas (riesgo de botulismo)\n• Leche de vaca como bebida (en preparaciones, yogur natural y queso sí)\n• Sal añadida: separa la porción del bebé antes de salar la comida de la familia\n• Zumo o jugo, aunque sea natural: ofrece la fruta\n\nANTES DE 2 AÑOS\n• Azúcar y alimentos endulzados\n• Ultraprocesados: galletas, snacks, embutidos, refrescos\n\nRIESGO DE ATRAGANTAMIENTO (al menos hasta los 4 años)\n• Frutos secos y cacahuetes enteros (hasta los 5 años): solo molidos o en crema fina\n• Palomitas, caramelos duros, chicle, nubes\n• Uvas y tomates cherry enteros: córtalos en 4 a lo largo\n• Salchicha en rodajas; zanahoria y manzana crudas en trozos\n\nNUNCA PARA EL BEBÉ\n• Huevo crudo o poco hecho; carne, pescado y marisco crudos o poco cocinados\n• Leche y quesos sin pasteurizar\n• Pescados con mucho mercurio: tiburón (cazón), pez espada, marlín, caballa real, atún patudo\n• Bebida de arroz en lugar de leche",
+      "reason": "Wrong/incomplete: (1) groups sugar with salt 'until 1 year' - the Brazilian guide and WHO say no added sugar and no ultra-processed foods before 2 YEARS; (2) Brazilian guide says no honey before 2 years (botulism risk is before 1); (3) cow's milk is fine in cooking/yogurt/cheese, only not as the main drink; (4) juice missing (AAP/CDC/Brazil: none before 1 year); (5) choking list misses sausage coins, raw apple/carrot pieces, hard candy, gum, marshmallow, and the 'until at least 4-5 years' horizon; (6) missing raw/undercooked egg, unpasteurised cheese, high-mercury fish (shark is sold as 'cação' in Brazil) and rice drinks. Spanish 'Hasta 1 ano' must be 'año'.",
+      "sources": [
+        "cdc_avoid",
+        "cdc_cows_milk",
+        "cdc_choking",
+        "nhs_avoid",
+        "aap_starting_solids",
+        "aap_choking_prevention",
+        "br_guia_2019",
+        "who_2023_cf",
+        "fda_fish"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "safety",
+      "lang": "pt",
+      "old": "Seguranca",
+      "new": "Segurança à mesa",
+      "reason": "Card title equals the section title 'Segurança' (redundant) and has no accent; name what the card is about.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "safety",
+      "lang": "en",
+      "old": "Safety",
+      "new": "Safe mealtimes",
+      "reason": "Card title equals the section title 'Segurança' (redundant) and has no accent; name what the card is about.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "safety",
+      "lang": "es",
+      "old": "Seguridad",
+      "new": "Seguridad en la mesa",
+      "reason": "Card title equals the section title 'Segurança' (redundant) and has no accent; name what the card is about.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "safetyContent",
+      "lang": "pt",
+      "old": "- Sempre supervisione as refeicoes\n\n- O bebe deve estar sentado ereto (90 graus)\n\n- Use cadeira de alimentacao adequada\n\n- Faca um curso de primeiros socorros\n\n- Nunca ofereca alimentos com o bebe deitado ou andando\n\n- Teste a temperatura dos alimentos antes de oferecer",
+      "new": "• Bebê sempre sentado ereto na cadeira de alimentação, de frente para você\n• Um adulto olhando o tempo todo: nunca deixe o bebê comendo sozinho\n• Nunca ofereça comida no carro, no carrinho, no bebê-conforto, com ele deitado ou andando\n• Sem telas nem brincadeiras durante a refeição\n• O bebê leva a comida à boca no ritmo dele: nunca coloque pedaços na boca dele\n• Teste a temperatura antes de oferecer\n• Faça um curso de primeiros socorros para bebês",
+      "reason": "Missing: never in the car/stroller/car seat (CDC), never leave baby alone, no screens, baby controls the pace and nobody puts pieces in baby's mouth (core BLW safety rule). 'Take a first aid course' should say INFANT first aid. No accents.",
+      "sources": [
+        "cdc_choking",
+        "aap_choking_prevention",
+        "nhs_gag_choke",
+        "sbp_blw_2017"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "safetyContent",
+      "lang": "en",
+      "old": "- Always supervise meals\n\n- Baby should be sitting upright (90 degrees)\n\n- Use an appropriate high chair\n\n- Take a first aid course\n\n- Never offer food with baby lying down or walking\n\n- Test food temperature before offering",
+      "new": "• Baby always sitting upright in a high chair, facing you\n• An adult watching the whole time: never leave baby eating alone\n• Never offer food in the car, stroller or car seat, or while baby is lying down or walking\n• No screens or games during meals\n• Baby brings food to the mouth at their own pace: never put pieces in baby's mouth\n• Check the temperature before offering\n• Take an infant first-aid course",
+      "reason": "Missing: never in the car/stroller/car seat (CDC), never leave baby alone, no screens, baby controls the pace and nobody puts pieces in baby's mouth (core BLW safety rule). 'Take a first aid course' should say INFANT first aid. No accents.",
+      "sources": [
+        "cdc_choking",
+        "aap_choking_prevention",
+        "nhs_gag_choke",
+        "sbp_blw_2017"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "safetyContent",
+      "lang": "es",
+      "old": "- Siempre supervisa las comidas\n\n- El bebe debe estar sentado erguido (90 grados)\n\n- Usa una silla de comer adecuada\n\n- Toma un curso de primeros auxilios\n\n- Nunca ofrezcas alimentos con el bebe acostado o caminando\n\n- Prueba la temperatura de los alimentos antes de ofrecer",
+      "new": "• Bebé siempre sentado erguido en la trona, frente a ti\n• Un adulto mirando todo el tiempo: nunca lo dejes comiendo solo\n• Nunca le des comida en el coche, en el carrito o en la silla del coche, ni acostado o caminando\n• Sin pantallas ni juegos durante la comida\n• El bebé se lleva la comida a la boca a su ritmo: nunca le metas trozos en la boca\n• Comprueba la temperatura antes de ofrecer\n• Haz un curso de primeros auxilios para bebés",
+      "reason": "Missing: never in the car/stroller/car seat (CDC), never leave baby alone, no screens, baby controls the pace and nobody puts pieces in baby's mouth (core BLW safety rule). 'Take a first aid course' should say INFANT first aid. No accents.",
+      "sources": [
+        "cdc_choking",
+        "aap_choking_prevention",
+        "nhs_gag_choke",
+        "sbp_blw_2017"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "importantTipsContent",
+      "lang": "pt",
+      "old": "1. Ofereca o alimento pelo menos 10-15 vezes antes de desistir\n\n2. Nao force a alimentacao\n\n3. Coma junto com o bebe - ele aprende por imitacao\n\n4. Mantenha o ambiente calmo e sem distraccoes\n\n5. Ofereca agua em copo aberto\n\n6. O leite materno/formula continua sendo a principal fonte de nutricao ate 1 ano",
+      "new": "1. Ofereça o mesmo alimento várias vezes (10 a 15) antes de concluir que o bebê não gosta\n\n2. Não force: respeite os sinais de fome e saciedade\n\n3. Coma junto com o bebê: ele aprende por imitação\n\n4. Mantenha o ambiente calmo e sem distrações\n\n5. Ofereça água em copo aberto\n\n6. Até 1 ano, o leite materno ou a fórmula continua sendo a principal fonte de nutrição. A amamentação pode seguir até os 2 anos ou mais",
+      "reason": "Content is correct but unaccented, has a typo ('distraccoes') and Spanish 'hasta 1 ano'. Add that breastfeeding can continue to 2 years or beyond (Brazilian guide / WHO).",
+      "sources": [
+        "br_guia_2019",
+        "who_2023_cf",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "importantTipsContent",
+      "lang": "en",
+      "old": "1. Offer the food at least 10-15 times before giving up\n\n2. Don't force feeding\n\n3. Eat with your baby - they learn by imitation\n\n4. Keep the environment calm and distraction-free\n\n5. Offer water in an open cup\n\n6. Breast milk/formula remains the main nutrition source until 1 year",
+      "new": "1. Offer the same food many times (10 to 15) before deciding your baby doesn't like it\n\n2. Don't force: respect hunger and fullness cues\n\n3. Eat with your baby: they learn by imitation\n\n4. Keep mealtimes calm and distraction-free\n\n5. Offer water in an open cup\n\n6. Until 1 year, breast milk or formula is still the main source of nutrition. Breastfeeding can continue to 2 years or beyond",
+      "reason": "Content is correct but unaccented, has a typo ('distraccoes') and Spanish 'hasta 1 ano'. Add that breastfeeding can continue to 2 years or beyond (Brazilian guide / WHO).",
+      "sources": [
+        "br_guia_2019",
+        "who_2023_cf",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "importantTipsContent",
+      "lang": "es",
+      "old": "1. Ofrece el alimento al menos 10-15 veces antes de rendirte\n\n2. No fuerces la alimentacion\n\n3. Come junto con el bebe - aprende por imitacion\n\n4. Mantiene el ambiente tranquilo y sin distracciones\n\n5. Ofrece agua en vaso abierto\n\n6. La leche materna/formula sigue siendo la principal fuente de nutricion hasta 1 ano",
+      "new": "1. Ofrece el mismo alimento muchas veces (10 a 15) antes de concluir que no le gusta\n\n2. No lo fuerces: respeta sus señales de hambre y saciedad\n\n3. Come junto al bebé: aprende por imitación\n\n4. Mantén un ambiente tranquilo y sin distracciones\n\n5. Ofrece agua en vaso abierto\n\n6. Hasta el año, la leche materna o de fórmula sigue siendo la principal fuente de nutrición. La lactancia puede continuar hasta los 2 años o más",
+      "reason": "Content is correct but unaccented, has a typo ('distraccoes') and Spanish 'hasta 1 ano'. Add that breastfeeding can continue to 2 years or beyond (Brazilian guide / WHO).",
+      "sources": [
+        "br_guia_2019",
+        "who_2023_cf",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "patience",
+      "lang": "pt",
+      "old": "Paciencia e Persistencia",
+      "new": "Paciência e persistência",
+      "reason": "Accents (pt).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "patienceContent",
+      "lang": "pt",
+      "old": "E normal o bebe rejeitar alimentos novas vezes.\n\n- Ofereca o mesmo alimento de 10 a 15 vezes\n- Mude a forma de preparo\n- De intervalos de alguns dias\n- Nao force, respeite os sinais do bebe\n- Cada bebe tem seu ritmo\n- Celebre pequenas conquistas\n\nA persistencia com paciencia e fundamental para uma boa relacao com a comida.",
+      "new": "É normal o bebê recusar alimentos novos.\n\n• Ofereça o mesmo alimento de 10 a 15 vezes\n• Mude a forma de preparo\n• Dê intervalos de alguns dias\n• Não force: respeite os sinais do bebê\n• Cada bebê tem o seu ritmo\n• Comemore as pequenas conquistas\n\nPersistência com paciência é o que constrói uma boa relação com a comida.",
+      "reason": "Accents (pt/es); 'novas vezes' is a typo for 'novos'.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "patienceContent",
+      "lang": "es",
+      "old": "Es normal que el bebe rechace alimentos nuevos.\n\n- Ofrece el mismo alimento de 10 a 15 veces\n- Cambia la forma de preparacion\n- Da intervalos de algunos dias\n- No fuerces, respeta las senales del bebe\n- Cada bebe tiene su ritmo\n- Celebra pequenas conquistas\n\nLa persistencia con paciencia es fundamental para una buena relacion con la comida.",
+      "new": "Es normal que el bebé rechace alimentos nuevos.\n\n• Ofrece el mismo alimento de 10 a 15 veces\n• Cambia la forma de preparación\n• Deja pasar algunos días entre intentos\n• No lo fuerces: respeta sus señales\n• Cada bebé tiene su ritmo\n• Celebra los pequeños logros\n\nLa persistencia con paciencia es clave para una buena relación con la comida.",
+      "reason": "Accents (pt/es); 'novas vezes' is a typo for 'novos'.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "familyMeals",
+      "lang": "pt",
+      "old": "Refeicoes em Familia",
+      "new": "Refeições em família",
+      "reason": "Accents (pt).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "familyMealsContent",
+      "lang": "pt",
+      "old": "Comer junto e fundamental!\n\n- O bebe aprende por imitacao\n- Participe das refeicoes da familia\n- Coma os mesmos alimentos que oferece\n- Evite distracoes como TV e celular\n- Crie um ambiente calmo e positivo\n- Faca das refeicoes um momento de conexao\n\nBebes que comem com a familia tendem a ter melhor aceitacao alimentar.",
+      "new": "Comer junto faz diferença!\n\n• O bebê aprende por imitação\n• Inclua o bebê nas refeições da família\n• Ofereça a mesma comida, separando a porção dele antes de pôr sal\n• Evite distrações como TV e celular\n• Crie um ambiente calmo e positivo\n• Faça da refeição um momento de conexão\n\nBebês que comem com a família tendem a aceitar melhor os alimentos.",
+      "reason": "'Eat the same foods you offer' without the salt caveat contradicts the 'no added salt' rule: family food is usually salted. Add 'set baby's portion aside before adding salt'. Accents.",
+      "sources": [
+        "nhs_6_months",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "familyMealsContent",
+      "lang": "en",
+      "old": "Eating together is fundamental!\n\n- Baby learns by imitation\n- Join family meals\n- Eat the same foods you offer\n- Avoid distractions like TV and phones\n- Create a calm, positive environment\n- Make meals a time for connection\n\nBabies who eat with family tend to have better food acceptance.",
+      "new": "Eating together makes a difference!\n\n• Babies learn by imitation\n• Include your baby in family meals\n• Offer the same food, setting baby's portion aside before adding salt\n• Avoid distractions like TV and phones\n• Keep the mood calm and positive\n• Make meals a time for connection\n\nBabies who eat with the family tend to accept foods better.",
+      "reason": "'Eat the same foods you offer' without the salt caveat contradicts the 'no added salt' rule: family food is usually salted. Add 'set baby's portion aside before adding salt'. Accents.",
+      "sources": [
+        "nhs_6_months",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "familyMealsContent",
+      "lang": "es",
+      "old": "Comer juntos es fundamental!\n\n- El bebe aprende por imitacion\n- Participa en las comidas familiares\n- Come los mismos alimentos que ofreces\n- Evita distracciones como TV y celular\n- Crea un ambiente tranquilo y positivo\n- Haz de las comidas un momento de conexion\n\nBebes que comen con la familia tienden a tener mejor aceptacion alimentaria.",
+      "new": "¡Comer juntos marca la diferencia!\n\n• El bebé aprende por imitación\n• Incluye al bebé en las comidas familiares\n• Ofrece la misma comida, separando su porción antes de añadir sal\n• Evita distracciones como la tele y el móvil\n• Crea un ambiente tranquilo y positivo\n• Haz de la comida un momento de conexión\n\nLos bebés que comen en familia suelen aceptar mejor los alimentos.",
+      "reason": "'Eat the same foods you offer' without the salt caveat contradicts the 'no added salt' rule: family food is usually salted. Add 'set baby's portion aside before adding salt'. Accents.",
+      "sources": [
+        "nhs_6_months",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "hydration",
+      "lang": "pt",
+      "old": "Agua e Hidratacao",
+      "new": "Água e hidratação",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "hydration",
+      "lang": "es",
+      "old": "Agua e Hidratacion",
+      "new": "Agua e hidratación",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "hydrationContent",
+      "lang": "pt",
+      "old": "A partir dos 6 meses, ofereca agua!\n\n- Use copo aberto ou de transicao\n- Ofereca agua junto com as refeicoes\n- Nao precisa ser muita quantidade\n- Evite sucos (mesmo naturais) antes de 1 ano\n- O leite materno/formula continua sendo a principal fonte de liquido\n- Observe sinais de sede",
+      "new": "A partir dos 6 meses, ofereça água.\n\n• Use copo aberto ou de transição\n• Ofereça junto com as refeições, em pequenos goles\n• Não precisa ser muita quantidade\n• Nada de suco (nem natural) antes de 1 ano\n• O leite materno ou a fórmula continua sendo a principal fonte de líquido",
+      "reason": "Correct but unaccented; Spanish 'antes de 1 ano'. Clarify small amounts.",
+      "sources": [
+        "aap_starting_solids",
+        "cdc_avoid",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "hydrationContent",
+      "lang": "en",
+      "old": "From 6 months, offer water!\n\n- Use open cup or training cup\n- Offer water with meals\n- Doesn't need to be much\n- Avoid juices (even natural) before 1 year\n- Breast milk/formula remains main liquid source\n- Watch for thirst signs",
+      "new": "From 6 months, offer water.\n\n• Use an open or training cup\n• Offer sips with meals\n• It doesn't need to be much\n• No juice (not even 100% fruit) before 1 year\n• Breast milk or formula is still the main source of fluids",
+      "reason": "Correct but unaccented; Spanish 'antes de 1 ano'. Clarify small amounts.",
+      "sources": [
+        "aap_starting_solids",
+        "cdc_avoid",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "hydrationContent",
+      "lang": "es",
+      "old": "A partir de los 6 meses, ofrece agua!\n\n- Usa vaso abierto o de transicion\n- Ofrece agua junto con las comidas\n- No necesita ser mucha cantidad\n- Evita jugos (incluso naturales) antes de 1 ano\n- La leche materna/formula sigue siendo la principal fuente de liquido\n- Observa senales de sed",
+      "new": "A partir de los 6 meses, ofrece agua.\n\n• Usa vaso abierto o de transición\n• Ofrécela en pequeños sorbos con las comidas\n• No hace falta mucha cantidad\n• Nada de zumo o jugo (ni natural) antes del año\n• La leche materna o de fórmula sigue siendo la principal fuente de líquidos",
+      "reason": "Correct but unaccented; Spanish 'antes de 1 ano'. Clarify small amounts.",
+      "sources": [
+        "aap_starting_solids",
+        "cdc_avoid",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "balancedDiet",
+      "lang": "pt",
+      "old": "Alimentacao Equilibrada",
+      "new": "Alimentação equilibrada",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "balancedDiet",
+      "lang": "es",
+      "old": "Alimentacion Equilibrada",
+      "new": "Alimentación equilibrada",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "balancedDietContent",
+      "lang": "pt",
+      "old": "Ofereca variedade de grupos alimentares:\n\n- CARBOIDRATOS: arroz, batata, macarrao\n- PROTEINAS: carnes, ovos, leguminosas\n- VEGETAIS: legumes e verduras variados\n- FRUTAS: diferentes cores e texturas\n- GORDURAS BOAS: abacate, azeite\n\nA diversidade de cores no prato indica diversidade de nutrientes!",
+      "new": "Ofereça variedade de grupos alimentares:\n\n• CARBOIDRATOS: arroz, batata, macarrão\n• PROTEÍNAS: carnes, ovos, feijão e outras leguminosas\n• LEGUMES E VERDURAS: variados\n• FRUTAS: de cores e texturas diferentes\n• GORDURAS BOAS: abacate, azeite\n\nUm prato colorido indica variedade de nutrientes.",
+      "reason": "Accents (pt/es) only.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "balancedDietContent",
+      "lang": "es",
+      "old": "Ofrece variedad de grupos alimenticios:\n\n- CARBOHIDRATOS: arroz, papa, pasta\n- PROTEINAS: carnes, huevos, legumbres\n- VEGETALES: verduras variadas\n- FRUTAS: diferentes colores y texturas\n- GRASAS BUENAS: aguacate, aceite de oliva\n\nLa diversidad de colores en el plato indica diversidad de nutrientes!",
+      "new": "Ofrece variedad de grupos de alimentos:\n\n• HIDRATOS: arroz, patata, pasta\n• PROTEÍNAS: carnes, huevos, legumbres\n• VERDURAS: variadas\n• FRUTAS: de distintos colores y texturas\n• GRASAS SALUDABLES: aguacate, aceite de oliva\n\nUn plato colorido indica variedad de nutrientes.",
+      "reason": "Accents (pt/es) only.",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "ironRichContent",
+      "lang": "pt",
+      "old": "O ferro e essencial para o desenvolvimento!\n\n- Carnes vermelhas (melhor fonte)\n- Frango e peixe\n- Gema de ovo\n- Feijao e lentilha\n- Vegetais verde-escuros\n\nDICA: Combine com vitamina C (laranja, tomate) para melhor absorcao.\n\nA partir dos 6 meses, as reservas de ferro do bebe comecam a diminuir.",
+      "new": "O ferro é essencial para o desenvolvimento.\n\n• Carne vermelha (melhor fonte)\n• Frango e peixes com pouco mercúrio\n• Ovo inteiro bem cozido\n• Feijão e lentilha\n• Folhas verde-escuras\n\nDICA: combine com vitamina C (laranja, tomate) para absorver melhor.\n\nPor volta dos 6 meses, as reservas de ferro do bebê começam a diminuir.",
+      "reason": "'Egg yolk' implies the white must be held back; whole well-cooked egg is recommended early (allergy prevention). Fish should be low-mercury. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "who_2023_cf",
+        "fda_fish"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "ironRichContent",
+      "lang": "en",
+      "old": "Iron is essential for development!\n\n- Red meat (best source)\n- Chicken and fish\n- Egg yolk\n- Beans and lentils\n- Dark leafy greens\n\nTIP: Pair with vitamin C (orange, tomato) for better absorption.\n\nFrom 6 months, baby's iron reserves start to decrease.",
+      "new": "Iron is essential for development.\n\n• Red meat (best source)\n• Chicken and low-mercury fish\n• Whole egg, well cooked\n• Beans and lentils\n• Dark leafy greens\n\nTIP: pair with vitamin C (orange, tomato) for better absorption.\n\nAround 6 months, baby's iron stores start to run low.",
+      "reason": "'Egg yolk' implies the white must be held back; whole well-cooked egg is recommended early (allergy prevention). Fish should be low-mercury. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "who_2023_cf",
+        "fda_fish"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "ironRichContent",
+      "lang": "es",
+      "old": "El hierro es esencial para el desarrollo!\n\n- Carnes rojas (mejor fuente)\n- Pollo y pescado\n- Yema de huevo\n- Frijoles y lentejas\n- Vegetales de hoja verde oscura\n\nCONSEJO: Combina con vitamina C (naranja, tomate) para mejor absorcion.\n\nA partir de los 6 meses, las reservas de hierro del bebe comienzan a disminuir.",
+      "new": "El hierro es esencial para el desarrollo.\n\n• Carne roja (mejor fuente)\n• Pollo y pescados con poco mercurio\n• Huevo entero bien cocido\n• Legumbres como frijoles y lentejas\n• Verduras de hoja verde oscura\n\nCONSEJO: combínalo con vitamina C (naranja, tomate) para absorberlo mejor.\n\nAlrededor de los 6 meses, las reservas de hierro del bebé empiezan a agotarse.",
+      "reason": "'Egg yolk' implies the white must be held back; whole well-cooked egg is recommended early (allergy prevention). Fish should be low-mercury. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "who_2023_cf",
+        "fda_fish"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "varietyTipContent",
+      "lang": "pt",
+      "old": "Quanto mais sabores, melhor!\n\n- Ofereca diferentes texturas\n- Varie as formas de preparo\n- Inclua temperos naturais (ervas, especiarias suaves)\n- Evite mascarar sabores\n- Deixe o bebe explorar\n- Nao adicione sal ou acucar\n\nBebes expostos a variedade desde cedo tendem a ser menos seletivos no futuro.",
+      "new": "Quanto mais sabores, melhor!\n\n• Ofereça texturas diferentes\n• Varie as formas de preparo\n• Tempere com temperos naturais: alho, cebola, ervas e especiarias suaves (o Guia Alimentar do Ministério da Saúde recomenda)\n• Não esconda o sabor dos alimentos\n• Deixe o bebê explorar\n• Sem sal e sem açúcar adicionados\n\nBebês expostos a variedade desde cedo tendem a ser menos seletivos no futuro.",
+      "reason": "Make explicit that garlic, onion and herbs are recommended seasonings (Brazilian guide: family food with natural seasonings) - this answers the 'garlic at 6 months' concern with a source instead of silence. Accents.",
+      "sources": [
+        "br_guia_2019",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "varietyTipContent",
+      "lang": "en",
+      "old": "The more flavors, the better!\n\n- Offer different textures\n- Vary preparation methods\n- Include natural seasonings (herbs, mild spices)\n- Avoid masking flavors\n- Let baby explore\n- Don't add salt or sugar\n\nBabies exposed to variety early tend to be less picky later.",
+      "new": "The more flavors, the better!\n\n• Offer different textures\n• Vary how you prepare foods\n• Season with natural flavors: garlic, onion, herbs and mild spices\n• Don't mask the taste of foods\n• Let baby explore\n• No added salt or sugar\n\nBabies exposed to variety early tend to be less picky later.",
+      "reason": "Make explicit that garlic, onion and herbs are recommended seasonings (Brazilian guide: family food with natural seasonings) - this answers the 'garlic at 6 months' concern with a source instead of silence. Accents.",
+      "sources": [
+        "br_guia_2019",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "varietyTipContent",
+      "lang": "es",
+      "old": "Cuantos mas sabores, mejor!\n\n- Ofrece diferentes texturas\n- Varia las formas de preparacion\n- Incluye condimentos naturales (hierbas, especias suaves)\n- Evita enmascarar sabores\n- Deja que el bebe explore\n- No agregues sal o azucar\n\nBebes expuestos a variedad desde temprano tienden a ser menos selectivos en el futuro.",
+      "new": "¡Cuantos más sabores, mejor!\n\n• Ofrece texturas distintas\n• Varía las formas de preparación\n• Condimenta con sabores naturales: ajo, cebolla, hierbas y especias suaves\n• No escondas el sabor de los alimentos\n• Deja que el bebé explore\n• Sin sal ni azúcar añadidos\n\nLos bebés expuestos a variedad desde pronto suelen ser menos selectivos después.",
+      "reason": "Make explicit that garlic, onion and herbs are recommended seasonings (Brazilian guide: family food with natural seasonings) - this answers the 'garlic at 6 months' concern with a source instead of silence. Accents.",
+      "sources": [
+        "br_guia_2019",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "consultPediatrician",
+      "lang": "pt",
+      "old": "Consulte sempre o pediatra do seu bebe antes de iniciar a introducao alimentar.",
+      "new": "Conteúdo informativo, baseado nas orientações do Ministério da Saúde, da Sociedade Brasileira de Pediatria, da OMS e da Academia Americana de Pediatria. Não substitui a orientação do pediatra do seu bebê: converse com ele antes de começar e sempre que tiver dúvidas.",
+      "reason": "Turn the bottom card into the app's medical disclaimer and name the guidelines the content is based on (trust signal). Same text as new_content.disclaimer.long.",
+      "sources": [
+        "br_guia_2019",
+        "sbp_blw_2017",
+        "aap_starting_solids",
+        "nhs_first_foods"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "consultPediatrician",
+      "lang": "en",
+      "old": "Always consult your baby's pediatrician before starting food introduction.",
+      "new": "Informational content based on guidance from the WHO, the American Academy of Pediatrics, the CDC and the NHS. It does not replace your pediatrician's advice: talk to them before you start and whenever you have questions.",
+      "reason": "Turn the bottom card into the app's medical disclaimer and name the guidelines the content is based on (trust signal). Same text as new_content.disclaimer.long.",
+      "sources": [
+        "br_guia_2019",
+        "sbp_blw_2017",
+        "aap_starting_solids",
+        "nhs_first_foods"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "consultPediatrician",
+      "lang": "es",
+      "old": "Consulta siempre al pediatra de tu bebe antes de iniciar la introduccion alimentaria.",
+      "new": "Contenido informativo, basado en las recomendaciones de la OMS, la Academia Americana de Pediatría y el NHS. No sustituye la orientación del pediatra de tu bebé: consúltale antes de empezar y siempre que tengas dudas.",
+      "reason": "Turn the bottom card into the app's medical disclaimer and name the guidelines the content is based on (trust signal). Same text as new_content.disclaimer.long.",
+      "sources": [
+        "br_guia_2019",
+        "sbp_blw_2017",
+        "aap_starting_solids",
+        "nhs_first_foods"
+      ]
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "tipsSubtitle",
+      "lang": "pt",
+      "old": "Aprenda as melhores praticas",
+      "new": "Aprenda as melhores práticas",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "tips_screen.dart",
+      "key_or_location": "tipsSubtitle",
+      "lang": "es",
+      "old": "Aprende las mejores practicas",
+      "new": "Aprende las mejores prácticas",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "foods_screen.dart / food_detail_screen.dart / allergens_screen.dart (age chip)",
+      "key_or_location": "afterOneYear",
+      "lang": "pt",
+      "old": "Apos 1 ano",
+      "new": "Após 1 ano",
+      "reason": "Spanish 'Despues de 1 ano' reads as 'after 1 anus'; pt missing accent.",
+      "sources": []
+    },
+    {
+      "screen": "foods_screen.dart / food_detail_screen.dart / allergens_screen.dart (age chip)",
+      "key_or_location": "afterOneYear",
+      "lang": "es",
+      "old": "Despues de 1 ano",
+      "new": "Después de 1 año",
+      "reason": "Spanish 'Despues de 1 ano' reads as 'after 1 anus'; pt missing accent.",
+      "sources": []
+    },
+    {
+      "screen": "foods_screen.dart:262",
+      "key_or_location": "babyAge",
+      "lang": "en",
+      "old": "(missing in this locale - falls back to PT)",
+      "new": "Baby's age",
+      "reason": "Key missing in the EN map, so English users see the Portuguese 'Idade do bebê' (get() falls back to PT).",
+      "sources": []
+    },
+    {
+      "screen": "(unused - no reference in lib/)",
+      "key_or_location": "infoCardText",
+      "lang": "pt",
+      "old": "A introducao alimentar deve comecar aos 6 meses, mantendo o aleitamento materno.",
+      "new": "A introdução alimentar começa por volta dos 6 meses, mantendo o aleitamento materno.",
+      "reason": "Unused today; if reused, 'should start at 6 months' must be 'around 6 months'. Accents.",
+      "sources": [
+        "aap_starting_solids",
+        "who_2023_cf"
+      ]
+    },
+    {
+      "screen": "(unused - no reference in lib/)",
+      "key_or_location": "infoCardText",
+      "lang": "en",
+      "old": "Food introduction should start at 6 months, while maintaining breastfeeding.",
+      "new": "Solid foods start around 6 months, while breastfeeding continues.",
+      "reason": "Unused today; if reused, 'should start at 6 months' must be 'around 6 months'. Accents.",
+      "sources": [
+        "aap_starting_solids",
+        "who_2023_cf"
+      ]
+    },
+    {
+      "screen": "(unused - no reference in lib/)",
+      "key_or_location": "infoCardText",
+      "lang": "es",
+      "old": "La introduccion alimentaria debe comenzar a los 6 meses, manteniendo la lactancia materna.",
+      "new": "La alimentación complementaria empieza alrededor de los 6 meses, manteniendo la lactancia materna.",
+      "reason": "Unused today; if reused, 'should start at 6 months' must be 'around 6 months'. Accents.",
+      "sources": [
+        "aap_starting_solids",
+        "who_2023_cf"
+      ]
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingTitle1",
+      "lang": "es",
+      "old": "Bienvenido!",
+      "new": "¡Bienvenido!",
+      "reason": "Spanish needs opening exclamation mark.",
+      "sources": []
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc1",
+      "lang": "pt",
+      "old": "Acompanhe a introducao alimentar do seu bebe de forma simples e organizada.",
+      "new": "Acompanhe a introdução alimentar do seu bebê de forma simples e organizada.",
+      "reason": "Accents (pt/es); EN grammar ('simply and organized').",
+      "sources": []
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc1",
+      "lang": "en",
+      "old": "Track your baby's food introduction journey simply and organized.",
+      "new": "Track your baby's food introduction in a simple, organized way.",
+      "reason": "Accents (pt/es); EN grammar ('simply and organized').",
+      "sources": []
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc1",
+      "lang": "es",
+      "old": "Acompana la introduccion alimentaria de tu bebe de forma simple y organizada.",
+      "new": "Acompaña la introducción alimentaria de tu bebé de forma simple y organizada.",
+      "reason": "Accents (pt/es); EN grammar ('simply and organized').",
+      "sources": []
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc2",
+      "lang": "pt",
+      "old": "Saiba quais alimentos oferecer em cada fase e como prepara-los de forma segura.",
+      "new": "Saiba o que oferecer em cada fase, no formato e na textura seguros para a idade do bebê.",
+      "reason": "Promises 'prepare them safely' but nothing in onboarding says what safe means. Anchor the promise in age-appropriate shape/texture, which is what the food screens deliver. Accents.",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention"
+      ]
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc2",
+      "lang": "en",
+      "old": "Learn which foods to offer at each stage and how to prepare them safely.",
+      "new": "Learn what to offer at each stage, in shapes and textures that are safe for your baby's age.",
+      "reason": "Promises 'prepare them safely' but nothing in onboarding says what safe means. Anchor the promise in age-appropriate shape/texture, which is what the food screens deliver. Accents.",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention"
+      ]
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc2",
+      "lang": "es",
+      "old": "Aprende que alimentos ofrecer en cada etapa y como prepararlos de forma segura.",
+      "new": "Descubre qué ofrecer en cada etapa, con la forma y la textura seguras para la edad de tu bebé.",
+      "reason": "Promises 'prepare them safely' but nothing in onboarding says what safe means. Anchor the promise in age-appropriate shape/texture, which is what the food screens deliver. Accents.",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention"
+      ]
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc3",
+      "lang": "pt",
+      "old": "Anote a aceitacao, reacoes e tire fotos para acompanhar a evolucao.",
+      "new": "Anote a aceitação e as reações e tire fotos para acompanhar a evolução.",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "onboarding_screen.dart",
+      "key_or_location": "onboardingDesc3",
+      "lang": "es",
+      "old": "Anota la aceptacion, reacciones y toma fotos para seguir el progreso.",
+      "new": "Anota la aceptación y las reacciones y toma fotos para seguir su evolución.",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergensSubtitle",
+      "lang": "pt",
+      "old": "Alimentos que precisam de atencao",
+      "new": "Alimentos que pedem atenção",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergensSubtitle",
+      "lang": "es",
+      "old": "Alimentos que necesitan atencion",
+      "new": "Alimentos que necesitan atención",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergenicFoods",
+      "lang": "pt",
+      "old": "Alimentos Alergenicos",
+      "new": "Alimentos alergênicos",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergenicFoods",
+      "lang": "es",
+      "old": "Alimentos Alergenicos",
+      "new": "Alimentos alergénicos",
+      "reason": "Accents (pt/es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "whatAreAllergens",
+      "lang": "pt",
+      "old": "O que sao alergenicos?",
+      "new": "O que são alimentos alergênicos?",
+      "reason": "Accents (pt/es); Spanish opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "whatAreAllergens",
+      "lang": "es",
+      "old": "Que son los alergenicos?",
+      "new": "¿Qué son los alimentos alergénicos?",
+      "reason": "Accents (pt/es); Spanish opening question mark.",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergensExplanation",
+      "lang": "pt",
+      "old": "Alergenicos sao alimentos que tem maior probabilidade de causar reacoes alergicas. E importante introduzi-los com cuidado, um de cada vez, para identificar possiveis alergias.",
+      "new": "Ovo, amendoim, leite, trigo, soja, peixe, frutos do mar, castanhas e gergelim são os alimentos que mais causam alergia. Hoje se sabe que oferecê-los cedo, por volta dos 6 meses e junto com os outros alimentos, ajuda a prevenir alergias; adiar não protege. Introduza um por vez e, se correr bem, continue oferecendo algumas vezes por semana.\n\nBebê com eczema grave, alergia já diagnosticada ou que já teve reação: fale com o pediatra antes.",
+      "reason": "Outdated framing: presents allergens only as something to be careful with. Current AAP 2019 / NIAID 2017 / NHS guidance: introduce the common allergens EARLY (around 6 months, not before 4), delaying does not prevent allergy, and once tolerated keep them in the diet regularly. Also missing the 'talk to the doctor first if severe eczema or known allergy' caveat. No accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "niaid_2017_peanut",
+        "nhs_allergies",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergensExplanation",
+      "lang": "en",
+      "old": "Allergens are foods that are more likely to cause allergic reactions. It's important to introduce them carefully, one at a time, to identify possible allergies.",
+      "new": "Egg, peanut, milk, wheat, soy, fish, shellfish, tree nuts and sesame cause most food allergies. We now know that offering them early, around 6 months alongside other foods, helps prevent allergies; waiting does not protect. Introduce one at a time and, once it goes well, keep offering it a few times a week.\n\nSevere eczema, a diagnosed allergy or a past reaction? Talk to your pediatrician first.",
+      "reason": "Outdated framing: presents allergens only as something to be careful with. Current AAP 2019 / NIAID 2017 / NHS guidance: introduce the common allergens EARLY (around 6 months, not before 4), delaying does not prevent allergy, and once tolerated keep them in the diet regularly. Also missing the 'talk to the doctor first if severe eczema or known allergy' caveat. No accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "niaid_2017_peanut",
+        "nhs_allergies",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "allergensExplanation",
+      "lang": "es",
+      "old": "Los alergenicos son alimentos que tienen mayor probabilidad de causar reacciones alergicas. Es importante introducirlos con cuidado, uno a la vez, para identificar posibles alergias.",
+      "new": "Huevo, cacahuete, leche, trigo, soja, pescado, marisco, frutos secos y sésamo causan la mayoría de las alergias. Hoy sabemos que ofrecerlos pronto, alrededor de los 6 meses y junto con otros alimentos, ayuda a prevenir alergias; retrasarlos no protege. Introdúcelos de uno en uno y, si va bien, sigue ofreciéndolos varias veces por semana.\n\n¿Eccema grave, alergia diagnosticada o una reacción previa? Consulta antes con tu pediatra.",
+      "reason": "Outdated framing: presents allergens only as something to be careful with. Current AAP 2019 / NIAID 2017 / NHS guidance: introduce the common allergens EARLY (around 6 months, not before 4), delaying does not prevent allergy, and once tolerated keep them in the diet regularly. Also missing the 'talk to the doctor first if severe eczema or known allergy' caveat. No accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "niaid_2017_peanut",
+        "nhs_allergies",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "howToIntroduce",
+      "lang": "pt",
+      "old": "Como introduzir",
+      "new": "Como introduzir",
+      "reason": "Accents (es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "howToIntroduce",
+      "lang": "es",
+      "old": "Como introducir",
+      "new": "Cómo introducirlos",
+      "reason": "Accents (es).",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step1",
+      "lang": "pt",
+      "old": "Ofereca pela manha para observar reacoes durante o dia",
+      "new": "Ofereça um alergênico novo por vez, em casa, de manhã ou no começo da tarde e com o bebê saudável, para poder observar",
+      "reason": "Keep the morning advice but add 'one at a time, at home, baby healthy' (the reason the morning matters). Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step1",
+      "lang": "en",
+      "old": "Offer in the morning to observe reactions during the day",
+      "new": "Offer one new allergen at a time, at home, in the morning or early afternoon and when baby is well, so you can watch",
+      "reason": "Keep the morning advice but add 'one at a time, at home, baby healthy' (the reason the morning matters). Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step1",
+      "lang": "es",
+      "old": "Ofrece por la manana para observar reacciones durante el dia",
+      "new": "Ofrece un alérgeno nuevo cada vez, en casa, por la mañana o a primera hora de la tarde y con el bebé sano, para poder observarlo",
+      "reason": "Keep the morning advice but add 'one at a time, at home, baby healthy' (the reason the morning matters). Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step2",
+      "lang": "pt",
+      "old": "Comece com pequenas quantidades",
+      "new": "Comece com pouco (cerca de 1/4 de colher de chá), misturado a um alimento que ele já come bem",
+      "reason": "'Start small' lacks a concrete amount and form; parents need one.",
+      "sources": [
+        "nhs_allergies",
+        "niaid_2017_peanut"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step2",
+      "lang": "en",
+      "old": "Start with small amounts",
+      "new": "Start small (about 1/4 teaspoon), mixed into a food baby already eats well",
+      "reason": "'Start small' lacks a concrete amount and form; parents need one.",
+      "sources": [
+        "nhs_allergies",
+        "niaid_2017_peanut"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step2",
+      "lang": "es",
+      "old": "Comienza con pequenas cantidades",
+      "new": "Empieza con poco (alrededor de 1/4 de cucharadita), mezclado con un alimento que ya come bien",
+      "reason": "'Start small' lacks a concrete amount and form; parents need one.",
+      "sources": [
+        "nhs_allergies",
+        "niaid_2017_peanut"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step3",
+      "lang": "pt",
+      "old": "Aguarde 3 dias antes de introduzir outro alergenico",
+      "new": "Observe nas 2 horas seguintes e espere 2 a 3 dias antes de introduzir outro alergênico novo",
+      "reason": "Most reactions show within minutes to 2 hours (NHS); a gap of a few days before the NEXT new allergen is reasonable (AAP: 3-5 days per new food). '3 days' alone is read as 'watch for 3 days'. Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_starting_solids"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step3",
+      "lang": "en",
+      "old": "Wait 3 days before introducing another allergen",
+      "new": "Watch for the next 2 hours and wait 2 to 3 days before introducing another new allergen",
+      "reason": "Most reactions show within minutes to 2 hours (NHS); a gap of a few days before the NEXT new allergen is reasonable (AAP: 3-5 days per new food). '3 days' alone is read as 'watch for 3 days'. Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_starting_solids"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step3",
+      "lang": "es",
+      "old": "Espera 3 dias antes de introducir otro alergenico",
+      "new": "Observa durante las 2 horas siguientes y espera 2 o 3 días antes de introducir otro alérgeno nuevo",
+      "reason": "Most reactions show within minutes to 2 hours (NHS); a gap of a few days before the NEXT new allergen is reasonable (AAP: 3-5 days per new food). '3 days' alone is read as 'watch for 3 days'. Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_starting_solids"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step4",
+      "lang": "pt",
+      "old": "Observe sinais de alergia: manchas, inchacos, vomito, diarreia",
+      "new": "Sinais de reação: manchas vermelhas ou urticária, inchaço nos lábios ou nos olhos, vômito, diarreia. Suspenda o alimento e fale com o pediatra",
+      "reason": "Mild-reaction list misses hives and swelling around lips/eyes; accents.",
+      "sources": [
+        "nhs_allergies"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step4",
+      "lang": "en",
+      "old": "Watch for allergy signs: rashes, swelling, vomiting, diarrhea",
+      "new": "Signs of a reaction: red patches or hives, swelling of the lips or eyes, vomiting, diarrhea. Stop the food and call your pediatrician",
+      "reason": "Mild-reaction list misses hives and swelling around lips/eyes; accents.",
+      "sources": [
+        "nhs_allergies"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step4",
+      "lang": "es",
+      "old": "Observa signos de alergia: manchas, hinchazon, vomito, diarrea",
+      "new": "Señales de reacción: manchas rojas o ronchas, hinchazón de labios u ojos, vómitos, diarrea. Suspende el alimento y consulta al pediatra",
+      "reason": "Mild-reaction list misses hives and swelling around lips/eyes; accents.",
+      "sources": [
+        "nhs_allergies"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step5",
+      "lang": "pt",
+      "old": "Se houver reacao, suspenda e procure o pediatra",
+      "new": "Dificuldade para respirar, chiado, inchaço na língua ou na garganta, tosse que não para, palidez ou moleza: é emergência. Ligue 192 (SAMU) na hora",
+      "reason": "Dangerous omission: 'stop and consult the pediatrician' for ANY reaction. Anaphylaxis signs (breathing difficulty, tongue/throat swelling, wheeze, floppiness) require calling emergency services immediately, not a pediatrician appointment.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step5",
+      "lang": "en",
+      "old": "If there's a reaction, stop and consult the pediatrician",
+      "new": "Trouble breathing, wheezing, swelling of the tongue or throat, nonstop coughing, paleness or floppiness: it's an emergency. Call emergency services right away",
+      "reason": "Dangerous omission: 'stop and consult the pediatrician' for ANY reaction. Anaphylaxis signs (breathing difficulty, tongue/throat swelling, wheeze, floppiness) require calling emergency services immediately, not a pediatrician appointment.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart",
+      "key_or_location": "step5",
+      "lang": "es",
+      "old": "Si hay reaccion, suspende y consulta al pediatra",
+      "new": "Dificultad para respirar, pitidos, hinchazón de lengua o garganta, tos que no para, palidez o decaimiento: es una emergencia. Llama a emergencias de inmediato (112 en España)",
+      "reason": "Dangerous omission: 'stop and consult the pediatrician' for ANY reaction. Anaphylaxis signs (breathing difficulty, tongue/throat swelling, wheeze, floppiness) require calling emergency services immediately, not a pediatrician appointment.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergenWarning",
+      "lang": "pt",
+      "old": "Atencao: Alergenico",
+      "new": "Atenção: alergênico",
+      "reason": "Accents (pt/es); 'alérgeno' is the standard Spanish term.",
+      "sources": []
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergenWarning",
+      "lang": "es",
+      "old": "Atencion: Alergenico",
+      "new": "Atención: alérgeno",
+      "reason": "Accents (pt/es); 'alérgeno' is the standard Spanish term.",
+      "sources": []
+    },
+    {
+      "screen": "food_detail_screen.dart",
+      "key_or_location": "allergenDefaultInfo",
+      "lang": "pt",
+      "old": "Este alimento pode causar reacoes alergicas. Introduza com cautela e observe o bebe por 3 dias.",
+      "new": "Este alimento pode causar reação alérgica. Na primeira vez, ofereça sozinho e em pequena quantidade e observe o bebê nas 2 horas seguintes. Se ele tolerar bem, continue oferecendo com regularidade.",
+      "reason": "'Observe your baby for 3 days' is overstated and inconsistent with the per-food texts (2 hours). Reactions usually appear within 2 hours; add 'keep offering once tolerated'. Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "food_detail_screen.dart",
+      "key_or_location": "allergenDefaultInfo",
+      "lang": "en",
+      "old": "This food may cause allergic reactions. Introduce with caution and observe your baby for 3 days.",
+      "new": "This food can cause an allergic reaction. The first time, offer it on its own in a small amount and watch your baby for the next 2 hours. If it goes well, keep offering it regularly.",
+      "reason": "'Observe your baby for 3 days' is overstated and inconsistent with the per-food texts (2 hours). Reactions usually appear within 2 hours; add 'keep offering once tolerated'. Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "food_detail_screen.dart",
+      "key_or_location": "allergenDefaultInfo",
+      "lang": "es",
+      "old": "Este alimento puede causar reacciones alergicas. Introduce con precaucion y observa al bebe durante 3 dias.",
+      "new": "Este alimento puede causar una reacción alérgica. La primera vez, ofrécelo solo y en poca cantidad y observa al bebé durante las 2 horas siguientes. Si lo tolera bien, sigue ofreciéndolo con regularidad.",
+      "reason": "'Observe your baby for 3 days' is overstated and inconsistent with the per-food texts (2 hours). Reactions usually appear within 2 hours; add 'keep offering once tolerated'. Accents.",
+      "sources": [
+        "nhs_allergies",
+        "aap_allergens"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_camarao",
+      "lang": "pt",
+      "old": "Frutos do mar sao altamente alergenicos. Introduza apos 1 ano com supervisao.",
+      "new": "Frutos do mar estão entre os alergênicos mais comuns. Não é preciso esperar 1 ano: ofereça bem cozido, sem casca, picado ou desfiado, em pequena quantidade, e observe por 2 horas. Nunca cru.",
+      "reason": "Outdated: 'introduce after 1 year'. Delaying shellfish does not prevent allergy (AAP 2019); NHS lists shellfish among allergens introduced from around 6 months, well cooked (raw shellfish avoided). Spanish 'despues de 1 ano'.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "nhs_6_months",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_camarao",
+      "lang": "en",
+      "old": "Shellfish are highly allergenic. Introduce after 1 year with supervision.",
+      "new": "Shellfish is a common allergen. No need to wait until 1 year: offer it well cooked, peeled, chopped or shredded, in a small amount, and watch for 2 hours. Never raw.",
+      "reason": "Outdated: 'introduce after 1 year'. Delaying shellfish does not prevent allergy (AAP 2019); NHS lists shellfish among allergens introduced from around 6 months, well cooked (raw shellfish avoided). Spanish 'despues de 1 ano'.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "nhs_6_months",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_camarao",
+      "lang": "es",
+      "old": "Los mariscos son altamente alergenicos. Introduce despues de 1 ano con supervision.",
+      "new": "El marisco es un alérgeno común. No hace falta esperar al año: ofrécelo bien cocido, pelado, picado o desmenuzado, en poca cantidad, y observa 2 horas. Nunca crudo.",
+      "reason": "Outdated: 'introduce after 1 year'. Delaying shellfish does not prevent allergy (AAP 2019); NHS lists shellfish among allergens introduced from around 6 months, well cooked (raw shellfish avoided). Spanish 'despues de 1 ano'.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "nhs_6_months",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_ovo_inteiro",
+      "lang": "pt",
+      "old": "A clara do ovo e mais alergenica que a gema.",
+      "new": "A clara causa mais alergia que a gema, mas não é preciso separar: ofereça o ovo inteiro bem cozido (clara e gema firmes) a partir de cerca de 6 meses. Introduzir o ovo cedo pode reduzir o risco de alergia.",
+      "reason": "Implies the white should be held back (old yolk-first practice). Early introduction of well-cooked whole egg at 4-6 months is associated with LOWER egg-allergy risk (AAP 2019 meta-analysis); egg must be fully cooked. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "nhs_avoid",
+        "cdc_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_ovo_inteiro",
+      "lang": "en",
+      "old": "Egg white is more allergenic than yolk.",
+      "new": "Egg white is more allergenic than yolk, but there's no need to separate them: offer whole egg, well cooked (white and yolk firm), from around 6 months. Introducing egg early may lower allergy risk.",
+      "reason": "Implies the white should be held back (old yolk-first practice). Early introduction of well-cooked whole egg at 4-6 months is associated with LOWER egg-allergy risk (AAP 2019 meta-analysis); egg must be fully cooked. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "nhs_avoid",
+        "cdc_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_ovo_inteiro",
+      "lang": "es",
+      "old": "La clara del huevo es mas alergenica que la yema.",
+      "new": "La clara da más alergia que la yema, pero no hace falta separarlas: ofrece el huevo entero bien cocido (clara y yema firmes) desde alrededor de los 6 meses. Introducir el huevo pronto puede reducir el riesgo de alergia.",
+      "reason": "Implies the white should be held back (old yolk-first practice). Early introduction of well-cooked whole egg at 4-6 months is associated with LOWER egg-allergy risk (AAP 2019 meta-analysis); egg must be fully cooked. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "nhs_avoid",
+        "cdc_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_gema_ovo",
+      "lang": "pt",
+      "old": "Ovo e um dos principais alergenicos. Introduza em pequenas quantidades e observe por 3 dias.",
+      "new": "Ovo é um dos principais alergênicos. Ofereça bem cozido, em pequena quantidade, e observe nas 2 horas seguintes. Se correr bem, inclua o ovo inteiro na rotina.",
+      "reason": "'Observe for 3 days' inconsistent with the 2-hour window used elsewhere; point to the whole egg. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "nhs_allergies"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_gema_ovo",
+      "lang": "en",
+      "old": "Egg is one of the main allergens. Introduce in small amounts and observe for 3 days.",
+      "new": "Egg is a top allergen. Offer it well cooked, in a small amount, and watch for the next 2 hours. If it goes well, add whole egg to the routine.",
+      "reason": "'Observe for 3 days' inconsistent with the 2-hour window used elsewhere; point to the whole egg. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "nhs_allergies"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_gema_ovo",
+      "lang": "es",
+      "old": "El huevo es uno de los principales alergenicos. Introduce en pequenas cantidades y observa durante 3 dias.",
+      "new": "El huevo es uno de los principales alérgenos. Ofrécelo bien cocido, en poca cantidad, y observa durante las 2 horas siguientes. Si va bien, incluye el huevo entero en la rutina.",
+      "reason": "'Observe for 3 days' inconsistent with the 2-hour window used elsewhere; point to the whole egg. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "nhs_allergies"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_peixe",
+      "lang": "pt",
+      "old": "Peixe pode causar alergia. Comece com peixes menos alergenicos como tilapia.",
+      "new": "Peixe é um alergênico comum. Ofereça cedo, bem cozido e sem espinhas, em pequena quantidade, e observe por 2 horas. Prefira peixes com pouco mercúrio, como tilápia, sardinha, salmão e merluza.",
+      "reason": "'Start with less allergenic fish like tilapia' has no guideline basis. The safety-relevant choice is LOW MERCURY and boneless, well cooked. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "fda_fish",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_peixe",
+      "lang": "en",
+      "old": "Fish can cause allergies. Start with less allergenic fish like tilapia.",
+      "new": "Fish is a common allergen. Offer it early, well cooked and boneless, in a small amount, and watch for 2 hours. Choose low-mercury fish such as salmon, cod, tilapia and sardines.",
+      "reason": "'Start with less allergenic fish like tilapia' has no guideline basis. The safety-relevant choice is LOW MERCURY and boneless, well cooked. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "fda_fish",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_peixe",
+      "lang": "es",
+      "old": "El pescado puede causar alergia. Comienza con pescados menos alergenicos como tilapia.",
+      "new": "El pescado es un alérgeno común. Ofrécelo pronto, bien cocido y sin espinas, en poca cantidad, y observa 2 horas. Elige pescados con poco mercurio, como merluza, salmón, tilapia y sardina.",
+      "reason": "'Start with less allergenic fish like tilapia' has no guideline basis. The safety-relevant choice is LOW MERCURY and boneless, well cooked. Accents.",
+      "sources": [
+        "aap_2019_atopy_report",
+        "fda_fish",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_leite_vaca",
+      "lang": "pt",
+      "old": "Nao deve substituir o leite materno ou formula antes de 1 ano.",
+      "new": "Antes de 1 ano, o leite de vaca não deve ser a bebida do bebê nem substituir o leite materno ou a fórmula. Em preparações, no iogurte natural e no queijo, pode ser usado a partir de cerca de 6 meses.",
+      "reason": "Correct but incomplete (cooking/yogurt/cheese are fine from ~6 months; only as main drink is the problem). Spanish 'antes de 1 ano'.",
+      "sources": [
+        "cdc_cows_milk",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_leite_vaca",
+      "lang": "en",
+      "old": "Should not replace breast milk or formula before 1 year.",
+      "new": "Before 1 year, cow's milk should not be baby's drink or replace breast milk or formula. In cooking, plain yogurt and cheese it can be used from around 6 months.",
+      "reason": "Correct but incomplete (cooking/yogurt/cheese are fine from ~6 months; only as main drink is the problem). Spanish 'antes de 1 ano'.",
+      "sources": [
+        "cdc_cows_milk",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_leite_vaca",
+      "lang": "es",
+      "old": "No debe sustituir la leche materna o formula antes de 1 ano.",
+      "new": "Antes del año, la leche de vaca no debe ser la bebida del bebé ni sustituir la leche materna o de fórmula. En preparaciones, yogur natural y queso puede usarse desde alrededor de los 6 meses.",
+      "reason": "Correct but incomplete (cooking/yogurt/cheese are fine from ~6 months; only as main drink is the problem). Spanish 'antes de 1 ano'.",
+      "sources": [
+        "cdc_cows_milk",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_queijo",
+      "lang": "pt",
+      "old": "Derivado do leite. Evite queijos maturados pelo alto teor de sodio.",
+      "new": "Derivado do leite (alergênico). Use só queijo pasteurizado e com pouco sal, como muçarela fresca ou ricota; evite queijos curados e muito salgados.",
+      "reason": "Missing the pasteurisation rule (listeria). Accents.",
+      "sources": [
+        "nhs_avoid",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_queijo",
+      "lang": "en",
+      "old": "Dairy product. Avoid aged cheeses due to high sodium content.",
+      "new": "Dairy (allergen). Use only pasteurized, low-salt cheese such as fresh mozzarella or ricotta; avoid aged and very salty cheeses.",
+      "reason": "Missing the pasteurisation rule (listeria). Accents.",
+      "sources": [
+        "nhs_avoid",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_queijo",
+      "lang": "es",
+      "old": "Derivado de la leche. Evita quesos madurados por el alto contenido de sodio.",
+      "new": "Derivado lácteo (alérgeno). Usa solo queso pasteurizado y bajo en sal, como mozzarella fresca o requesón; evita los quesos curados y muy salados.",
+      "reason": "Missing the pasteurisation rule (listeria). Accents.",
+      "sources": [
+        "nhs_avoid",
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_iogurte_natural",
+      "lang": "pt",
+      "old": "Derivado do leite de vaca. Observe intolerancia a lactose ou alergia a proteina do leite.",
+      "new": "Derivado do leite de vaca. Ofereça iogurte natural integral, sem açúcar, e observe sinais de alergia à proteína do leite.",
+      "reason": "Lactose intolerance is uncommon in infants; the relevant cautions are milk-protein allergy and no added sugar (Brazilian guide). Accents.",
+      "sources": [
+        "nhs_6_months",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_iogurte_natural",
+      "lang": "en",
+      "old": "Dairy product. Watch for lactose intolerance or milk protein allergy.",
+      "new": "Made from cow's milk. Offer plain whole-milk yogurt with no added sugar and watch for signs of milk allergy.",
+      "reason": "Lactose intolerance is uncommon in infants; the relevant cautions are milk-protein allergy and no added sugar (Brazilian guide). Accents.",
+      "sources": [
+        "nhs_6_months",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_iogurte_natural",
+      "lang": "es",
+      "old": "Derivado de la leche de vaca. Observa intolerancia a la lactosa o alergia a la proteina de la leche.",
+      "new": "Derivado de la leche de vaca. Ofrece yogur natural entero, sin azúcar, y observa señales de alergia a la proteína de la leche.",
+      "reason": "Lactose intolerance is uncommon in infants; the relevant cautions are milk-protein allergy and no added sugar (Brazilian guide). Accents.",
+      "sources": [
+        "nhs_6_months",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_amendoim",
+      "lang": "pt",
+      "old": "Alergênico principal. Introduzir CEDO e com frequência reduz o risco de alergia. Comece com 1/4 de colher de chá.",
+      "new": "Alergênico principal. Introduzir cedo (por volta dos 6 meses) e manter com frequência reduz o risco de alergia. Comece com 1/4 de colher de chá de pasta diluída. Bebê com eczema grave ou alergia a ovo: fale com o pediatra antes.",
+      "reason": "Correct, but NIAID 2017 says infants with severe eczema and/or egg allergy should be evaluated by a doctor before peanut; add that and the 'around 6 months' anchor.",
+      "sources": [
+        "niaid_2017_peanut",
+        "aap_2019_atopy_report"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_amendoim",
+      "lang": "en",
+      "old": "Top allergen. EARLY and frequent introduction reduces allergy risk. Start with 1/4 teaspoon.",
+      "new": "Top allergen. Introducing it early (around 6 months) and keeping it in the diet lowers allergy risk. Start with 1/4 teaspoon of thinned peanut butter. Severe eczema or egg allergy? Talk to your pediatrician first.",
+      "reason": "Correct, but NIAID 2017 says infants with severe eczema and/or egg allergy should be evaluated by a doctor before peanut; add that and the 'around 6 months' anchor.",
+      "sources": [
+        "niaid_2017_peanut",
+        "aap_2019_atopy_report"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_amendoim",
+      "lang": "es",
+      "old": "Alérgeno principal. Introducirlo PRONTO y con frecuencia reduce el riesgo de alergia. Empieza con 1/4 de cucharadita.",
+      "new": "Alérgeno principal. Introducirlo pronto (alrededor de los 6 meses) y mantenerlo con frecuencia reduce el riesgo de alergia. Empieza con 1/4 de cucharadita de crema diluida. ¿Eccema grave o alergia al huevo? Consulta antes con tu pediatra.",
+      "reason": "Correct, but NIAID 2017 says infants with severe eczema and/or egg allergy should be evaluated by a doctor before peanut; add that and the 'around 6 months' anchor.",
+      "sources": [
+        "niaid_2017_peanut",
+        "aap_2019_atopy_report"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_macarrao",
+      "lang": "pt",
+      "old": "Contem gluten. Observe reacoes.",
+      "new": "Contém trigo (glúten), um alergênico comum. Na primeira vez, ofereça sozinho e observe por 2 horas.",
+      "reason": "Accents; name wheat as the allergen and give the 2-hour window.",
+      "sources": [
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_macarrao",
+      "lang": "en",
+      "old": "Contains gluten. Watch for reactions.",
+      "new": "Contains wheat (gluten), a common allergen. The first time, offer it on its own and watch for 2 hours.",
+      "reason": "Accents; name wheat as the allergen and give the 2-hour window.",
+      "sources": [
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_macarrao",
+      "lang": "es",
+      "old": "Contiene gluten. Observa reacciones.",
+      "new": "Contiene trigo (gluten), un alérgeno común. La primera vez, ofrécelo solo y observa 2 horas.",
+      "reason": "Accents; name wheat as the allergen and give the 2-hour window.",
+      "sources": [
+        "nhs_6_months"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_pao",
+      "lang": "pt",
+      "old": "Contem gluten e pode conter leite.",
+      "new": "Contém trigo (glúten) e pode conter leite, ovo, sal e açúcar. Prefira pão com pouco sal e sem açúcar e observe por 2 horas na primeira vez.",
+      "reason": "Accents; bread is a salt/sugar source - add the low-salt, no-sugar choice.",
+      "sources": [
+        "nhs_avoid",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_pao",
+      "lang": "en",
+      "old": "Contains gluten and may contain milk.",
+      "new": "Contains wheat (gluten) and may contain milk, egg, salt and sugar. Choose low-salt bread with no added sugar and watch for 2 hours the first time.",
+      "reason": "Accents; bread is a salt/sugar source - add the low-salt, no-sugar choice.",
+      "sources": [
+        "nhs_avoid",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_pao",
+      "lang": "es",
+      "old": "Contiene gluten y puede contener leche.",
+      "new": "Contiene trigo (gluten) y puede contener leche, huevo, sal y azúcar. Elige pan bajo en sal y sin azúcar y observa 2 horas la primera vez.",
+      "reason": "Accents; bread is a salt/sugar source - add the low-salt, no-sugar choice.",
+      "sources": [
+        "nhs_avoid",
+        "br_guia_2019"
+      ]
+    },
+    {
+      "screen": "allergens_screen.dart (card) + food_detail_screen.dart (allergen warning)",
+      "key_or_location": "allergen_aveia",
+      "lang": "pt",
+      "old": "Pode conter tracos de gluten. Use aveia certificada sem gluten se necessario.",
+      "new": "Pode conter traços de glúten. Use aveia certificada sem glúten se necessário.",
+      "reason": "Accents (pt).",
+      "sources": []
+    },
+    {
+      "screen": "foods_screen.dart",
+      "key_or_location": "foods_screen.dart:565 Text('Alergenico') + key 'allergen'",
+      "lang": "pt",
+      "old": "'Alergenico' (hardcoded, shown in every language)",
+      "new": "Alergênico",
+      "reason": "Hardcoded Portuguese badge without accent shown to EN/ES users. Replace with l10n.allergen and accent the key values.",
+      "sources": []
+    },
+    {
+      "screen": "foods_screen.dart",
+      "key_or_location": "foods_screen.dart:565 Text('Alergenico') + key 'allergen'",
+      "lang": "en",
+      "old": "'Alergenico' (hardcoded)",
+      "new": "Allergen",
+      "reason": "Hardcoded Portuguese badge without accent shown to EN/ES users. Replace with l10n.allergen and accent the key values.",
+      "sources": []
+    },
+    {
+      "screen": "foods_screen.dart",
+      "key_or_location": "foods_screen.dart:565 Text('Alergenico') + key 'allergen'",
+      "lang": "es",
+      "old": "'Alergenico' (hardcoded)",
+      "new": "Alérgeno",
+      "reason": "Hardcoded Portuguese badge without accent shown to EN/ES users. Replace with l10n.allergen and accent the key values.",
+      "sources": []
+    },
+    {
+      "screen": "food_detail_screen.dart",
+      "key_or_location": "food_detail_screen.dart:531 'Ingredientes' / :560 'Modo de Preparo' / :136-146 _getRecipeCategoryName",
+      "lang": "en",
+      "old": "'Ingredientes', 'Modo de Preparo', 'Café da manhã', 'Almoço', 'Jantar', 'Lanche' (hardcoded PT)",
+      "new": "Ingredients / Instructions / Breakfast / Lunch / Dinner / Snack (via l10n)",
+      "reason": "Hardcoded Portuguese labels in the food detail recipe cards. Use the existing keys l10n.ingredients / l10n.instructions / l10n.breakfast / l10n.lunch / l10n.dinner / l10n.snack (and accent pt 'Cafe da Manha'->'Café da manhã', 'Almoco'->'Almoço').",
+      "sources": []
+    },
+    {
+      "screen": "food_detail_screen.dart",
+      "key_or_location": "food_detail_screen.dart:531 'Ingredientes' / :560 'Modo de Preparo' / :136-146 _getRecipeCategoryName",
+      "lang": "es",
+      "old": "'Ingredientes', 'Modo de Preparo', 'Café da manhã', 'Almoço', 'Jantar', 'Lanche' (hardcoded PT)",
+      "new": "Ingredientes / Instrucciones / Desayuno / Almuerzo / Cena / Merienda (via l10n)",
+      "reason": "Hardcoded Portuguese labels in the food detail recipe cards. Use the existing keys l10n.ingredients / l10n.instructions / l10n.breakfast / l10n.lunch / l10n.dinner / l10n.snack (and accent pt 'Cafe da Manha'->'Café da manhã', 'Almoco'->'Almoço').",
+      "sources": []
+    }
+  ],
+  "new_content": {
+    "readiness": {
+      "key_prefix": "safetyReadiness",
+      "sources": [
+        "aap_starting_solids",
+        "nhs_first_foods",
+        "who_2023_cf",
+        "br_guia_2019"
+      ],
+      "title": {
+        "pt": "O bebê está pronto?",
+        "en": "Is your baby ready?",
+        "es": "¿Está listo tu bebé?"
+      },
+      "intro": {
+        "pt": "Comece por volta dos 6 meses, quando estes sinais aparecerem juntos:",
+        "en": "Start around 6 months, when these signs show up together:",
+        "es": "Empieza alrededor de los 6 meses, cuando aparezcan juntas estas señales:"
+      },
+      "items": [
+        {
+          "pt": "Senta com pouco ou nenhum apoio",
+          "en": "Sits with little or no support",
+          "es": "Se sienta con poco o ningún apoyo"
+        },
+        {
+          "pt": "Firma bem a cabeça e o pescoço",
+          "en": "Holds head and neck steady",
+          "es": "Sostiene bien la cabeza y el cuello"
+        },
+        {
+          "pt": "Mostra interesse pela comida e abre a boca quando ela chega perto",
+          "en": "Shows interest in food and opens the mouth when it comes close",
+          "es": "Muestra interés por la comida y abre la boca cuando se acerca"
+        },
+        {
+          "pt": "Pega objetos e leva à boca sozinho",
+          "en": "Grabs objects and brings them to the mouth",
+          "es": "Agarra objetos y se los lleva a la boca"
+        },
+        {
+          "pt": "Não empurra mais a comida para fora com a língua",
+          "en": "No longer pushes food out with the tongue",
+          "es": "Ya no empuja la comida hacia fuera con la lengua"
+        }
+      ],
+      "footer": {
+        "pt": "Nunca antes dos 4 meses. Morder as mãos ou acordar à noite não são sinais de prontidão. Bebê prematuro, com atraso no desenvolvimento ou dificuldade para engolir: converse antes com o pediatra.",
+        "en": "Never before 4 months. Chewing fists or waking at night are not signs of readiness. Premature baby, developmental delay or trouble swallowing? Talk to your pediatrician first.",
+        "es": "Nunca antes de los 4 meses. Morderse las manos o despertarse de noche no son señales de que esté listo. ¿Bebé prematuro, con retraso en el desarrollo o dificultad para tragar? Consulta antes con tu pediatra."
+      }
+    },
+    "gag_vs_choke": {
+      "key_prefix": "safetyGagChoke",
+      "sources": [
+        "nhs_gag_choke",
+        "nhs_choking_first_aid",
+        "aap_choking_prevention",
+        "cdc_choking",
+        "bliss_choking_2016"
+      ],
+      "title": {
+        "pt": "Gag x engasgo",
+        "en": "Gagging vs. choking",
+        "es": "Arcadas vs. atragantamiento"
+      },
+      "gag": {
+        "title": {
+          "pt": "Gag: normal e protetor",
+          "en": "Gagging: normal and protective",
+          "es": "Arcadas: normales y protectoras"
+        },
+        "items": [
+          {
+            "pt": "É barulhento: o bebê tosse, faz ânsia, lacrimeja e pode ficar vermelho",
+            "en": "It's loud: baby coughs, retches, eyes water and may turn red",
+            "es": "Son ruidosas: el bebé tose, hace arcadas, le lloran los ojos y puede ponerse rojo"
+          },
+          {
+            "pt": "Acontece muito nas primeiras semanas: é assim que ele aprende a mastigar e engolir",
+            "en": "It's very common in the first weeks: it's how baby learns to chew and swallow",
+            "es": "Son muy frecuentes las primeras semanas: así aprende a masticar y tragar"
+          },
+          {
+            "pt": "Fique calmo e por perto, e deixe que ele resolva",
+            "en": "Stay calm and close, and let baby work it out",
+            "es": "Mantén la calma, quédate cerca y deja que lo resuelva"
+          },
+          {
+            "pt": "Não coloque o dedo na boca dele: isso pode empurrar o alimento",
+            "en": "Don't put your finger in baby's mouth: it can push the food further in",
+            "es": "No le metas el dedo en la boca: puedes empujar el alimento"
+          }
+        ]
+      },
+      "choke": {
+        "title": {
+          "pt": "Engasgo: emergência",
+          "en": "Choking: emergency",
+          "es": "Atragantamiento: emergencia"
+        },
+        "items": [
+          {
+            "pt": "É silencioso: o bebê não consegue chorar, tossir ou respirar direito",
+            "en": "It's silent: baby can't cry, cough or breathe properly",
+            "es": "Es silencioso: el bebé no puede llorar, toser ni respirar bien"
+          },
+          {
+            "pt": "Pode fazer um som agudo ou nenhum som",
+            "en": "May make a high-pitched sound, or no sound at all",
+            "es": "Puede hacer un sonido agudo o ningún sonido"
+          },
+          {
+            "pt": "Lábios, gengivas ou unhas ficam arroxeados; o olhar é de pânico",
+            "en": "Lips, gums or nails turn bluish; baby looks panicked",
+            "es": "Labios, encías o uñas se ponen azulados; tiene cara de pánico"
+          }
+        ]
+      },
+      "what_to_do": {
+        "title": {
+          "pt": "Se o bebê engasgar (menor de 1 ano)",
+          "en": "If your baby is choking (under 1)",
+          "es": "Si tu bebé se atraganta (menor de 1 año)"
+        },
+        "items": [
+          {
+            "pt": "Se ele está tossindo forte ou chorando, deixe tossir e fique junto. Não bata nas costas nem ponha o dedo na boca",
+            "en": "If baby is coughing hard or crying, let them cough and stay with them. Don't pat the back or put a finger in the mouth",
+            "es": "Si tose con fuerza o llora, deja que tosa y quédate a su lado. No le des palmadas ni le metas el dedo en la boca"
+          },
+          {
+            "pt": "Se não consegue tossir, chorar ou respirar: peça ajuda e ligue para a emergência (SAMU 192)",
+            "en": "If baby can't cough, cry or breathe: shout for help and call emergency services (911 in the US, 999 in the UK)",
+            "es": "Si no puede toser, llorar ni respirar: pide ayuda y llama a emergencias (112 en España)"
+          },
+          {
+            "pt": "Deite-o de bruços sobre o seu antebraço, com a cabeça mais baixa que o tronco, segurando o queixo",
+            "en": "Lay baby face down along your forearm, head lower than the chest, supporting the jaw",
+            "es": "Colócalo boca abajo sobre tu antebrazo, con la cabeza más baja que el pecho, sujetándole la mandíbula"
+          },
+          {
+            "pt": "Dê até 5 golpes firmes entre as escápulas com a base da mão",
+            "en": "Give up to 5 firm back blows between the shoulder blades with the heel of your hand",
+            "es": "Dale hasta 5 golpes firmes entre los omóplatos con el talón de la mano"
+          },
+          {
+            "pt": "Vire-o de barriga para cima e faça até 5 compressões com 2 dedos no centro do peito, logo abaixo da linha dos mamilos",
+            "en": "Turn baby face up and give up to 5 chest thrusts with 2 fingers in the center of the chest, just below the nipple line",
+            "es": "Ponlo boca arriba y haz hasta 5 compresiones con 2 dedos en el centro del pecho, justo debajo de la línea de los pezones"
+          },
+          {
+            "pt": "Repita até o alimento sair ou a ajuda chegar. Se ele desmaiar, comece a RCP",
+            "en": "Repeat until the food comes out or help arrives. If baby becomes unresponsive, start CPR",
+            "es": "Repite hasta que salga el alimento o llegue la ayuda. Si pierde el conocimiento, inicia la RCP"
+          }
+        ]
+      },
+      "course": {
+        "pt": "Faça um curso de primeiros socorros para bebês antes de começar a introdução alimentar. Ler não substitui praticar.",
+        "en": "Take an infant first-aid and CPR course before you start solids. Reading is not the same as practicing.",
+        "es": "Haz un curso de primeros auxilios y RCP para bebés antes de empezar. Leer no sustituye a practicar."
+      },
+      "reassurance": {
+        "pt": "Com formatos seguros e supervisão, bebês em BLW não engasgam mais do que bebês alimentados na colher (estudo BLISS, 2016).",
+        "en": "With safe shapes and supervision, BLW babies don't choke more often than spoon-fed babies (BLISS trial, 2016).",
+        "es": "Con formas seguras y supervisión, los bebés en BLW no se atragantan más que los alimentados con cuchara (estudio BLISS, 2016)."
+      }
+    },
+    "safe_setup": {
+      "key_prefix": "safetySetup",
+      "sources": [
+        "cdc_choking",
+        "aap_choking_prevention",
+        "nhs_gag_choke",
+        "sbp_blw_2017"
+      ],
+      "title": {
+        "pt": "Refeição segura",
+        "en": "Safe mealtime setup",
+        "es": "Comida segura"
+      },
+      "items": [
+        {
+          "pt": "Sempre sentado ereto na cadeira de alimentação, com o cinto afivelado, de frente para você",
+          "en": "Always sitting upright in a high chair, strapped in, facing you",
+          "es": "Siempre sentado erguido en la trona, con el arnés abrochado, frente a ti"
+        },
+        {
+          "pt": "Um adulto olhando o tempo todo: nunca deixe o bebê comendo sozinho, nem por um minuto",
+          "en": "An adult watching the whole time: never leave baby eating alone, not even for a minute",
+          "es": "Un adulto mirando todo el tiempo: nunca lo dejes comiendo solo, ni un minuto"
+        },
+        {
+          "pt": "Nunca no carro, no carrinho, no bebê-conforto, deitado, engatinhando ou andando",
+          "en": "Never in the car, stroller or car seat, or while lying down, crawling or walking",
+          "es": "Nunca en el coche, en el carrito o en la silla del coche, ni acostado, gateando o caminando"
+        },
+        {
+          "pt": "Sem telas nem brincadeiras: atenção total na refeição",
+          "en": "No screens or games: full attention on the meal",
+          "es": "Sin pantallas ni juegos: atención total a la comida"
+        },
+        {
+          "pt": "O bebê leva a comida à boca no ritmo dele. Nunca coloque pedaços na boca dele nem apresse",
+          "en": "Baby brings food to the mouth at their own pace. Never put pieces in baby's mouth or rush them",
+          "es": "El bebé se lleva la comida a la boca a su ritmo. Nunca le metas trozos en la boca ni le metas prisa"
+        },
+        {
+          "pt": "Ofereça só formatos adequados à idade e teste a temperatura antes",
+          "en": "Offer only age-appropriate shapes and check the temperature first",
+          "es": "Ofrece solo formas adecuadas a su edad y comprueba antes la temperatura"
+        }
+      ]
+    },
+    "shapes_by_age": {
+      "key_prefix": "safetyShapes",
+      "sources": [
+        "solidstarts_shapes",
+        "aap_choking_prevention",
+        "cdc_choking",
+        "nhs_6_months",
+        "br_guia_2019"
+      ],
+      "title": {
+        "pt": "Formatos seguros por idade",
+        "en": "Safe shapes by age",
+        "es": "Formas seguras por edad"
+      },
+      "squish_test": {
+        "pt": "Teste do dedo: o alimento amassa fácil entre o seu polegar e o indicador? Então está macio o bastante.",
+        "en": "Squish test: does the food squash easily between your thumb and index finger? Then it's soft enough.",
+        "es": "Prueba del dedo: ¿el alimento se aplasta fácilmente entre tu pulgar y tu índice? Entonces está lo bastante blando."
+      },
+      "six_months": {
+        "title": {
+          "pt": "Por volta dos 6 meses",
+          "en": "Around 6 months",
+          "es": "Alrededor de los 6 meses"
+        },
+        "items": [
+          {
+            "pt": "Palitos ou tiras do tamanho do seu dedo: o bebê segura numa ponta e morde a outra",
+            "en": "Finger-length sticks or strips: baby holds one end and munches the other",
+            "es": "Bastones o tiras del tamaño de tu dedo: el bebé sujeta un extremo y muerde el otro"
+          },
+          {
+            "pt": "Macios o bastante para amassar entre o polegar e o indicador",
+            "en": "Soft enough to squash between thumb and index finger",
+            "es": "Tan blandos que se aplasten entre el pulgar y el índice"
+          },
+          {
+            "pt": "Pedaços grandes são mais seguros que pequenos nesta fase: o bebê ainda pega com a mão inteira",
+            "en": "Big pieces are safer than small ones at this stage: baby still grabs with the whole hand",
+            "es": "En esta etapa, los trozos grandes son más seguros que los pequeños: aún agarra con toda la mano"
+          }
+        ]
+      },
+      "nine_months": {
+        "title": {
+          "pt": "Por volta dos 9 meses (movimento de pinça)",
+          "en": "Around 9 months (pincer grasp)",
+          "es": "Alrededor de los 9 meses (pinza)"
+        },
+        "items": [
+          {
+            "pt": "Pedaços pequenos e macios, do tamanho de um grão-de-bico",
+            "en": "Small, soft bite-size pieces, about the size of a chickpea",
+            "es": "Trocitos pequeños y blandos, del tamaño de un garbanzo"
+          },
+          {
+            "pt": "Carnes desfiadas ou bem picadinhas",
+            "en": "Shredded or finely chopped meat",
+            "es": "Carne desmenuzada o muy picada"
+          }
+        ]
+      },
+      "any_age": {
+        "title": {
+          "pt": "Em qualquer idade",
+          "en": "At any age",
+          "es": "A cualquier edad"
+        },
+        "items": [
+          {
+            "pt": "Uva, tomate-cereja, azeitona e outros alimentos pequenos e redondos: sempre em 4, no comprimento",
+            "en": "Grapes, cherry tomatoes, olives and other small round foods: always in quarters, lengthwise",
+            "es": "Uvas, tomates cherry, aceitunas y otros alimentos pequeños y redondos: siempre en 4, a lo largo"
+          },
+          {
+            "pt": "Mirtilo, grão-de-bico e feijão: amassados",
+            "en": "Blueberries, chickpeas and beans: flattened",
+            "es": "Arándanos, garbanzos y alubias: aplastados"
+          },
+          {
+            "pt": "Legumes duros (cenoura, brócolis, batata): cozidos até ficarem macios",
+            "en": "Hard vegetables (carrot, broccoli, potato): cooked until soft",
+            "es": "Verduras duras (zanahoria, brócoli, patata): cocidas hasta que estén blandas"
+          },
+          {
+            "pt": "Maçã e cenoura cruas: só raladas finas, ou cozidas em fatias",
+            "en": "Raw apple and carrot: finely grated only, or cooked in slices",
+            "es": "Manzana y zanahoria crudas: solo ralladas finas, o cocidas en láminas"
+          },
+          {
+            "pt": "Pasta de amendoim ou de castanhas: em camada fina ou diluída, nunca às colheradas",
+            "en": "Peanut or nut butter: thinly spread or thinned, never by the spoonful",
+            "es": "Crema de cacahuete o de frutos secos: en capa fina o diluida, nunca a cucharadas"
+          },
+          {
+            "pt": "Retire sementes, caroços, espinhas e ossinhos",
+            "en": "Remove seeds, pits, fish bones and small bones",
+            "es": "Quita semillas, huesos de fruta, espinas y huesecillos"
+          },
+          {
+            "pt": "Nunca em rodelas (salsicha, cenoura, banana firme)",
+            "en": "Never in coins or rounds (sausage, carrot, firm banana)",
+            "es": "Nunca en rodajas (salchicha, zanahoria, plátano firme)"
+          }
+        ]
+      },
+      "examples": {
+        "title": {
+          "pt": "Exemplos aos 6 meses",
+          "en": "Examples at 6 months",
+          "es": "Ejemplos a los 6 meses"
+        },
+        "items": [
+          {
+            "pt": "Melancia: palito grande e sem sementes",
+            "en": "Watermelon: a large seedless stick",
+            "es": "Sandía: un bastón grande y sin pepitas"
+          },
+          {
+            "pt": "Banana: metade com um pedaço da casca como cabo",
+            "en": "Banana: half a banana with some peel left as a handle",
+            "es": "Plátano: medio plátano con un poco de piel como mango"
+          },
+          {
+            "pt": "Brócolis: floretes grandes cozidos, com o talo como cabo",
+            "en": "Broccoli: large cooked florets, stem as a handle",
+            "es": "Brócoli: ramilletes grandes cocidos, con el tallo como mango"
+          },
+          {
+            "pt": "Ovo: omelete em tiras ou ovo bem cozido em quartos",
+            "en": "Egg: omelet strips or a well-cooked egg in quarters",
+            "es": "Huevo: tortilla en tiras o huevo bien cocido en cuartos"
+          },
+          {
+            "pt": "Carne: tiras grandes e macias para chupar, ou desfiada",
+            "en": "Meat: large, tender strips to suck on, or shredded",
+            "es": "Carne: tiras grandes y tiernas para chupar, o desmenuzada"
+          }
+        ]
+      }
+    },
+    "never_before": {
+      "key_prefix": "safetyAvoid",
+      "sources": [
+        "cdc_avoid",
+        "cdc_cows_milk",
+        "cdc_choking",
+        "nhs_avoid",
+        "aap_starting_solids",
+        "aap_choking_prevention",
+        "br_guia_2019",
+        "who_2023_cf",
+        "fda_fish"
+      ],
+      "title": {
+        "pt": "O que evitar e até quando",
+        "en": "What to avoid, and until when",
+        "es": "Qué evitar y hasta cuándo"
+      },
+      "before_1_year": {
+        "title": {
+          "pt": "Antes de 1 ano",
+          "en": "Before 1 year",
+          "es": "Antes de 1 año"
+        },
+        "items": [
+          {
+            "pt": "Mel, nem em receitas: risco de botulismo. O Guia Alimentar brasileiro recomenda esperar até os 2 anos",
+            "en": "Honey, not even in baked goods: risk of infant botulism",
+            "es": "Miel, ni siquiera en recetas: riesgo de botulismo infantil"
+          },
+          {
+            "pt": "Leite de vaca como bebida principal (em preparações, no iogurte natural e no queijo pode)",
+            "en": "Cow's milk as the main drink (fine in cooking, plain yogurt and cheese)",
+            "es": "Leche de vaca como bebida principal (en preparaciones, yogur natural y queso sí)"
+          },
+          {
+            "pt": "Sal adicionado: separe a porção do bebê antes de salgar a comida da família",
+            "en": "Added salt: set baby's portion aside before salting family food",
+            "es": "Sal añadida: separa la porción del bebé antes de salar la comida de la familia"
+          },
+          {
+            "pt": "Suco, mesmo natural: ofereça a fruta",
+            "en": "Juice, even 100% fruit: offer the whole fruit instead",
+            "es": "Zumo o jugo, aunque sea natural: ofrece la fruta"
+          }
+        ]
+      },
+      "before_2_years": {
+        "title": {
+          "pt": "Antes de 2 anos",
+          "en": "Before 2 years",
+          "es": "Antes de 2 años"
+        },
+        "items": [
+          {
+            "pt": "Açúcar e alimentos ou bebidas adoçados",
+            "en": "Added sugar and sweetened foods or drinks",
+            "es": "Azúcar y alimentos o bebidas endulzados"
+          },
+          {
+            "pt": "Ultraprocessados: biscoito recheado, salgadinho, embutidos, refrigerante, achocolatado",
+            "en": "Ultra-processed foods: cookies, chips, processed meats, soda, chocolate milk",
+            "es": "Ultraprocesados: galletas, snacks, embutidos, refrescos, batidos de cacao"
+          }
+        ]
+      },
+      "choking_hazards": {
+        "title": {
+          "pt": "Risco de engasgo (pelo menos até os 4 anos)",
+          "en": "Choking hazards (until at least age 4)",
+          "es": "Riesgo de atragantamiento (al menos hasta los 4 años)"
+        },
+        "items": [
+          {
+            "pt": "Castanhas e amendoim inteiros ou em pedaços (até os 5 anos): só moídos ou em pasta fina",
+            "en": "Whole or chopped nuts and peanuts (until age 5): only ground or as a thin spread",
+            "es": "Frutos secos y cacahuetes enteros o en trozos (hasta los 5 años): solo molidos o en crema fina"
+          },
+          {
+            "pt": "Pipoca, milho em grão, bala dura, chiclete, marshmallow, bala de goma",
+            "en": "Popcorn, corn kernels, hard candy, gum, marshmallows, gummies",
+            "es": "Palomitas, granos de maíz, caramelos duros, chicle, nubes, gominolas"
+          },
+          {
+            "pt": "Uva, tomate-cereja e azeitona inteiros",
+            "en": "Whole grapes, cherry tomatoes and olives",
+            "es": "Uvas, tomates cherry y aceitunas enteros"
+          },
+          {
+            "pt": "Salsicha em rodelas e pedaços grandes de queijo",
+            "en": "Hot dog or sausage coins and large chunks of cheese",
+            "es": "Salchicha en rodajas y trozos grandes de queso"
+          },
+          {
+            "pt": "Cenoura, maçã e outros legumes ou frutas duros e crus em pedaços",
+            "en": "Chunks of raw carrot, apple and other hard raw fruit or vegetables",
+            "es": "Trozos de zanahoria, manzana y otras frutas o verduras duras y crudas"
+          }
+        ]
+      },
+      "never": {
+        "title": {
+          "pt": "Nunca para bebês e crianças pequenas",
+          "en": "Never for babies and toddlers",
+          "es": "Nunca para bebés y niños pequeños"
+        },
+        "items": [
+          {
+            "pt": "Ovo cru ou com gema mole; carne, peixe e frutos do mar crus ou malpassados",
+            "en": "Raw or runny eggs; raw or undercooked meat, fish and shellfish",
+            "es": "Huevo crudo o con yema líquida; carne, pescado y marisco crudos o poco cocinados"
+          },
+          {
+            "pt": "Leite e queijos não pasteurizados",
+            "en": "Unpasteurized milk and cheese",
+            "es": "Leche y quesos sin pasteurizar"
+          },
+          {
+            "pt": "Peixes com muito mercúrio: cação (tubarão), espadarte, marlim, cavala-rei, atum-patudo",
+            "en": "High-mercury fish: shark, swordfish, marlin, king mackerel, bigeye tuna, tilefish",
+            "es": "Pescados con mucho mercurio: tiburón (cazón), pez espada, marlín, caballa real, atún patudo"
+          },
+          {
+            "pt": "Bebida de arroz no lugar do leite",
+            "en": "Rice drinks instead of milk",
+            "es": "Bebida de arroz en lugar de leche"
+          }
+        ]
+      }
+    },
+    "allergens": {
+      "key_prefix": "safetyAllergens",
+      "sources": [
+        "aap_2019_atopy_report",
+        "aap_allergens",
+        "niaid_2017_peanut",
+        "nhs_allergies",
+        "nhs_6_months"
+      ],
+      "title": {
+        "pt": "Alergênicos: como introduzir",
+        "en": "Allergens: how to introduce them",
+        "es": "Alérgenos: cómo introducirlos"
+      },
+      "intro": {
+        "pt": "Ovo, amendoim, leite, trigo, soja, peixe, frutos do mar, castanhas e gergelim. Oferecer cedo, por volta dos 6 meses, ajuda a prevenir alergias; adiar não protege.",
+        "en": "Egg, peanut, milk, wheat, soy, fish, shellfish, tree nuts and sesame. Offering them early, around 6 months, helps prevent allergies; waiting does not protect.",
+        "es": "Huevo, cacahuete, leche, trigo, soja, pescado, marisco, frutos secos y sésamo. Ofrecerlos pronto, alrededor de los 6 meses, ayuda a prevenir alergias; retrasarlos no protege."
+      },
+      "items": [
+        {
+          "pt": "Um alergênico novo por vez, em casa, de manhã, com o bebê saudável",
+          "en": "One new allergen at a time, at home, in the morning, when baby is well",
+          "es": "Un alérgeno nuevo cada vez, en casa, por la mañana y con el bebé sano"
+        },
+        {
+          "pt": "Comece com pouco (cerca de 1/4 de colher de chá), em textura segura",
+          "en": "Start small (about 1/4 teaspoon), in a safe texture",
+          "es": "Empieza con poco (alrededor de 1/4 de cucharadita), con una textura segura"
+        },
+        {
+          "pt": "Observe nas 2 horas seguintes e espere 2 a 3 dias antes do próximo alergênico novo",
+          "en": "Watch for the next 2 hours and wait 2 to 3 days before the next new allergen",
+          "es": "Observa las 2 horas siguientes y espera 2 o 3 días antes del próximo alérgeno nuevo"
+        },
+        {
+          "pt": "Se correu bem, continue oferecendo algumas vezes por semana",
+          "en": "If it went well, keep offering it a few times a week",
+          "es": "Si fue bien, sigue ofreciéndolo varias veces por semana"
+        }
+      ],
+      "mild_signs": {
+        "title": {
+          "pt": "Sinais de reação",
+          "en": "Signs of a reaction",
+          "es": "Señales de reacción"
+        },
+        "text": {
+          "pt": "Manchas vermelhas ou urticária, vermelhidão em volta da boca, inchaço nos lábios ou nos olhos, vômito, diarreia. Suspenda o alimento e fale com o pediatra.",
+          "en": "Red patches or hives, redness around the mouth, swelling of the lips or eyes, vomiting, diarrhea. Stop the food and call your pediatrician.",
+          "es": "Manchas rojas o ronchas, enrojecimiento alrededor de la boca, hinchazón de labios u ojos, vómitos, diarrea. Suspende el alimento y consulta al pediatra."
+        }
+      },
+      "emergency": {
+        "title": {
+          "pt": "Emergência",
+          "en": "Emergency",
+          "es": "Emergencia"
+        },
+        "text": {
+          "pt": "Dificuldade para respirar, chiado, inchaço na língua ou na garganta, tosse que não para, voz rouca, palidez ou moleza: ligue 192 (SAMU) na hora.",
+          "en": "Trouble breathing, wheezing, swelling of the tongue or throat, nonstop coughing, hoarse voice, paleness or floppiness: call emergency services right away.",
+          "es": "Dificultad para respirar, pitidos, hinchazón de lengua o garganta, tos que no para, voz ronca, palidez o decaimiento: llama a emergencias de inmediato (112 en España)."
+        }
+      },
+      "doctor_first": {
+        "pt": "Fale com o pediatra antes se o bebê tem eczema grave, alergia alimentar já diagnosticada ou já teve uma reação.",
+        "en": "Talk to your pediatrician first if your baby has severe eczema, a diagnosed food allergy or has had a reaction before.",
+        "es": "Consulta antes con el pediatra si tu bebé tiene eccema grave, una alergia alimentaria diagnosticada o ya tuvo una reacción."
+      }
+    },
+    "disclaimer": {
+      "pt": "Conteúdo informativo. Não substitui a orientação do pediatra do seu bebê.",
+      "en": "Informational content only. It does not replace your pediatrician's advice.",
+      "es": "Contenido informativo. No sustituye la orientación del pediatra de tu bebé."
+    },
+    "disclaimer_long": {
+      "note": "Same text as the existing_text_fixes entry for 'consultPediatrician'; use it at the bottom of Tips and on the onboarding safety page.",
+      "text": {
+        "pt": "Conteúdo informativo, baseado nas orientações do Ministério da Saúde, da Sociedade Brasileira de Pediatria, da OMS e da Academia Americana de Pediatria. Não substitui a orientação do pediatra do seu bebê: converse com ele antes de começar e sempre que tiver dúvidas.",
+        "en": "Informational content based on guidance from the WHO, the American Academy of Pediatrics, the CDC and the NHS. It does not replace your pediatrician's advice: talk to them before you start and whenever you have questions.",
+        "es": "Contenido informativo, basado en las recomendaciones de la OMS, la Academia Americana de Pediatría y el NHS. No sustituye la orientación del pediatra de tu bebé: consúltale antes de empezar y siempre que tengas dudas."
+      },
+      "emergency_line": {
+        "pt": "Em emergência, ligue 192 (SAMU).",
+        "en": "In an emergency, call your local emergency number.",
+        "es": "En caso de emergencia, llama al 112 o al número de emergencias de tu país."
+      }
+    },
+    "onboarding_safety_page": {
+      "note": "Reuses the existing unused keys onboardingTitle4 / onboardingDesc4 (currently 'Aprenda sobre BLW' / 'Dicas e orientacoes...'), plus 3 bullets and the CTA.",
+      "title": {
+        "pt": "Segurança em primeiro lugar",
+        "en": "Safety first",
+        "es": "La seguridad, primero"
+      },
+      "items": [
+        {
+          "pt": "Formatos e texturas seguros para cada idade",
+          "en": "Safe shapes and textures for every age",
+          "es": "Formas y texturas seguras para cada edad"
+        },
+        {
+          "pt": "Como diferenciar gag de engasgo, e o que fazer",
+          "en": "How to tell gagging from choking, and what to do",
+          "es": "Cómo distinguir arcadas de atragantamiento, y qué hacer"
+        },
+        {
+          "pt": "Como introduzir os alergênicos com segurança",
+          "en": "How to introduce allergens safely",
+          "es": "Cómo introducir los alérgenos con seguridad"
+        }
+      ],
+      "description": {
+        "pt": "Tudo baseado nas orientações do Ministério da Saúde, da SBP e da OMS. O app é informativo e não substitui o pediatra do seu bebê.",
+        "en": "Everything is based on WHO, AAP and NHS guidance. The app is informational and does not replace your pediatrician.",
+        "es": "Todo basado en las recomendaciones de la OMS, la AAP y el NHS. La app es informativa y no sustituye a tu pediatra."
+      },
+      "cta": {
+        "pt": "Entendi",
+        "en": "Got it",
+        "es": "Entendido"
+      },
+      "secondary_cta": {
+        "pt": "Ver o guia de segurança",
+        "en": "See the safety guide",
+        "es": "Ver la guía de seguridad"
+      }
+    },
+    "food_detail_safety": {
+      "note": "Labels for the per-food badge and note; the per-food choking_risk/safety_note values come from the other agents' output.",
+      "section_title": {
+        "pt": "Como oferecer com segurança",
+        "en": "How to offer it safely",
+        "es": "Cómo ofrecerlo con seguridad"
+      },
+      "badge_high": {
+        "pt": "Risco de engasgo: alto",
+        "en": "Choking risk: high",
+        "es": "Riesgo de atragantamiento: alto"
+      },
+      "badge_medium": {
+        "pt": "Risco de engasgo: médio",
+        "en": "Choking risk: medium",
+        "es": "Riesgo de atragantamiento: medio"
+      },
+      "badge_low": {
+        "pt": "Risco de engasgo: baixo",
+        "en": "Choking risk: low",
+        "es": "Riesgo de atragantamiento: bajo"
+      },
+      "fallback_note_high": {
+        "pt": "Alimento com risco de engasgo. Siga o formato indicado para a idade e nunca ofereça inteiro ou em rodelas.",
+        "en": "Choking-risk food. Follow the shape shown for your baby's age and never offer it whole or in coins.",
+        "es": "Alimento con riesgo de atragantamiento. Sigue la forma indicada para su edad y nunca lo ofrezcas entero ni en rodajas."
+      },
+      "always_line": {
+        "pt": "Sempre sentado, sempre com um adulto olhando.",
+        "en": "Always seated, always with an adult watching.",
+        "es": "Siempre sentado y siempre con un adulto mirando."
+      },
+      "footer_link": {
+        "pt": "Ver o guia de segurança",
+        "en": "See the safety guide",
+        "es": "Ver la guía de seguridad"
+      }
+    }
+  },
+  "placement": [
+    {
+      "block": "disclaimer (short)",
+      "screen": "tips_screen.dart (header)",
+      "how": "One muted line right under l10n.tipsSubtitle (13-15pt, textSecondary, info icon), always visible without expanding anything. Keep the existing bottom card (consultPediatrician) with the new disclaimer_long text."
+    },
+    {
+      "block": "Section order",
+      "screen": "tips_screen.dart",
+      "how": "Move the Safety section to the TOP, right after the hero image: 'Segurança / Safety / Seguridad' first, then Getting Started, Practical Tips, Nutrition. A parent who opens the app after a scare must see safety before recipes and nutrition."
+    },
+    {
+      "block": "readiness",
+      "screen": "tips_screen.dart > Getting Started",
+      "how": "Replace the 'whenToStart' card body with this block (title + intro + checklist + footer). The fixed whenToStartContent string is the drop-in if the implementer keeps a single text card."
+    },
+    {
+      "block": "gag_vs_choke",
+      "screen": "tips_screen.dart > Safety (1st card)",
+      "how": "Replaces the chokingVsGag card. Render as one expandable card with three sub-blocks: Gag (neutral/green tint), Choking (red tint), 'If your baby is choking' as a numbered list, then 'course' and 'reassurance' lines. Set initiallyExpanded: true for this one card only. Add a 'Ligar 192' / call-emergency button via url_launcher (already in pubspec.yaml) using tel:192 for pt-BR; for en/es show the text only (numbers vary by country)."
+    },
+    {
+      "block": "safe_setup",
+      "screen": "tips_screen.dart > Safety (2nd card)",
+      "how": "Replaces the 'safety' card (now titled 'Segurança à mesa / Safe mealtimes'). Bulleted list, checkmark icon per item."
+    },
+    {
+      "block": "shapes_by_age",
+      "screen": "tips_screen.dart > Safety (3rd card) + food_detail_screen.dart",
+      "how": "Move 'howToCut' from Getting Started into Safety and render shapes_by_age (squish test line on top, then 6 months / 9 months / any age / examples). In food detail, show the one-line squish_test under 'How to prepare' for foods whose minimumAge is sixMonths, and a 'see safe shapes' link to this card."
+    },
+    {
+      "block": "never_before",
+      "screen": "tips_screen.dart > Safety (4th card)",
+      "how": "Replaces 'forbiddenFoods' (title 'Alimentos a evitar'). Four grouped lists with small headers: before 1 year / before 2 years / choking hazards / never. Use the fixed forbiddenFoodsContent string if the card stays plain text."
+    },
+    {
+      "block": "allergens",
+      "screen": "allergens_screen.dart (top) + tips_screen.dart (link)",
+      "how": "On the Allergens screen: replace _buildInfoCard text with allergens.intro + doctor_first; keep the numbered _buildIntroductionGuide with the 4 new items (or the fixed step1-step5 strings); add a separate red callout card for allergens.emergency directly under the steps (never inside the collapsed list), and a neutral card for mild_signs. In Tips > Safety, add a 5th row 'Alergênicos: como introduzir' that pushes the Allergens screen instead of duplicating text."
+    },
+    {
+      "block": "food_detail_safety (choking badge + note)",
+      "screen": "food_detail_screen.dart",
+      "how": "YES, add it. Next to the age chip, a colored pill from the per-food choking_risk (high = red, medium = orange; hide 'low' or show it neutral grey). Above 'How to prepare', a card 'Como oferecer com segurança' with the per-food safety_note (fallback_note_high when choking_risk is high and safety_note is empty) plus always_line. Keep the existing allergen warning card below it. Justification: the review was triggered by a food page (watermelon/garlic) that showed a cheerful prep tip with no risk framing; the safety context has to live where the decision is made, not only in Tips."
+    },
+    {
+      "block": "disclaimer (food detail footer)",
+      "screen": "food_detail_screen.dart",
+      "how": "Last element of the scroll view (above the sticky 'Add to diary' button): disclaimer short text + footer_link to Tips > Safety. 13pt, textSecondary. One line, no card."
+    },
+    {
+      "block": "choking badge in list",
+      "screen": "foods_screen.dart",
+      "how": "In the food row, show a small warning glyph next to the name when choking_risk is high (same row that today shows the hardcoded 'Alergenico' pill, which must move to l10n.allergen). Do not add text to the row; the badge text lives in the detail."
+    },
+    {
+      "block": "onboarding_safety_page",
+      "screen": "onboarding_screen.dart",
+      "how": "Add ONE informational page as the last feature page (index 3, before _openPaywall; _featurePageCount 3 -> 4), using the existing unused keys onboardingTitle4/onboardingDesc4 with the new text, the 3 bullets and the 'Entendi' CTA. No checkbox and no forced scroll: a mandatory acknowledgment adds friction without protecting anyone, while a single calm page costs one tap and sets the 'careful app' frame before the paywall. Analytics: it is onboarding_step_viewed(3) automatically. Do not place it after the paywall."
+    },
+    {
+      "block": "onboarding_safety_page (existing users)",
+      "screen": "main tab host (first launch after the update)",
+      "how": "Users who already finished onboarding never see the new page. Show the same content once as a bottom sheet the first time they open the Foods or Tips tab after the update (flag 'safety_intro_seen' in StorageService), with 'Entendi' and 'Ver o guia de segurança'. One time only."
+    },
+    {
+      "block": "accent/locale hygiene",
+      "screen": "lib/l10n/app_localizations.dart",
+      "how": "Apply every existing_text_fixes entry; all new keys must be added to the pt, en AND es maps (missing keys fall back to PT, unsupported device languages resolve to EN). After editing, re-run a key-parity check (pt/en/es key sets equal)."
+    }
+  ]
+}

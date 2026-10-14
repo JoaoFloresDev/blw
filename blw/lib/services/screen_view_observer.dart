@@ -25,6 +25,9 @@ class ScreenNames {
   static const tips = 'tips';
   static const photoViewer = 'photo_viewer';
   static const paywall = 'paywall';
+
+  /// The paywall opened by someone who already has premium.
+  static const premiumStatus = 'premium_status';
 }
 
 /// The single place that emits `screen_view`. Product screens are pushed with a

@@ -6,6 +6,7 @@ import '../main.dart';
 import '../data/recipes_data.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
+import '../widgets/info_block.dart';
 import '../widgets/paywall_view.dart';
 import '../services/screen_view_observer.dart';
 
@@ -26,9 +27,11 @@ class _RecipesScreenState extends State<RecipesScreen> {
     final isPremium = context.watch<PremiumProvider>().isPremium;
     final freeIds = freeRecipeIds(recipes);
 
-    final filteredRecipes = _selectedCategory == null
+    // The app does not store the baby's age, so recipes are listed youngest
+    // first and every card carries its minimum-age badge.
+    final filteredRecipes = sortedByMinimumAge(_selectedCategory == null
         ? recipes
-        : recipes.where((r) => r.category == _selectedCategory).toList();
+        : recipes.where((r) => r.category == _selectedCategory).toList());
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -76,6 +79,28 @@ class _RecipesScreenState extends State<RecipesScreen> {
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+
+          // General safety notice
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+              child: _buildSafetyNotice(l10n),
+            ),
+          ),
+
+          // Batch cooking: storing, freezing and reheating
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+              child: InfoCard(
+                id: 'recipes.storage',
+                icon: CupertinoIcons.snow,
+                iconColor: const Color(0xFF32ADE6),
+                title: l10n.get('infoStorageTitle'),
+                children: const [InfoBlockContent(prefix: 'infoStorage')],
               ),
             ),
           ),
@@ -131,6 +156,64 @@ class _RecipesScreenState extends State<RecipesScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSafetyNotice(AppLocalizations l10n) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppColors.secondary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Icon(
+              CupertinoIcons.exclamationmark_shield_fill,
+              color: AppColors.secondary,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              l10n.recipesSafetyNotice,
+              softWrap: true,
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textPrimary,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMinAgeBadge(Recipe recipe, AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        l10n.recipeMinAge(recipe.ageMonths),
+        style: const TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: AppColors.primary,
+        ),
       ),
     );
   }
@@ -223,35 +306,30 @@ class _RecipesScreenState extends State<RecipesScreen> {
                         letterSpacing: -0.4,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Row(
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Icon(
-                          CupertinoIcons.clock,
-                          size: 14,
-                          color: AppColors.textSecondary,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${recipe.prepTimeMinutes} min',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Icon(
-                          CupertinoIcons.person,
-                          size: 14,
-                          color: AppColors.textSecondary,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${recipe.ageMonths}+ meses',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: AppColors.textSecondary,
-                          ),
+                        _buildMinAgeBadge(recipe, l10n),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              CupertinoIcons.clock,
+                              size: 14,
+                              color: AppColors.textSecondary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${recipe.prepTimeMinutes} min',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -333,28 +411,27 @@ class RecipeDetailScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
                     children: [
                       _buildInfoBadge(
                         CupertinoIcons.clock_fill,
                         '${recipe.prepTimeMinutes} min',
                         const Color(0xFF007AFF),
                       ),
-                      const SizedBox(width: 12),
                       _buildInfoBadge(
                         CupertinoIcons.person_fill,
-                        '${recipe.ageMonths}+ meses',
+                        l10n.recipeMinAge(recipe.ageMonths),
                         AppColors.primary,
                       ),
-                      if (recipe.isAllergen) ...[
-                        const SizedBox(width: 12),
+                      if (recipe.isAllergen)
                         _buildInfoBadge(
                           CupertinoIcons.exclamationmark_triangle_fill,
                           l10n.allergen,
                           AppColors.secondary,
                         ),
-                      ],
                     ],
                   ),
                 ],

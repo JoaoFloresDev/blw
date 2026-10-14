@@ -1,0 +1,1403 @@
+{
+  "audit_date": "2026-10-14",
+  "recipe_count": 37,
+  "recipe_model": "lib/data/recipes_data.dart: class Recipe {id, name, icon, category(breakfast|lunch|dinner|snack), ageMonths (int, minimum age), prepTimeMinutes, ingredients List<String>, instructions List<String>, tip String, isAllergen bool}. Texts are INLINE (not l10n keys), in three parallel const lists _recipesPtBR / _recipesEnUS / _recipesEsES (37 recipes each, same ids), picked by recipesFor(languageCode). In the edits below, field 'steps' = instructions, 'name' = the recipe title, 'tip' = tip; 'old' is the exact Dart string literal content (escaped apostrophes like \\' kept as in source) and is only guaranteed unique INSIDE that recipe's block in that language list (strings such as 'Azeite' or 'Cook the pasta until very soft' repeat across recipes), so search/replace scoped to the recipe id. ageMonths is shared by the 3 lists and must be changed in all three.",
+  "global_findings": [
+    {
+      "issue": "Recipes are never filtered by the baby's age",
+      "detail": "recipes_screen.dart shows recipesFor(lang) filtered only by category; getRecipesForAge() exists in recipes_data.dart but is never called. A parent of a 6-month-old sees 8m/9m recipes with no warning beyond the small '9+ meses' label.",
+      "fix": "Filter or visually lock recipes whose ageMonths > baby age (baby age is known from onboarding/profile)."
+    },
+    {
+      "issue": "Age label hardcoded in Portuguese",
+      "detail": "recipes_screen.dart lines ~250 and ~347 render '${recipe.ageMonths}+ meses' in EN and ES too.",
+      "fix": "Localized string with %d months / meses."
+    },
+    {
+      "issue": "Allergen badge does not say which allergen",
+      "detail": "isAllergen is a single bool rendered as a generic 'Alergênico' badge; inconsistent: oats-only recipes (mingau_aveia, bolinho_batata) are flagged while bolinho_arroz_feijao (oats) and pudim_chia_manga (formula) are not.",
+      "fix": "Replace isAllergen with List<String> allergens (egg, milk, peanut, tree_nut, fish, shellfish, wheat, soy, sesame) using the 'allergens' arrays in this audit, and show each one."
+    },
+    {
+      "issue": "No general safety notice on recipe screens",
+      "detail": "Nothing states: no salt, sugar or honey for babies; serve seated upright and supervised; offer each new allergen alone and watch for 2 h. Several recipes start from family-cooked ingredients (rice, beans, sauteed onion/garlic) that in Brazil are normally salted.",
+      "fix": "One fixed card above the ingredients (pt/en/es): 'Sem sal, açúcar ou mel. Bebê sentado e sempre acompanhado. Alimento alergênico novo: um por vez, observe por 2 horas.'"
+    },
+    {
+      "issue": "Food-detail matching uses PT ingredient text",
+      "detail": "food_detail_screen.dart matches foods to recipes by substring of the PT ingredients. Edits below keep the original food words inside the new PT strings, so matching is preserved; re-check after applying.",
+      "fix": "None required if edits are applied as written."
+    },
+    {
+      "issue": "Source divergence on salt",
+      "detail": "NHS: no added salt before 12 months. Brazilian Guia 2019 tolerates salt 'com moderação' in family food from 6 months but forbids sugar and ultra-processed foods before 2 years. This audit applies the stricter NHS rule to recipe text; no recipe adds salt explicitly."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nhs_avoid",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+    },
+    {
+      "id": "cdc_choking",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+    },
+    {
+      "id": "cdc_solids",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html"
+    },
+    {
+      "id": "cdc_breastmilk",
+      "url": "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"
+    },
+    {
+      "id": "aap_solids",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+    },
+    {
+      "id": "aap_choking",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+    },
+    {
+      "id": "fda_fish",
+      "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+    },
+    {
+      "id": "niaid_peanut",
+      "url": "https://www.niaid.nih.gov/sites/default/files/peanut-allergy-prevention-guidelines-parent-summary.pdf"
+    },
+    {
+      "id": "ms_guia_2019",
+      "url": "https://portaldeboaspraticas.iff.fiocruz.br/wp-content/uploads/2019/11/guia_da_crianca_2019.pdf"
+    },
+    {
+      "id": "sbp_manual",
+      "url": "https://sbp.com.br/fileadmin/user_upload/24607c-ManAlim-OrientAlim_Lactente_ao_adl_na_escola-gest.pdf"
+    },
+    {
+      "id": "solidstarts_egg",
+      "url": "https://solidstarts.com/foods/egg/"
+    },
+    {
+      "id": "solidstarts_peanut",
+      "url": "https://solidstarts.com/foods/peanut/"
+    },
+    {
+      "id": "solidstarts_strawberry",
+      "url": "https://solidstarts.com/foods/strawberry/"
+    },
+    {
+      "id": "solidstarts_chia",
+      "url": "https://solidstarts.com/foods/chia-seed/"
+    },
+    {
+      "id": "solidstarts_cassava",
+      "url": "https://solidstarts.com/foods/cassava/"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "panqueca_banana",
+      "title_pt": "Panqueca de Banana",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [
+        "egg"
+      ],
+      "reason": "Banana + egg + oats, pan-cooked in small portions and flipped when golden (2 min/side): egg fully cooked, no sugar, served in strips. Safe at 6m.",
+      "sources": [
+        "nhs_avoid",
+        "solidstarts_egg"
+      ]
+    },
+    {
+      "id": "mingau_aveia",
+      "title_pt": "Mingau de Aveia com Frutas",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "low",
+      "problems": [
+        "breast milk / formula is cooked on the stove for 5 minutes (CDC: never heat breast milk directly on the stove; heat degrades its protective components)"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "100ml de leite materno ou fórmula",
+          "new": "100ml de água e um pouco de leite materno ou fórmula"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Cozinhe a aveia com o leite em fogo baixo",
+          "new": "Cozinhe a aveia na água em fogo baixo e, fora do fogo, misture o leite materno ou a fórmula"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "100ml of breast milk or formula",
+          "new": "100ml of water plus a splash of breast milk or formula"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Cook the oats with the milk over low heat",
+          "new": "Cook the oats in the water over low heat, then stir in the breast milk or formula off the heat"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "100ml de leche materna o de fórmula",
+          "new": "100ml de agua y un chorrito de leche materna o de fórmula"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Cocina la avena con la leche a fuego bajo",
+          "new": "Cocina la avena en el agua a fuego bajo y, fuera del fuego, añade la leche materna o de fórmula"
+        }
+      ],
+      "allergens": [
+        "milk (if cow's-milk formula)"
+      ],
+      "reason": "Food itself is safe at 6m (oats, no sugar, mashed fruit); only the method of boiling breast milk/formula conflicts with CDC handling guidance.",
+      "sources": [
+        "cdc_breastmilk",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "ovo_mexido",
+      "title_pt": "Ovo Mexido Cremoso",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "high",
+      "problems": [
+        "undercooked egg at 6m: step says remove from heat 'while still creamy' and the title sells a 'creamy' egg; outside the UK Lion scheme eggs for babies must be cooked until white and yolk are solid (Salmonella)"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "name",
+          "lang": "pt",
+          "old": "Ovo Mexido Cremoso",
+          "new": "Ovo Mexido Macio"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Retire do fogo quando ainda cremoso",
+          "new": "Cozinhe até o ovo ficar totalmente firme, sem nenhuma parte líquida ou brilhante"
+        },
+        {
+          "field": "name",
+          "lang": "en",
+          "old": "Creamy Scrambled Egg",
+          "new": "Soft Scrambled Egg"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Remove from heat while still creamy",
+          "new": "Cook until the egg is completely set, with no runny or glossy parts"
+        },
+        {
+          "field": "name",
+          "lang": "es",
+          "old": "Huevo Revuelto Cremoso",
+          "new": "Huevo Revuelto Tierno"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Retira del fuego cuando aún esté cremoso",
+          "new": "Cocina hasta que el huevo esté totalmente cuajado, sin partes líquidas ni brillantes"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "milk (butter, trace)"
+      ],
+      "reason": "Egg is fine at 6m but only fully cooked; this is the single recipe whose instructions explicitly produce a runny egg for a 6-month-old.",
+      "sources": [
+        "nhs_avoid",
+        "solidstarts_egg",
+        "cdc_solids"
+      ]
+    },
+    {
+      "id": "pure_batata_cenoura",
+      "title_pt": "Purê de Batata com Cenoura",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Steamed until very soft, mashed, olive oil only, no salt. Soft lumps are appropriate from 6m.",
+      "sources": [
+        "nhs_avoid",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "frango_desfiado",
+      "title_pt": "Frango Desfiado com Legumes",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "medium",
+      "problems": [
+        "vegetable sticks (incl. raw-hard carrot) served at 6m with no doneness test: 'steam the vegetables' only; under-steamed carrot sticks are a choking hazard (CDC: hard raw vegetable pieces)",
+        "stick size not stated"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Cozinhe os legumes no vapor",
+          "new": "Cozinhe os legumes no vapor até amassarem facilmente entre o polegar e o indicador"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Corte os legumes em palitos",
+          "new": "Corte os legumes em palitos do tamanho de um dedo adulto"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Steam the vegetables",
+          "new": "Steam the vegetables until they squash easily between your thumb and finger"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Cut the vegetables into sticks",
+          "new": "Cut the vegetables into sticks the size of an adult finger"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Cocina las verduras al vapor",
+          "new": "Cocina las verduras al vapor hasta que se aplasten fácilmente entre el pulgar y el índice"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Corta las verduras en bastoncitos",
+          "new": "Corta las verduras en bastoncitos del tamaño de un dedo adulto"
+        }
+      ],
+      "allergens": [],
+      "reason": "Chicken cooked until very tender and shredded in long strips is fine at 6m; the veg needs the squash test that palitos_legumes already has.",
+      "sources": [
+        "cdc_choking",
+        "aap_choking"
+      ]
+    },
+    {
+      "id": "bolinho_arroz_feijao",
+      "title_pt": "Bolinho de Arroz e Feijão",
+      "current_min_age": "7m",
+      "verdict": "fix_ingredient",
+      "severity": "low",
+      "problems": [
+        "uses already-cooked rice and beans; in Brazilian homes these are cooked with salt (and beans often with bacon/sausage). Recipe should say salt-free"
+      ],
+      "new_min_age": "7m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1/2 xícara de arroz cozido",
+          "new": "1/2 xícara de arroz cozido sem sal"
+        },
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1/4 xícara de feijão cozido e amassado",
+          "new": "1/4 xícara de feijão cozido sem sal e amassado"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1/2 cup of cooked rice",
+          "new": "1/2 cup of rice cooked without salt"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1/4 cup of cooked, mashed beans",
+          "new": "1/4 cup of beans cooked without salt, mashed"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1/2 taza de arroz cocido",
+          "new": "1/2 taza de arroz cocido sin sal"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1/4 taza de alubias cocidas y aplastadas",
+          "new": "1/4 taza de alubias cocidas sin sal y aplastadas"
+        }
+      ],
+      "allergens": [],
+      "reason": "Texture and age (7m) are fine; the risk is the salted family rice/beans most parents will use.",
+      "sources": [
+        "nhs_avoid",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "peixe_legumes",
+      "title_pt": "Peixe com Legumes",
+      "current_min_age": "7m",
+      "verdict": "fix_ingredient",
+      "severity": "medium",
+      "problems": [
+        "'or other white fish' is open-ended: in Brazil the go-to boneless 'white fish' for children is cação (shark), which is high-mercury; shark/swordfish/marlin must be avoided",
+        "'cut into suitable pieces' gives no shape/texture for a 7-month-old"
+      ],
+      "new_min_age": "7m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 filé de tilápia ou outro peixe branco",
+          "new": "1 filé de tilápia, merluza ou pescada (evite cação, peixe-espada e marlim)"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Corte em pedaços adequados",
+          "new": "Sirva o peixe em lascas grandes e os legumes em pedaços do tamanho de um dedo, macios a ponto de amassar entre os dedos"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 tilapia fillet or other white fish",
+          "new": "1 tilapia, cod or hake fillet (avoid shark, swordfish and marlin)"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Cut into suitable pieces",
+          "new": "Serve the fish in large flakes and the veggies in finger-sized pieces soft enough to squash between your fingers"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 filete de tilapia u otro pescado blanco",
+          "new": "1 filete de tilapia, merluza o bacalao (evita cazón, pez espada y marlín)"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Corta en trozos adecuados",
+          "new": "Sirve el pescado en lascas grandes y las verduras en trozos del tamaño de un dedo, lo bastante blandos para aplastarlos con los dedos"
+        }
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "reason": "Tilapia is an FDA 'best choice' and fish is fine from 6m; the open 'other white fish' wording lets parents pick cação/shark.",
+      "sources": [
+        "nhs_avoid",
+        "fda_fish",
+        "cdc_choking"
+      ]
+    },
+    {
+      "id": "carne_moida",
+      "title_pt": "Carne Moída com Abóbora",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Lean ground beef cooked thoroughly over mashed pumpkin; iron-rich, soft, no salt in the recipe. Fine at 6m (relies on the global 'no salt' notice).",
+      "sources": [
+        "aap_solids",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "sopa_legumes",
+      "title_pt": "Sopa de Legumes Cremosa",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Vegetables cooked in plain water (no stock), blended or mashed, olive oil. Fine at 6m.",
+      "sources": [
+        "nhs_avoid"
+      ]
+    },
+    {
+      "id": "macarrao_molho",
+      "title_pt": "Macarrão com Molho de Tomate Caseiro",
+      "current_min_age": "8m",
+      "verdict": "fix_steps",
+      "severity": "low",
+      "problems": [
+        "pasta water salting is the default habit; recipe should say unsalted water"
+      ],
+      "new_min_age": "8m",
+      "edits": [
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Cozinhe o macarrão até ficar bem macio",
+          "new": "Cozinhe o macarrão em água sem sal até ficar bem macio"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Cook the pasta until very soft",
+          "new": "Cook the pasta in unsalted water until very soft"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Cocina la pasta hasta que esté muy blanda",
+          "new": "Cocina la pasta en agua sin sal hasta que esté muy blanda"
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "egg (only if egg pasta)"
+      ],
+      "reason": "Homemade tomato sauce, soft fusilli/penne at 8m is fine; just make salt-free cooking explicit.",
+      "sources": [
+        "nhs_avoid"
+      ]
+    },
+    {
+      "id": "omelete_legumes",
+      "title_pt": "Omelete de Legumes",
+      "current_min_age": "7m",
+      "verdict": "fix_steps",
+      "severity": "low",
+      "problems": [
+        "egg doneness not explicit (only 'flip and cook the other side')"
+      ],
+      "new_min_age": "7m",
+      "edits": [
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Vire e cozinhe o outro lado",
+          "new": "Vire e cozinhe o outro lado até o ovo ficar totalmente firme por dentro"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Flip and cook the other side",
+          "new": "Flip and cook the other side until the egg is fully set inside"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Da la vuelta y cocina el otro lado",
+          "new": "Da la vuelta y cocina el otro lado hasta que el huevo esté totalmente cuajado por dentro"
+        }
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "reason": "Flipped thin omelette in strips is a classic 6-7m finger food; one sentence makes 'fully cooked' unambiguous.",
+      "sources": [
+        "nhs_avoid",
+        "solidstarts_egg"
+      ]
+    },
+    {
+      "id": "palitos_legumes",
+      "title_pt": "Palitos de Legumes",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Finger-sized sticks steamed until they squash between the fingers: exactly the 6m guidance.",
+      "sources": [
+        "cdc_choking",
+        "aap_choking"
+      ]
+    },
+    {
+      "id": "banana_canela",
+      "title_pt": "Banana Assada com Canela",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Banana halves baked with cinnamon, no sugar. Soft, graspable. Fine at 6m.",
+      "sources": [
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "bolinho_batata",
+      "title_pt": "Bolinho de Batata Doce",
+      "current_min_age": "7m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "7m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Sweet potato + oat flour + cinnamon, baked; no sugar or salt. Fine at 7m. Note: isAllergen=true here although oats are not a major allergen (see global finding).",
+      "sources": [
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "frutas_iogurte",
+      "title_pt": "Frutas com Iogurte",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "medium",
+      "problems": [
+        "'cut the fruit into suitable pieces' at 6m with strawberry in the list: small round/firm strawberry pieces and cubes are a choking hazard; 6m guidance is whole large soft strawberry or mashed, banana halves, thick soft mango slices",
+        "ingredient does not say unsweetened (only the tip does); sweetened yogurt is ultra-processed under the Brazilian guide"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "Iogurte natural integral",
+          "new": "Iogurte natural integral sem açúcar"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Corte as frutas em pedaços adequados",
+          "new": "Ofereça morango grande e bem maduro inteiro (sem o cabinho) ou amassado, banana em metades longas e manga em fatias grossas e macias, nunca em cubinhos ou rodelas pequenas"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "Plain whole-milk yogurt",
+          "new": "Plain unsweetened whole-milk yogurt"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Cut the fruit into suitable pieces",
+          "new": "Offer large, very ripe strawberries whole (hulled) or mashed, banana in long halves and mango in thick soft slices, never small cubes or rounds"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "Yogur natural entero",
+          "new": "Yogur natural entero sin azúcar"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Corta la fruta en trozos adecuados",
+          "new": "Ofrece fresas grandes y muy maduras enteras (sin el rabito) o aplastadas, plátano en mitades largas y mango en tiras gruesas y blandas, nunca en daditos ni rodajas pequeñas"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "reason": "Yogurt and these fruits are fine at 6m; the vague cutting instruction is the realistic choking path.",
+      "sources": [
+        "solidstarts_strawberry",
+        "cdc_choking",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "abacate_amassado",
+      "title_pt": "Abacate Amassado",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Ripe avocado lightly mashed. Ideal 6m food. Tip 'gorduras boas para o desenvolvimento cerebral' is general and acceptable.",
+      "sources": [
+        "aap_solids"
+      ]
+    },
+    {
+      "id": "torrada_banana",
+      "title_pt": "Torrada com Banana",
+      "current_min_age": "8m",
+      "verdict": "fix_ingredient",
+      "severity": "low",
+      "problems": [
+        "bread is a meaningful salt source for babies and packaged sliced bread is ultra-processed under the Brazilian guide; tip only mentions sugar"
+      ],
+      "new_min_age": "8m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 fatia de pão integral",
+          "new": "1 fatia de pão integral com pouco sal e sem açúcar (de preferência caseiro ou de padaria)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 slice of whole-grain bread",
+          "new": "1 slice of low-salt whole-grain bread with no added sugar"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 rebanada de pan integral",
+          "new": "1 rebanada de pan integral bajo en sal y sin azúcar añadido"
+        }
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "reason": "Lightly toasted bread strips with mashed banana are fine at 8m (could be 6m); just steer the bread choice.",
+      "sources": [
+        "nhs_avoid",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "bolinho_espinafre_batata",
+      "title_pt": "Bolinho de Espinafre com Batata",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "medium",
+      "problems": [
+        "egg-bound patty at 6m with a pan-sear option and no doneness check: thick patties can stay raw inside",
+        "spinach is 'already sauteed' family spinach, normally salted"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 xícara de espinafre refogado",
+          "new": "1 xícara de espinafre refogado sem sal"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Asse a 180°C por 15 minutos ou doure na frigideira",
+          "new": "Asse a 180°C por 15 minutos ou doure na frigideira dos dois lados, até ficarem firmes por dentro (sem ovo cru)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 cup sautéed spinach",
+          "new": "1 cup spinach sautéed without salt"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Bake at 180°C for 15 minutes or pan-sear until golden",
+          "new": "Bake at 180°C for 15 minutes or pan-sear on both sides until firm all the way through (no raw egg)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 taza de espinaca salteada",
+          "new": "1 taza de espinaca salteada sin sal"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Hornea a 180°C por 15 minutos o dora en sartén",
+          "new": "Hornea a 180°C por 15 minutos o dora en sartén por ambos lados hasta que estén firmes por dentro (sin huevo crudo)"
+        }
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "reason": "Good oblong 6m finger food once the egg is cooked through and the spinach is unsalted.",
+      "sources": [
+        "nhs_avoid",
+        "solidstarts_egg"
+      ]
+    },
+    {
+      "id": "salmao_assado_batata_doce",
+      "title_pt": "Salmão Assado com Batata-doce",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "low",
+      "problems": [
+        "tip overclaims: 'omega-3 from salmon is essential for the baby's brain'"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "tip",
+          "lang": "pt",
+          "old": "Ômega-3 do salmão é essencial para o cérebro do bebê",
+          "new": "O salmão é fonte de ômega-3 (DHA) e proteína, e é um dos peixes com menos mercúrio"
+        },
+        {
+          "field": "tip",
+          "lang": "en",
+          "old": "Salmon\\'s omega-3 is essential for baby\\'s brain",
+          "new": "Salmon provides omega-3 (DHA) and protein, and it is one of the lowest-mercury fish"
+        },
+        {
+          "field": "tip",
+          "lang": "es",
+          "old": "El omega-3 del salmón es esencial para el cerebro del bebé",
+          "new": "El salmón aporta omega-3 (DHA) y proteína, y es uno de los pescados con menos mercurio"
+        }
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "reason": "Salmon is low-mercury and fine at 6m; bones checked, large flakes, soft sweet potato sticks, no salt. Only the tip wording changes.",
+      "sources": [
+        "fda_fish",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "id": "tirinhas_tofu",
+      "title_pt": "Tirinhas de Tofu Grelhado",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [
+        "soy"
+      ],
+      "reason": "Firm tofu in thick finger-sized sticks, lightly pan-seared, no soy sauce or salt. Fine at 6m; soy is the only allergen.",
+      "sources": [
+        "aap_solids"
+      ]
+    },
+    {
+      "id": "banana_pasta_amendoim",
+      "title_pt": "Banana com Pasta de Amendoim",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "medium",
+      "problems": [
+        "first-peanut guidance missing: no caveat that babies with severe eczema or egg allergy need a doctor before peanut (NIAID addendum)",
+        "1 tsp is more than the recommended first exposure (~1/4 tsp) and the product spec does not exclude sugar/salt/honey-sweetened peanut butter",
+        "no 'one new allergen at a time, watch 2 h' instruction"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 colher de chá de pasta de amendoim 100%",
+          "new": "1/4 a 1 colher de chá de pasta de amendoim 100% lisa (sem açúcar, sal ou mel)"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Sirva imediatamente",
+          "new": "Sirva logo. Na primeira vez, não ofereça outro alimento novo no mesmo dia e observe o bebê por 2 horas"
+        },
+        {
+          "field": "tip",
+          "lang": "pt",
+          "old": "Introduzir amendoim cedo e com frequência reduz o risco de alergia",
+          "new": "Oferecer amendoim cedo e com regularidade ajuda a prevenir alergia. Se o bebê tem eczema grave ou alergia a ovo, fale com o pediatra antes da primeira vez"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 teaspoon 100% peanut butter",
+          "new": "1/4 to 1 teaspoon smooth 100% peanut butter (no sugar, salt or honey)"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Serve immediately",
+          "new": "Serve right away. The first time, offer no other new food that day and watch baby for 2 hours"
+        },
+        {
+          "field": "tip",
+          "lang": "en",
+          "old": "Early, frequent peanut introduction reduces allergy risk",
+          "new": "Offering peanut early and regularly helps prevent allergy. If baby has severe eczema or egg allergy, talk to your pediatrician before the first time"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 cucharadita de crema de cacahuete 100%",
+          "new": "1/4 a 1 cucharadita de crema de cacahuete 100% lisa (sin azúcar, sal ni miel)"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Sirve de inmediato",
+          "new": "Sirve enseguida. La primera vez, no ofrezcas otro alimento nuevo ese día y observa al bebé durante 2 horas"
+        },
+        {
+          "field": "tip",
+          "lang": "es",
+          "old": "Introducir el cacahuete pronto y con frecuencia reduce el riesgo de alergia",
+          "new": "Ofrecer cacahuete pronto y con regularidad ayuda a prevenir la alergia. Si el bebé tiene eccema grave o alergia al huevo, consulta al pediatra antes de la primera vez"
+        }
+      ],
+      "allergens": [
+        "peanut"
+      ],
+      "reason": "The form (very thin layer on banana sticks, never a spoonful) is correct at 6m; what is missing is the high-risk caveat and first-exposure guidance.",
+      "sources": [
+        "niaid_peanut",
+        "solidstarts_peanut",
+        "nhs_avoid",
+        "cdc_choking"
+      ]
+    },
+    {
+      "id": "lentilha_cremosa_arroz",
+      "title_pt": "Lentilha Cremosa com Arroz",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Lentils and rice cooked very soft and mashed to a thick cream, olive oil. Fine at 6m (relies on global 'no salt' notice for the sauteed onion/garlic).",
+      "sources": [
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "quinoa_legumes",
+      "title_pt": "Quinoa com Legumes",
+      "current_min_age": "8m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "8m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Rinsed quinoa cooked open, very soft vegetables, mashed or pressed balls. Fine at 8m (could be 6m).",
+      "sources": [
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "polenta_palitos",
+      "title_pt": "Palitos de Polenta Assada",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Cornmeal + water, set and cut into thick sticks, baked; creamy inside. No salt or cheese. Fine at 6m.",
+      "sources": [
+        "cdc_choking"
+      ]
+    },
+    {
+      "id": "mingau_painco_pera",
+      "title_pt": "Mingau de Painço com Pera",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Millet porridge with grated/mashed ripe pear, no sugar. Spoon texture. Fine at 6m.",
+      "sources": [
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "panqueca_trigo_sarraceno",
+      "title_pt": "Panqueca de Trigo Sarraceno",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "low",
+      "problems": [
+        "tip says egg is THE allergen to watch, but buckwheat itself is an allergen and buckwheat flour often carries wheat traces"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "tip",
+          "lang": "pt",
+          "old": "Sem glúten, apesar do nome — e o ovo entra como alergênico a observar",
+          "new": "Trigo-sarraceno não é trigo, mas pode ter traços de trigo e também causar alergia. Observe o bebê, assim como com o ovo"
+        },
+        {
+          "field": "tip",
+          "lang": "en",
+          "old": "Gluten-free despite the name — egg is the allergen to watch",
+          "new": "Buckwheat is not wheat, but it can carry wheat traces and can itself cause allergy. Watch baby, as with the egg"
+        },
+        {
+          "field": "tip",
+          "lang": "es",
+          "old": "Sin gluten a pesar del nombre: el huevo es el alérgeno a vigilar",
+          "new": "El trigo sarraceno no es trigo, pero puede tener trazas de trigo y también causar alergia. Vigila al bebé, igual que con el huevo"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "buckwheat (not a top-9, but recognised allergen)",
+        "wheat (possible traces)"
+      ],
+      "reason": "Cooking is safe (thin pancakes flipped 2 min/side, strips, no sugar); only the allergen statement is misleading.",
+      "sources": [
+        "solidstarts_egg",
+        "aap_solids"
+      ]
+    },
+    {
+      "id": "homus_bebe",
+      "title_pt": "Homus do Bebê",
+      "current_min_age": "6m",
+      "verdict": "fix_ingredient",
+      "severity": "low",
+      "problems": [
+        "chickpeas will often be canned (salted brine): say salt-free / rinse",
+        "serving suggestion 'or bread' stacks a second new allergen (wheat) with sesame at 6m"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 xícara de grão-de-bico cozido",
+          "new": "1 xícara de grão-de-bico cozido sem sal (se for de lata, escorra e lave bem)"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Sirva com palitos de legumes cozidos ou pão",
+          "new": "Sirva com palitos de legumes cozidos macios (se o bebê ainda não comeu trigo, deixe o pão para outro dia)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 cup cooked chickpeas",
+          "new": "1 cup chickpeas cooked without salt (if canned, drain and rinse well)"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Serve with soft cooked veggie sticks or bread",
+          "new": "Serve with soft cooked veggie sticks (if baby has not had wheat yet, save the bread for another day)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 taza de garbanzos cocidos",
+          "new": "1 taza de garbanzos cocidos sin sal (si son de bote, escúrrelos y acláralos bien)"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Sirve con bastones de verdura cocida o pan",
+          "new": "Sirve con bastones de verdura cocida blanda (si el bebé aún no ha probado el trigo, deja el pan para otro día)"
+        }
+      ],
+      "allergens": [
+        "sesame",
+        "wheat (only if served with bread)"
+      ],
+      "reason": "Smooth hummus with tahini is a good way to introduce sesame at 6m; make it salt-free and keep sesame as the only new allergen that day.",
+      "sources": [
+        "nhs_avoid",
+        "aap_solids"
+      ]
+    },
+    {
+      "id": "almondegas_macias",
+      "title_pt": "Almôndegas Macias de Carne",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Finger-shaped beef meatballs softened with grated potato, explicitly cooked through, no egg/breadcrumb/salt. Fine at 6m.",
+      "sources": [
+        "cdc_choking",
+        "aap_solids"
+      ]
+    },
+    {
+      "id": "sopa_mandioca_frango",
+      "title_pt": "Sopa Cremosa de Mandioca com Frango",
+      "current_min_age": "6m",
+      "verdict": "fix_steps",
+      "severity": "medium",
+      "problems": [
+        "'mash the cassava in the broth' with no broth defined: in Brazil 'caldo' defaults to bouillon cubes/tabletes, which are very salty (NHS: no stock cubes)",
+        "cassava must be the sweet table variety (aipim/macaxeira) and thoroughly cooked (cyanogenic compounds)"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 xícara de mandioca cozida",
+          "new": "1 xícara de mandioca (aipim/macaxeira) bem cozida"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Amasse a mandioca no caldo até virar creme",
+          "new": "Amasse a mandioca com a água do cozimento (sem sal e sem caldo pronto em cubo ou tablete) até virar creme"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 cup cooked cassava",
+          "new": "1 cup thoroughly cooked sweet cassava (yuca)"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Mash the cassava into the broth until creamy",
+          "new": "Mash the cassava with its cooking water (no salt, no stock cubes) until creamy"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 taza de yuca cocida",
+          "new": "1 taza de yuca dulce bien cocida"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Aplasta la yuca en el caldo hasta que quede cremosa",
+          "new": "Aplasta la yuca con su agua de cocción (sin sal ni pastillas de caldo) hasta que quede cremosa"
+        }
+      ],
+      "allergens": [
+        "wheat (only if served with bread)"
+      ],
+      "reason": "Thick cassava cream with shredded chicken is fine at 6m and the fibres are already removed; the undefined 'caldo' is the realistic salt path.",
+      "sources": [
+        "nhs_avoid",
+        "solidstarts_cassava"
+      ]
+    },
+    {
+      "id": "iogurte_grego_frutas",
+      "title_pt": "Iogurte Grego com Frutas Amassadas",
+      "current_min_age": "6m",
+      "verdict": "fix_ingredient",
+      "severity": "medium",
+      "problems": [
+        "'iogurte grego natural' in Brazil is mostly sold sweetened/with additives (ultra-processed, sugar before 2 years); ingredient must say unsweetened and to check the label",
+        "blueberry listed for 6m: OK only because the step says mash well; keep it"
+      ],
+      "new_min_age": "6m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "3 colheres de iogurte grego natural",
+          "new": "3 colheres de iogurte grego natural integral sem açúcar (confira o rótulo: muitos têm açúcar)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "3 tablespoons plain Greek yogurt",
+          "new": "3 tablespoons plain unsweetened whole-milk Greek yogurt (check the label)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "3 cucharadas de yogur griego natural",
+          "new": "3 cucharadas de yogur griego natural entero sin azúcar (revisa la etiqueta)"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "reason": "Unsweetened full-fat yogurt with well-mashed fruit is fine at 6m; the common Brazilian 'grego' product is not.",
+      "sources": [
+        "ms_guia_2019",
+        "nhs_avoid",
+        "cdc_choking"
+      ]
+    },
+    {
+      "id": "arroz_brocolis_queijo",
+      "title_pt": "Arroz Cremoso com Brócolis e Queijo",
+      "current_min_age": "9m",
+      "verdict": "fix_ingredient",
+      "severity": "medium",
+      "problems": [
+        "'queijo minas' is not required to be pasteurised; artisanal minas cheese is commonly raw-milk (listeria risk)",
+        "already-cooked family rice is normally salted"
+      ],
+      "new_min_age": "9m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1/2 xícara de arroz cozido",
+          "new": "1/2 xícara de arroz cozido sem sal"
+        },
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 colher de ricota ou queijo minas sem sal",
+          "new": "1 colher de ricota ou queijo minas frescal pasteurizado sem sal"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1/2 cup cooked rice",
+          "new": "1/2 cup rice cooked without salt"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 tablespoon ricotta or fresh white cheese (no salt)",
+          "new": "1 tablespoon pasteurized ricotta or pasteurized fresh white cheese (no salt)"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1/2 taza de arroz cocido",
+          "new": "1/2 taza de arroz cocido sin sal"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 cucharada de ricotta o queso fresco sin sal",
+          "new": "1 cucharada de ricotta o queso fresco pasteurizado sin sal"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "reason": "Soft rice + broccoli + mild cheese is fine (9m is conservative); cheese must be pasteurised.",
+      "sources": [
+        "nhs_avoid",
+        "ms_guia_2019"
+      ]
+    },
+    {
+      "id": "macarrao_molho_legumes",
+      "title_pt": "Macarrão com Molho de Legumes Escondidos",
+      "current_min_age": "8m",
+      "verdict": "fix_steps",
+      "severity": "low",
+      "problems": [
+        "pasta water salting not excluded"
+      ],
+      "new_min_age": "8m",
+      "edits": [
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Cozinhe o macarrão até bem macio",
+          "new": "Cozinhe o macarrão em água sem sal até ficar bem macio"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Cook the pasta until very soft",
+          "new": "Cook the pasta in unsalted water until very soft"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Cocina la pasta hasta que esté muy blanda",
+          "new": "Cocina la pasta en agua sin sal hasta que esté muy blanda"
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "egg (only if egg pasta)"
+      ],
+      "reason": "Smooth blended veg sauce on soft short pasta at 8m is fine; make salt-free explicit.",
+      "sources": [
+        "nhs_avoid"
+      ]
+    },
+    {
+      "id": "cuscuz_frango",
+      "title_pt": "Cuscuz Úmido com Frango Desfiado",
+      "current_min_age": "8m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "8m",
+      "edits": [],
+      "allergens": [
+        "wheat"
+      ],
+      "reason": "Couscous hydrated in homemade salt-free broth (explicit), moist shredded chicken, pressed into balls. Fine at 8m.",
+      "sources": [
+        "nhs_avoid"
+      ]
+    },
+    {
+      "id": "pure_ervilha_hortela",
+      "title_pt": "Purê de Ervilha com Hortelã",
+      "current_min_age": "6m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "6m",
+      "edits": [],
+      "allergens": [
+        "wheat (only if served with bread)"
+      ],
+      "reason": "Peas cooked very soft and blended (whole peas would be a hazard; here they are puréed), mint, olive oil. Fine at 6m.",
+      "sources": [
+        "cdc_choking"
+      ]
+    },
+    {
+      "id": "pudim_chia_manga",
+      "title_pt": "Pudim de Chia com Manga",
+      "current_min_age": "9m",
+      "verdict": "fix_ingredient",
+      "severity": "low",
+      "problems": [
+        "'coco' / 'coconut milk' unspecified: carton coconut drinks and many coconut milks are sweetened; must be unsweetened, used as a cooking ingredient (not a milk substitute)"
+      ],
+      "new_min_age": "9m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1/2 xícara de leite materno, fórmula ou coco",
+          "new": "1/2 xícara de leite materno, fórmula ou leite de coco sem açúcar"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1/2 cup breast milk, formula or coconut milk",
+          "new": "1/2 cup breast milk, formula or unsweetened coconut milk"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1/2 taza de leche materna, fórmula o coco",
+          "new": "1/2 taza de leche materna, fórmula o leche de coco sin azúcar"
+        }
+      ],
+      "allergens": [
+        "milk (if cow's-milk formula)",
+        "coconut (rarely allergenic; FDA removed it from the tree-nut list)"
+      ],
+      "reason": "Chia is soaked 30+ min before serving and mixed with mango, which is the safe form (Solid Starts allows it from 6m; 9m is conservative). Only the coconut milk spec needs tightening.",
+      "sources": [
+        "solidstarts_chia",
+        "ms_guia_2019",
+        "nhs_avoid"
+      ]
+    },
+    {
+      "id": "peixe_papillote",
+      "title_pt": "Peixe no Papillote com Legumes",
+      "current_min_age": "7m",
+      "verdict": "fix_ingredient",
+      "severity": "medium",
+      "problems": [
+        "'boneless white fish fillet' invites cação/shark, the typical boneless 'peixe branco' in Brazil (high mercury)",
+        "thin carrot strips with no softness check"
+      ],
+      "new_min_age": "7m",
+      "edits": [
+        {
+          "field": "ingredients",
+          "lang": "pt",
+          "old": "1 filé de peixe branco sem espinhas",
+          "new": "1 filé de tilápia, merluza ou pescada sem espinhas (evite cação, peixe-espada e marlim)"
+        },
+        {
+          "field": "steps",
+          "lang": "pt",
+          "old": "Asse a 200°C por 20 minutos",
+          "new": "Asse a 200°C por 20 minutos, até os legumes amassarem fácil entre os dedos"
+        },
+        {
+          "field": "ingredients",
+          "lang": "en",
+          "old": "1 boneless white fish fillet",
+          "new": "1 boneless tilapia, cod or hake fillet (avoid shark, swordfish and marlin)"
+        },
+        {
+          "field": "steps",
+          "lang": "en",
+          "old": "Bake at 200°C for 20 minutes",
+          "new": "Bake at 200°C for 20 minutes, until the veggies squash easily between your fingers"
+        },
+        {
+          "field": "ingredients",
+          "lang": "es",
+          "old": "1 filete de pescado blanco sin espinas",
+          "new": "1 filete de tilapia, merluza o bacalao sin espinas (evita cazón, pez espada y marlín)"
+        },
+        {
+          "field": "steps",
+          "lang": "es",
+          "old": "Hornea a 200°C por 20 minutos",
+          "new": "Hornea a 200°C por 20 minutos, hasta que las verduras se aplasten fácilmente con los dedos"
+        }
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "reason": "Steamed fish flaked with bones checked is fine at 7m; name low-mercury species and add the veg squash test.",
+      "sources": [
+        "nhs_avoid",
+        "fda_fish",
+        "cdc_choking"
+      ]
+    },
+    {
+      "id": "tapioca_recheada",
+      "title_pt": "Tapioca Macia Recheada",
+      "current_min_age": "9m",
+      "verdict": "ok",
+      "severity": "none",
+      "problems": [],
+      "new_min_age": "9m",
+      "edits": [],
+      "allergens": [],
+      "reason": "Thin tapioca crepe with moist banana filling, strips, no sugar; the sticky texture is acknowledged in the tip and 9m is an appropriately cautious age.",
+      "sources": [
+        "ms_guia_2019",
+        "cdc_choking"
+      ]
+    }
+  ]
+}

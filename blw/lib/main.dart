@@ -19,6 +19,7 @@ import 'screens/foods_screen.dart';
 import 'screens/food_log_screen.dart';
 import 'screens/gallery_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'widgets/safety_intro_sheet.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -455,6 +456,9 @@ class _MainTabScreenState extends State<MainTabScreen> {
           ScreenViewObserver.tabBecameVisible(_tabScreens[index]);
         }
         setState(() => _selectedIndex = index);
+        if (_tabScreens[index] == ScreenNames.foods) {
+          SafetyIntroSheet.showOnce(context);
+        }
       },
       behavior: HitTestBehavior.opaque,
       child: SizedBox(

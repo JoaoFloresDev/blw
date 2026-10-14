@@ -3,25 +3,39 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
+import '../services/purchase_service.dart';
 import '../services/screen_view_observer.dart';
 
 // MARK: - Public helpers
 
+/// `offer` sells premium. `owned` is the same screen opened by someone who
+/// already has it: no plans, no purchase, no restore.
+enum PaywallMode { offer, owned }
+
 /// Presents the paywall as a full-screen modal. Returns true if the user
 /// became premium while it was open. [source] tags the funnel entry point
 /// on every analytics event this paywall emits.
-Future<bool> showPaywall(BuildContext context, {String source = 'unknown'}) async {
+Future<bool> showPaywall(
+  BuildContext context, {
+  String source = 'unknown',
+  PaywallMode mode = PaywallMode.offer,
+}) async {
   await Navigator.of(context, rootNavigator: true).push(
     CupertinoPageRoute(
-      settings: const RouteSettings(name: ScreenNames.paywall),
+      settings: RouteSettings(
+        name: mode == PaywallMode.owned
+            ? ScreenNames.premiumStatus
+            : ScreenNames.paywall,
+      ),
       fullscreenDialog: true,
-      builder: (_) => _PaywallPage(source: source),
+      builder: (_) => _PaywallPage(source: source, mode: mode),
     ),
   );
   if (!context.mounted) return false;
@@ -81,12 +95,99 @@ class ProBadge extends StatelessWidget {
   }
 }
 
+/// Gold "PREMIUM ACTIVE" pill shown to subscribers. With [onTap] it becomes a
+/// button with a 44pt touch target around the pill.
+class PremiumActiveTag extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const PremiumActiveTag({super.key, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final pill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFE08A), Color(0xFFF5C451)],
+        ),
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.workspace_premium_rounded,
+            size: 13,
+            color: _tagText,
+          ),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              l10n.premiumActiveTag,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.3,
+                color: _tagText,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final tap = onTap;
+    if (tap == null) {
+      return Semantics(
+        identifier: 'premium.activeTag',
+        label: l10n.premiumActiveTitle,
+        excludeSemantics: true,
+        child: pill,
+      );
+    }
+    return Semantics(
+      identifier: 'premium.activeTag',
+      label: l10n.premiumActiveTagHint,
+      button: true,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          tap();
+        },
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            child: pill,
+          ),
+        ),
+      ),
+    );
+  }
+
+  static const Color _tagText = Color(0xFF5A3B00);
+}
+
 // MARK: - Standalone page wrapper
 
 class _PaywallPage extends StatelessWidget {
   final String source;
+  final PaywallMode mode;
 
-  const _PaywallPage({required this.source});
+  const _PaywallPage({required this.source, required this.mode});
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +195,7 @@ class _PaywallPage extends StatelessWidget {
       backgroundColor: const Color(0xFF1B9A43),
       body: PaywallView(
         source: source,
+        mode: mode,
         onClose: () => Navigator.of(context).maybePop(),
       ),
     );
@@ -109,22 +211,28 @@ class PaywallView extends StatefulWidget {
   final VoidCallback onClose;
   final bool isOnboarding;
   final String source;
+  final PaywallMode mode;
 
   const PaywallView({
     super.key,
     required this.onClose,
     this.isOnboarding = false,
     this.source = 'unknown',
+    this.mode = PaywallMode.offer,
   });
 
   @override
   State<PaywallView> createState() => _PaywallViewState();
 }
 
-class _PaywallViewState extends State<PaywallView>
-    with WidgetsBindingObserver {
+class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
   /// How long after an abandon we keep watching where the user goes.
   static const Duration _abandonWatchWindow = Duration(seconds: 20);
+
+  /// Frozen on open: a purchase made here must not turn the selling screen
+  /// into the owned one underneath the user.
+  late final PaywallMode _mode = widget.mode;
+  bool get _isOwned => _mode == PaywallMode.owned;
 
   bool _yearlySelected = true;
   bool _wasPremium = false;
@@ -139,6 +247,12 @@ class _PaywallViewState extends State<PaywallView>
     final premium = context.read<PremiumProvider>();
     _wasPremium = premium.isPremium;
     _seenAbandonCount = premium.abandonCount;
+    if (_isOwned) {
+      // Not paywall_shown: that counts people asked to buy, and a subscriber
+      // looking at what they have would inflate the funnel.
+      AnalyticsService.featureUsed('premium_owned_view', source: widget.source);
+      return;
+    }
     // Logged here (not in showPaywall) so the onboarding paywall, which embeds
     // this view directly without the modal helper, is counted too.
     AnalyticsService.paywallShown(widget.source);
@@ -175,38 +289,60 @@ class _PaywallViewState extends State<PaywallView>
   }
 
   // MARK: - Actions
+  ProductDetails? _selectedProduct(PremiumProvider premium) =>
+      _yearlySelected ? premium.yearlyProduct : premium.weeklyProduct;
+
   Future<void> _purchase(PremiumProvider premium) async {
-    final product = _yearlySelected
-        ? premium.yearlyProduct
-        : premium.weeklyProduct;
+    final product = _selectedProduct(premium);
     if (product == null) {
       _showUnavailable();
       return;
     }
     _resolveAbandonOutcome('retried');
     AnalyticsService.purchaseStarted(
-        _yearlySelected ? 'yearly' : 'weekly', widget.source);
+      _yearlySelected ? 'yearly' : 'weekly',
+      widget.source,
+    );
     HapticFeedback.mediumImpact();
     await premium.buy(product);
   }
 
   Future<void> _restore(PremiumProvider premium) async {
+    if (premium.isRestoring) return;
     HapticFeedback.selectionClick();
-    await premium.restore();
-    if (!mounted) return;
-    if (context.read<PremiumProvider>().isPremium) {
-      AnalyticsService.purchaseRestored();
-    }
+    // Captured up front: a successful restore closes this screen before the
+    // answer is shown.
+    final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
-    final msg = premium.isPremium ? l10n.restoreSuccess : l10n.restoreNone;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    final restored = await premium.restore();
+    if (restored) AnalyticsService.purchaseRestored();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(restored ? l10n.restoreSuccess : l10n.restoreNone),
+      ),
+    );
   }
 
   void _showUnavailable() {
     final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.purchaseUnavailable)),
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.purchaseUnavailable)));
+  }
+
+  void _manageSubscription() {
+    HapticFeedback.selectionClick();
+    AnalyticsService.featureUsed(
+      'manage_subscription',
+      source: ScreenNames.premiumStatus,
     );
+    _openUrl(_manageSubscriptionsUrl);
+  }
+
+  void _rateApp() {
+    HapticFeedback.selectionClick();
+    AnalyticsService.featureUsed('rate_app', source: ScreenNames.premiumStatus);
+    _openUrl(_writeReviewUrl);
   }
 
   Future<void> _openUrl(String url) async {
@@ -229,10 +365,14 @@ class _PaywallViewState extends State<PaywallView>
       _watchAbandonOutcome();
     }
 
-    // Auto-dismiss once the purchase lands.
-    if (premium.isPremium && !_wasPremium) {
+    // Auto-dismiss once the purchase lands. Only the selling screen reacts:
+    // the owned one already is the premium state. A restore is logged by
+    // _restore as purchase_restored, never as a new sale.
+    if (!_isOwned && premium.isPremium && !_wasPremium) {
       _wasPremium = true;
-      AnalyticsService.purchaseSuccess(widget.source);
+      if (!premium.unlockedByRestore) {
+        AnalyticsService.purchaseSuccess(widget.source);
+      }
       WidgetsBinding.instance.addPostFrameCallback((_) {
         HapticFeedback.heavyImpact();
         widget.onClose();
@@ -244,11 +384,7 @@ class _PaywallViewState extends State<PaywallView>
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF3FD168),
-            Color(0xFF2BB554),
-            Color(0xFF1B9A43),
-          ],
+          colors: [Color(0xFF3FD168), Color(0xFF2BB554), Color(0xFF1B9A43)],
         ),
       ),
       child: SafeArea(
@@ -267,7 +403,9 @@ class _PaywallViewState extends State<PaywallView>
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 10),
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.black.withValues(alpha: 0.10),
                             borderRadius: BorderRadius.circular(22),
@@ -279,11 +417,15 @@ class _PaywallViewState extends State<PaywallView>
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: _buildPlans(l10n, premium),
-                ),
-                _buildFooter(l10n, premium),
+                if (_isOwned)
+                  _buildOwnedFooter(l10n)
+                else ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: _buildPlans(l10n, premium),
+                  ),
+                  _buildFooter(l10n, premium),
+                ],
               ],
             ),
             _buildCloseRow(),
@@ -302,15 +444,21 @@ class _PaywallViewState extends State<PaywallView>
         onPressed: () {
           HapticFeedback.selectionClick();
           _resolveAbandonOutcome('closed_paywall');
-          if (!context.read<PremiumProvider>().isPremium) {
+          if (!_isOwned && !context.read<PremiumProvider>().isPremium) {
             AnalyticsService.paywallDismissed(widget.source);
           }
           widget.onClose();
         },
-        child: Icon(
-          CupertinoIcons.xmark,
-          color: Colors.white.withValues(alpha: 0.85),
-          size: 22,
+        child: Semantics(
+          identifier: 'paywall.close',
+          label: MaterialLocalizations.of(context).closeButtonLabel,
+          button: true,
+          excludeSemantics: true,
+          child: Icon(
+            CupertinoIcons.xmark,
+            color: Colors.white.withValues(alpha: 0.85),
+            size: 22,
+          ),
         ),
       ),
     );
@@ -346,9 +494,10 @@ class _PaywallViewState extends State<PaywallView>
             ),
           ],
         ),
+        if (_isOwned) ...[const SizedBox(height: 10), const PremiumActiveTag()],
         const SizedBox(height: 10),
         Text(
-          l10n.paywallTitle,
+          _isOwned ? l10n.premiumActiveTitle : l10n.paywallTitle,
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontSize: 24,
@@ -359,7 +508,7 @@ class _PaywallViewState extends State<PaywallView>
         ),
         const SizedBox(height: 6),
         Text(
-          l10n.paywallSubtitle,
+          _isOwned ? l10n.premiumOwnedSubtitle : l10n.paywallSubtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 16,
@@ -424,17 +573,26 @@ class _PaywallViewState extends State<PaywallView>
     return '\$0.38';
   }
 
+  String? _trialLabel(AppLocalizations l10n, FreeTrialOffer? trial) {
+    if (trial == null) return null;
+    return l10n.freeTrialDuration(
+      trial.value,
+      months: trial.unit == TrialUnit.month,
+    );
+  }
+
   Widget _buildPlans(AppLocalizations l10n, PremiumProvider premium) {
     final weekly = premium.weeklyProduct?.price ?? '\$1';
     final yearly = premium.yearlyProduct?.price ?? '\$20';
     return Column(
       children: [
         _PlanCard(
+          identifier: 'paywall.plan.yearly',
           title: l10n.planYearly,
           price: yearly,
           period: l10n.weeklyEquivalent(_yearlyPerWeek(premium)),
           badge: l10n.bestValueBadge,
-          subtitle: l10n.freeTrialBadge,
+          subtitle: _trialLabel(l10n, premium.trialFor(premium.yearlyProduct)),
           selected: _yearlySelected,
           onTap: () {
             HapticFeedback.selectionClick();
@@ -443,11 +601,12 @@ class _PaywallViewState extends State<PaywallView>
         ),
         const SizedBox(height: 8),
         _PlanCard(
+          identifier: 'paywall.plan.weekly',
           title: l10n.planWeekly,
           price: weekly,
           period: l10n.perWeek,
           badge: null,
-          subtitle: l10n.freeTrialBadge,
+          subtitle: _trialLabel(l10n, premium.trialFor(premium.weeklyProduct)),
           selected: !_yearlySelected,
           onTap: () {
             HapticFeedback.selectionClick();
@@ -458,67 +617,222 @@ class _PaywallViewState extends State<PaywallView>
     );
   }
 
+  /// Renewal terms of the selected plan, with the trial only when this user
+  /// can take it. Empty until the store answers with real prices.
+  String? _renewalNote(AppLocalizations l10n, PremiumProvider premium) {
+    final product = _selectedProduct(premium);
+    if (product == null) return null;
+    final period = _yearlySelected ? l10n.perYear : l10n.perWeek;
+    final trial = _trialLabel(l10n, premium.trialFor(product));
+    if (trial == null) return l10n.renewNote(product.price, period);
+    return l10n.trialRenewNote(trial, product.price, period);
+  }
+
   Widget _buildFooter(AppLocalizations l10n, PremiumProvider premium) {
+    final hasTrial = premium.trialFor(_selectedProduct(premium)) != null;
+    final ctaLabel = hasTrial ? l10n.startTrialButton : l10n.continueButton;
+    final note = _renewalNote(l10n, premium);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GestureDetector(
-            onTap: premium.purchasePending ? null : () => _purchase(premium),
-            child: Container(
-              width: double.infinity,
-              height: 56,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.12),
-                    blurRadius: 14,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              alignment: Alignment.center,
-              child: premium.purchasePending
-                  ? const CupertinoActivityIndicator(color: Color(0xFF1B9A43))
-                  : Text(
-                      l10n.startTrialButton,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF1B9A43),
+          Semantics(
+            identifier: 'paywall.purchase',
+            label: ctaLabel,
+            button: true,
+            excludeSemantics: true,
+            child: GestureDetector(
+              onTap: premium.purchasePending ? null : () => _purchase(premium),
+              child: _primaryButton(
+                child: premium.purchasePending
+                    ? const CupertinoActivityIndicator(color: Color(0xFF1B9A43))
+                    : Text(
+                        ctaLabel,
+                        textAlign: TextAlign.center,
+                        style: _primaryButtonText,
                       ),
-                    ),
+              ),
             ),
           ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _footerLink(l10n.restorePurchases, () => _restore(premium)),
-              _footerDot(),
-              _footerLink(l10n.privacyPolicy,
-                  () => _openUrl(_privacyUrl)),
-              _footerDot(),
-              _footerLink(l10n.termsOfUse, () => _openUrl(_termsUrl)),
-            ],
-          ),
+          if (note != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              note,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.3,
+                color: Colors.white.withValues(alpha: 0.85),
+              ),
+            ),
+          ],
+          const SizedBox(height: 4),
+          _linksRow([
+            _footerLink(
+              identifier: 'paywall.restore',
+              label: l10n.restorePurchases,
+              loadingLabel: l10n.restoringPurchases,
+              loading: premium.isRestoring,
+              onTap: () => _restore(premium),
+            ),
+            _footerLink(
+              identifier: 'paywall.privacy',
+              label: l10n.privacyPolicy,
+              onTap: () => _openUrl(_privacyUrl),
+            ),
+            _footerLink(
+              identifier: 'paywall.terms',
+              label: l10n.termsOfUse,
+              onTap: () => _openUrl(_termsUrl),
+            ),
+          ]),
         ],
       ),
     );
   }
 
-  Widget _footerLink(String label, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 12,
-          color: Colors.white.withValues(alpha: 0.85),
-          fontWeight: FontWeight.w500,
+  /// Someone who already paid and came back to this screen is the right
+  /// person to ask for a review, so that is the only button. Managing the
+  /// plan sits in the links row, where restore is on the selling screen.
+  Widget _buildOwnedFooter(AppLocalizations l10n) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            identifier: 'paywall.rate',
+            label: l10n.rateApp,
+            button: true,
+            excludeSemantics: true,
+            child: GestureDetector(
+              onTap: _rateApp,
+              child: _primaryButton(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      CupertinoIcons.star_fill,
+                      size: 18,
+                      color: Color(0xFF1B9A43),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        l10n.rateApp,
+                        textAlign: TextAlign.center,
+                        style: _primaryButtonText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          _linksRow([
+            _footerLink(
+              identifier: 'paywall.manageSubscription',
+              label: l10n.manageSubscription,
+              onTap: _manageSubscription,
+            ),
+            _footerLink(
+              identifier: 'paywall.privacy',
+              label: l10n.privacyPolicy,
+              onTap: () => _openUrl(_privacyUrl),
+            ),
+            _footerLink(
+              identifier: 'paywall.terms',
+              label: l10n.termsOfUse,
+              onTap: () => _openUrl(_termsUrl),
+            ),
+          ]),
+        ],
+      ),
+    );
+  }
+
+  Widget _primaryButton({required Widget child}) {
+    return Container(
+      width: double.infinity,
+      constraints: const BoxConstraints(minHeight: 56),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      alignment: Alignment.center,
+      child: child,
+    );
+  }
+
+  static const TextStyle _primaryButtonText = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    color: Color(0xFF1B9A43),
+  );
+
+  /// Links separated by dots; wraps to a second line instead of truncating.
+  Widget _linksRow(List<Widget> links) {
+    final children = <Widget>[];
+    for (var i = 0; i < links.length; i++) {
+      if (i > 0) children.add(_footerDot());
+      children.add(links[i]);
+    }
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: children,
+    );
+  }
+
+  Widget _footerLink({
+    required String identifier,
+    required String label,
+    required VoidCallback onTap,
+    String? loadingLabel,
+    bool loading = false,
+  }) {
+    final style = TextStyle(
+      fontSize: 12,
+      color: Colors.white.withValues(alpha: 0.85),
+      fontWeight: FontWeight.w500,
+    );
+    return Semantics(
+      identifier: identifier,
+      label: loading ? (loadingLabel ?? label) : label,
+      button: true,
+      enabled: !loading,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: loading ? null : onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          child: Center(
+            widthFactor: 1,
+            child: loading
+                ? Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Keeps the link's width so the row doesn't jump.
+                      Opacity(opacity: 0, child: Text(label, style: style)),
+                      const CupertinoActivityIndicator(
+                        radius: 8,
+                        color: Colors.white,
+                      ),
+                    ],
+                  )
+                : Text(label, textAlign: TextAlign.center, style: style),
+          ),
         ),
       ),
     );
@@ -527,9 +841,13 @@ class _PaywallViewState extends State<PaywallView>
   Widget _footerDot() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Text('·',
-          style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.6), fontSize: 12)),
+      child: Text(
+        '·',
+        style: TextStyle(
+          color: Colors.white.withValues(alpha: 0.6),
+          fontSize: 12,
+        ),
+      ),
     );
   }
 
@@ -537,20 +855,26 @@ class _PaywallViewState extends State<PaywallView>
       'https://drive.google.com/file/d/147xkp4cekrxhrBYZnzV-J4PzCSqkix7t/view?usp=sharing';
   static const String _termsUrl =
       'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+  static const String _manageSubscriptionsUrl =
+      'https://apps.apple.com/account/subscriptions';
+  static const String _writeReviewUrl =
+      'https://apps.apple.com/app/id6758321287?action=write-review';
 }
 
 // MARK: - Plan card
 
 class _PlanCard extends StatelessWidget {
+  final String identifier;
   final String title;
   final String price;
   final String period;
   final String? badge;
-  final String subtitle;
+  final String? subtitle;
   final bool selected;
   final VoidCallback onTap;
 
   const _PlanCard({
+    required this.identifier,
     required this.title,
     required this.price,
     required this.period,
@@ -569,117 +893,122 @@ class _PlanCard extends StatelessWidget {
     const Color priceColor = Colors.white;
     final Color subtitleColor = Colors.white.withValues(alpha: 0.95);
     final Color periodColor = Colors.white.withValues(alpha: 0.85);
-    final Color checkColor =
-        selected ? Colors.white : Colors.white.withValues(alpha: 0.7);
-    final Color borderColor =
-        selected ? Colors.white : Colors.white.withValues(alpha: 0.35);
+    final Color checkColor = selected
+        ? Colors.white
+        : Colors.white.withValues(alpha: 0.7);
+    final Color borderColor = selected
+        ? Colors.white
+        : Colors.white.withValues(alpha: 0.35);
 
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedScale(
-        scale: selected ? 1.0 : 0.94,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutBack,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: borderColor,
-              width: selected ? 2 : 1,
-            ),
-            boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.12),
-                      blurRadius: 14,
-                      offset: const Offset(0, 5),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Row(
-          children: [
-            Icon(
-              selected
-                  ? CupertinoIcons.checkmark_circle_fill
-                  : CupertinoIcons.circle,
-              color: checkColor,
-              size: 24,
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: titleColor,
-                          letterSpacing: -0.3,
-                        ),
+    return Semantics(
+      identifier: identifier,
+      button: true,
+      selected: selected,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedScale(
+          scale: selected ? 1.0 : 0.94,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutBack,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: cardColor,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: borderColor, width: selected ? 2 : 1),
+              boxShadow: selected
+                  ? [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.12),
+                        blurRadius: 14,
+                        offset: const Offset(0, 5),
                       ),
-                      if (badge != null) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AppColors.secondary,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            badge!,
-                            style: const TextStyle(
-                              fontSize: 10,
+                    ]
+                  : null,
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  selected
+                      ? CupertinoIcons.checkmark_circle_fill
+                      : CupertinoIcons.circle,
+                  color: checkColor,
+                  size: 24,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: 17,
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: titleColor,
+                              letterSpacing: -0.3,
                             ),
+                          ),
+                          if (badge != null) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.secondary,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                badge!,
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle!,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: subtitleColor,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: subtitleColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  price,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: priceColor,
-                    letterSpacing: -0.4,
-                  ),
                 ),
-                Text(
-                  period,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: periodColor,
-                  ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      price,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: priceColor,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                    Text(
+                      period,
+                      style: TextStyle(fontSize: 12, color: periodColor),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
           ),
         ),
       ),

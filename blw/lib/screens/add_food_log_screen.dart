@@ -131,6 +131,8 @@ class _AddFoodLogScreenState extends State<AddFoodLogScreen> {
         return l10n.grains;
       case FoodCategory.dairy:
         return l10n.dairy;
+      case FoodCategory.other:
+        return l10n.otherFoods;
     }
   }
 
@@ -146,6 +148,8 @@ class _AddFoodLogScreenState extends State<AddFoodLogScreen> {
         return CupertinoIcons.circle_grid_3x3_fill;
       case FoodCategory.dairy:
         return CupertinoIcons.drop_fill;
+      case FoodCategory.other:
+        return CupertinoIcons.square_grid_2x2_fill;
     }
   }
 
@@ -161,6 +165,8 @@ class _AddFoodLogScreenState extends State<AddFoodLogScreen> {
         return const Color(0xFFC79100);
       case FoodCategory.dairy:
         return const Color(0xFF007AFF);
+      case FoodCategory.other:
+        return const Color(0xFF8E8E93);
     }
   }
 

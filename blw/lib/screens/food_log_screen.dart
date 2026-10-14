@@ -145,13 +145,31 @@ class FoodLogScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          l10n.foodDiary,
-                          style: const TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.4,
-                            color: AppColors.textPrimary,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                l10n.foodDiary,
+                                style: const TextStyle(
+                                  fontSize: 34,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 0.4,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                              // A subscriber sees the purchase every time the
+                              // app opens, not only inside the paywall.
+                              if (context.watch<PremiumProvider>().isPremium)
+                                PremiumActiveTag(
+                                  onTap: () => showPaywall(
+                                    context,
+                                    source: ScreenNames.diary,
+                                    mode: PaywallMode.owned,
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                         Row(
@@ -257,6 +275,7 @@ class FoodLogScreen extends StatelessWidget {
             .where((food) =>
                 !tried.contains(food.id) &&
                 !food.isAllergen &&
+                !food.isRestricted &&
                 food.minimumAge.index <= ageIndex)
             .toList();
         if (untried.isEmpty) return const SizedBox.shrink();

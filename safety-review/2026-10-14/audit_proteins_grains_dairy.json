@@ -1,0 +1,2547 @@
+{
+ "scope": "proteins+grains+dairy",
+ "audited_on": "2026-10-14",
+ "sources": [
+  {
+   "id": "aap_allergens",
+   "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/when-to-introduce-egg-peanut-butter-and-other-common-food-allergens-to-your-baby-food-allergy-prevention-tips.aspx"
+  },
+  {
+   "id": "niaid_peanut_2017",
+   "url": "https://www.niaid.nih.gov/sites/default/files/peanut-allergy-prevention-guidelines-parent-summary.pdf"
+  },
+  {
+   "id": "aap_choking",
+   "url": "https://healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+  },
+  {
+   "id": "cdc_choking",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+  },
+  {
+   "id": "cdc_foods_6_24",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-encourage.html"
+  },
+  {
+   "id": "aap_arsenic",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Reduce-Arsenic.aspx"
+  },
+  {
+   "id": "aap_cows_milk",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Why-Formula-Instead-of-Cows-Milk.aspx"
+  },
+  {
+   "id": "nhs_foods_to_avoid",
+   "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+  },
+  {
+   "id": "fda_epa_fish",
+   "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+  },
+  {
+   "id": "guia_ms_2019",
+   "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_crianca_brasileira_versao_resumida.pdf"
+  },
+  {
+   "id": "sbp_leite_vaca",
+   "url": "https://www.sbp.com.br/imprensa/detalhe/nid/leite-de-vaca-ou-formula-infantil/"
+  },
+  {
+   "id": "cacao_tubarao",
+   "url": "https://www.conjur.com.br/?p=897712"
+  },
+  {
+   "id": "anvisa_rdc26_2015_alergenicos",
+   "url": "https://antigo.anvisa.gov.br/documents/10181/2694583/RDC_26_2015_.pdf"
+  },
+  {
+   "id": "cdc_botulism",
+   "url": "https://www.cdc.gov/botulism/prevention/index.html"
+  },
+  {
+   "id": "ss_shrimp",
+   "url": "https://solidstarts.com/foods/shrimp/"
+  },
+  {
+   "id": "ss_cheese",
+   "url": "https://solidstarts.com/foods/cheese/"
+  },
+  {
+   "id": "ss_brazil_nut",
+   "url": "https://solidstarts.com/foods/brazil-nut/"
+  },
+  {
+   "id": "ss_chickpea",
+   "url": "https://solidstarts.com/foods/chickpea/"
+  },
+  {
+   "id": "ss_tuna",
+   "url": "https://solidstarts.com/foods/tuna/"
+  },
+  {
+   "id": "ss_egg",
+   "url": "https://solidstarts.com/foods/egg/"
+  },
+  {
+   "id": "ss_beans",
+   "url": "https://solidstarts.com/foods/black-beans/"
+  },
+  {
+   "id": "ss_steak",
+   "url": "https://solidstarts.com/foods/steak/"
+  },
+  {
+   "id": "ss_ground_beef",
+   "url": "https://solidstarts.com/foods/ground-beef/"
+  },
+  {
+   "id": "ss_chicken",
+   "url": "https://solidstarts.com/foods/chicken/"
+  },
+  {
+   "id": "ss_bread",
+   "url": "https://solidstarts.com/foods/bread/"
+  },
+  {
+   "id": "ss_rice",
+   "url": "https://solidstarts.com/foods/rice/"
+  },
+  {
+   "id": "ss_quinoa",
+   "url": "https://solidstarts.com/foods/quinoa/"
+  },
+  {
+   "id": "ss_hot_dog",
+   "url": "https://solidstarts.com/foods/hot-dog/"
+  },
+  {
+   "id": "ss_popcorn",
+   "url": "https://solidstarts.com/foods/popcorn/"
+  },
+  {
+   "id": "ss_honey",
+   "url": "https://solidstarts.com/foods/honey/"
+  },
+  {
+   "id": "ss_liver",
+   "url": "https://solidstarts.com/foods/chicken-liver/"
+  },
+  {
+   "id": "ss_peanut",
+   "url": "https://solidstarts.com/foods/peanut/"
+  },
+  {
+   "id": "ss_quail_egg",
+   "url": "https://solidstarts.com/foods/quail-egg/"
+  },
+  {
+   "id": "ss_pork",
+   "url": "https://solidstarts.com/foods/pork/"
+  },
+  {
+   "id": "ss_salmon",
+   "url": "https://solidstarts.com/foods/salmon/"
+  },
+  {
+   "id": "ss_couscous",
+   "url": "https://solidstarts.com/foods/couscous/"
+  },
+  {
+   "id": "ss_oatmeal",
+   "url": "https://solidstarts.com/foods/oatmeal/"
+  },
+  {
+   "id": "ss_yogurt",
+   "url": "https://solidstarts.com/foods/yogurt/"
+  },
+  {
+   "id": "ss_cottage_cheese",
+   "url": "https://solidstarts.com/foods/cottage-cheese/"
+  },
+  {
+   "id": "ss_kefir",
+   "url": "https://solidstarts.com/foods/kefir/"
+  },
+  {
+   "id": "ss_oat_milk",
+   "url": "https://solidstarts.com/foods/oat-milk/"
+  },
+  {
+   "id": "nih_ods_selenium",
+   "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/"
+  }
+ ],
+ "foods": [
+  {
+   "id": "frango",
+   "name_pt": "Frango",
+   "name_en": "Chicken",
+   "name_es": "Pollo",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e desfie ou corte em tiras. Coxa e sobrecoxa sao mais macias.",
+    "en": "Cook well and shred or cut into strips. Thigh is more tender.",
+    "es": "Cocina bien y desmenuza o corta en tiras. El muslo es mas tierno."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até ficar macio e sem partes rosadas. 6–9 meses: coxa grande sem pele e sem ossinhos soltos, ou desfiado fino misturado a algo úmido. 9+ meses: pedacinhos macios. Sem sal.",
+    "en": "Cook until tender with no pink inside. 6–9 months: a large drumstick with skin and loose bones removed, or finely shredded mixed into something moist. 9+ months: small soft pieces. No salt.",
+    "es": "Cocínalo hasta que esté tierno y sin partes rosadas. 6–9 meses: muslo grande sin piel ni huesecillos sueltos, o desmenuzado fino con algo húmedo. 9+ meses: trocitos blandos. Sin sal."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Retire pele, cartilagens e ossinhos soltos; carne seca e fibrosa é difícil de engolir.",
+    "en": "Remove skin, cartilage and loose bones; dry stringy meat is hard to swallow.",
+    "es": "Retira piel, cartílagos y huesecillos sueltos; la carne seca y fibrosa cuesta tragarla."
+   },
+   "reason": "Idade correta. Texto antigo sem acentos e sem forma por idade; tiras secas de peito são difíceis de engolir.",
+   "sources": [
+    "ss_chicken",
+    "cdc_choking",
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "carne_bovina",
+   "name_pt": "Carne Bovina",
+   "name_en": "Beef",
+   "name_es": "Carne de Res",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe ate ficar bem macia. Cortes como patinho e maminha sao bons. Desfie ou corte em tiras.",
+    "en": "Cook until very tender. Cuts like rump are good. Shred or cut into strips.",
+    "es": "Cocina hasta que este muy tierna. Cortes como cuadril son buenos. Desmenuza o corta en tiras."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até desmanchar (panela de pressão ou cozimento lento). 6–9 meses: tiras grandes, do tamanho de dois dedos, para chupar, ou desfiada/moída misturada ao purê. 9+ meses: pedacinhos macios. Sem sal.",
+    "en": "Cook until it falls apart (pressure cooker or slow-cook). 6–9 months: large strips about two fingers wide to suck on, or shredded/ground mixed into a mash. 9+ months: small soft pieces. No salt.",
+    "es": "Cocínala hasta que se deshaga (olla a presión o cocción lenta). 6–9 meses: tiras grandes, del ancho de dos dedos, para chupar, o deshebrada/molida en el puré. 9+ meses: trocitos blandos. Sin sal."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Cubos de carne duros são risco de engasgo; a carne deve desmanchar entre os dedos.",
+    "en": "Hard cubes of meat are a choking hazard; the meat should fall apart between your fingers.",
+    "es": "Los cubos de carne dura son riesgo de atragantamiento; debe deshacerse entre los dedos."
+   },
+   "reason": "Idade correta. Faltava a textura-alvo (desmanchar) e a forma por idade; sem acentos.",
+   "sources": [
+    "ss_steak",
+    "cdc_choking",
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "gema_ovo",
+   "name_pt": "Gema de Ovo",
+   "name_en": "Egg Yolk",
+   "name_es": "Yema de Huevo",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem (gema dura) e ofereca amassada ou em pedacos.",
+    "en": "Cook well (hard yolk) and offer mashed or in pieces.",
+    "es": "Cocina bien (yema dura) y ofrece aplastada o en pedazos."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Ovo e um dos principais alergenicos. Introduza em pequenas quantidades e observe por 3 dias.",
+    "en": "Egg is one of the main allergens. Introduce in small amounts and observe for 3 days.",
+    "es": "El huevo es uno de los principales alergenicos. Introduce en pequenas cantidades y observa durante 3 dias."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Hoje se recomenda oferecer o ovo inteiro (gema e clara) bem cozido desde os 6 meses. Gema firme amassada com leite materno, ou omelete bem passada em tiras. Nunca mole, mal passada ou crua.",
+    "en": "Current guidance is to offer the whole egg (yolk and white), fully cooked, from 6 months. Firm yolk mashed with breast milk, or a well-cooked omelet in strips. Never runny, undercooked or raw.",
+    "es": "Hoy se recomienda ofrecer el huevo entero (yema y clara) bien cocido desde los 6 meses. Yema firme aplastada con leche materna, o tortilla bien hecha en tiras. Nunca blanda, poco hecha ni cruda."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém ovo, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains egg, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene huevo, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Ovo sempre bem cozido, com gema e clara firmes (risco de salmonela).",
+    "en": "Always fully cook eggs until yolk and white are firm (salmonella risk).",
+    "es": "Huevo siempre bien cocido, con yema y clara firmes (riesgo de salmonela)."
+   },
+   "reason": "A ideia de 'gema primeiro, clara depois' é antiga: AAP/NIAID recomendam ovo cedo e não há benefício em adiar a clara. Allergen info: '3 dias' sem orientação de eczema/médico.",
+   "sources": [
+    "aap_allergens",
+    "nhs_foods_to_avoid",
+    "ss_egg"
+   ]
+  },
+  {
+   "id": "peixe",
+   "name_pt": "Peixe",
+   "name_en": "Fish",
+   "name_es": "Pescado",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Prefira peixes de agua doce ou sardinha. Cozinhe bem e remova todas as espinhas.",
+    "en": "Prefer freshwater fish or sardines. Cook well and remove all bones.",
+    "es": "Prefiere pescados de agua dulce o sardinas. Cocina bien y retira todas las espinas."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Peixe pode causar alergia. Comece com peixes menos alergenicos como tilapia.",
+    "en": "Fish can cause allergies. Start with less allergenic fish like tilapia.",
+    "es": "El pescado puede causar alergia. Comienza con pescados menos alergenicos como tilapia."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Escolha peixes com pouco mercúrio: tilápia, salmão, sardinha, pescada, merluza, truta. Cozinhe bem, desfie em lascas e confira as espinhas. Nunca cação (é tubarão), espadarte, marlim ou cavala-rei.",
+    "en": "Choose low-mercury fish: tilapia, salmon, sardines, hake, cod, trout. Cook well, flake and check for bones. Never shark, swordfish, marlin, king mackerel or bigeye tuna.",
+    "es": "Elige pescados con poco mercurio: tilapia, salmón, sardina, merluza, bacalao fresco, trucha. Cocínalo bien, desmenuza y revisa las espinas. Nunca tiburón (cazón), pez espada, marlín ni caballa real."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém peixe, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains fish, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene pescado, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Cação é carne de tubarão: tem muito mercúrio e não deve ser dado a crianças.",
+    "en": "Shark, swordfish and marlin are high in mercury and should never be given to children.",
+    "es": "El cazón es tiburón: tiene mucho mercurio y no debe darse a niños."
+   },
+   "reason": "'Prefira peixes de água doce' não protege de mercúrio, e 'tilápia é menos alergênica' não tem base. Faltava a lista de peixes proibidos (tubarão/cação, espadarte, marlim).",
+   "sources": [
+    "fda_epa_fish",
+    "nhs_foods_to_avoid",
+    "cacao_tubarao"
+   ]
+  },
+  {
+   "id": "feijao",
+   "name_pt": "Feijao",
+   "name_en": "Beans",
+   "name_es": "Frijoles",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e amasse levemente. Pode oferecer o caldo tambem.",
+    "en": "Cook well and mash lightly. Can offer the broth too.",
+    "es": "Cocina bien y aplasta ligeramente. Puede ofrecer el caldo tambien."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe bem e ofereça os grãos amassados, não só o caldo (o caldo tem pouco nutriente). 9+ meses: grãos macios achatados um a um com o garfo. Tempere com cebola, alho e ervas, sem sal.",
+    "en": "Cook well and serve the mashed beans, not just the broth (the broth has few nutrients). 9+ months: soft beans flattened one by one with a fork. Season with onion, garlic and herbs, no salt.",
+    "es": "Cocínalos bien y ofrece los granos aplastados, no solo el caldo (tiene pocos nutrientes). 9+ meses: granos blandos aplastados uno a uno con el tenedor. Condimenta con cebolla, ajo y hierbas, sin sal."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "'Pode oferecer o caldo' contraria o Guia Alimentar 2019 (oferecer o grão, não só o caldo). Faltava achatar o grão inteiro; sem acentos.",
+   "sources": [
+    "guia_ms_2019",
+    "ss_beans"
+   ]
+  },
+  {
+   "id": "lentilha",
+   "name_pt": "Lentilha",
+   "name_en": "Lentils",
+   "name_es": "Lentejas",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe ate ficar bem macia. Rica em ferro.",
+    "en": "Cook until very soft. Rich in iron.",
+    "es": "Cocina hasta que este muy suave. Rica en hierro."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até desmanchar e ofereça amassada, em purê grosso ou em bolinhos macios. Rica em ferro: sirva com uma fruta rica em vitamina C para melhorar a absorção.",
+    "en": "Cook until it falls apart and serve mashed, as a thick purée or in soft patties. Rich in iron: serve with a vitamin C-rich fruit to boost absorption.",
+    "es": "Cocínalas hasta que se deshagan y ofrécelas aplastadas, en puré espeso o en tortitas blandas. Ricas en hierro: sírvelas con una fruta rica en vitamina C para mejorar la absorción."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Idade e conteúdo corretos; texto sem acentos e sem forma de servir.",
+   "sources": [
+    "guia_ms_2019",
+    "ss_beans"
+   ]
+  },
+  {
+   "id": "grao_de_bico",
+   "name_pt": "Grao de Bico",
+   "name_en": "Chickpea",
+   "name_es": "Garbanzo",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe muito bem e amasse (homus) ou ofereca inteiro supervisionado.",
+    "en": "Cook very well and mash (hummus) or offer whole supervised.",
+    "es": "Cocina muy bien y aplasta (hummus) u ofrece entero supervisado."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Até 9 meses: amassado ou como homus sem sal. 9–12 meses: bem cozido e achatado um a um com o garfo. Inteiro só depois de 1 ano, quando já mastiga bem, e com supervisão.",
+    "en": "Up to 9 months: mashed or as unsalted hummus. 9–12 months: well cooked and flattened one by one with a fork. Whole only after 1 year, once chewing well, and supervised.",
+    "es": "Hasta los 9 meses: aplastado o como hummus sin sal. 9–12 meses: bien cocido y aplastado uno a uno con el tenedor. Entero solo después del año, cuando ya mastica bien y con supervisión."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Grão de bico inteiro é pequeno, redondo e firme: risco de engasgo para bebês.",
+    "en": "Whole chickpeas are small, round and firm: a choking hazard for babies.",
+    "es": "El garbanzo entero es pequeño, redondo y firme: riesgo de atragantamiento."
+   },
+   "reason": "Texto atual sugere 'oferecer inteiro supervisionado' aos 6 meses — grão inteiro e redondo é risco de engasgo.",
+   "sources": [
+    "ss_chickpea",
+    "aap_choking",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "ovo_inteiro",
+   "name_pt": "Ovo Inteiro",
+   "name_en": "Whole Egg",
+   "name_es": "Huevo Entero",
+   "category": "proteins",
+   "current_min_age": "nineMonths",
+   "current_prep": {
+    "pt": "Apos introduzir a gema sem reacoes, pode oferecer o ovo inteiro bem cozido.",
+    "en": "After introducing yolk without reactions, can offer whole well-cooked egg.",
+    "es": "Despues de introducir la yema sin reacciones, puede ofrecer el huevo entero bien cocido."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "A clara do ovo e mais alergenica que a gema.",
+    "en": "Egg white is more allergenic than yolk.",
+    "es": "La clara del huevo es mas alergenica que la yema."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Pode entrar aos 6 meses, sempre bem cozido: omelete bem passada em tiras ou ovo cozido duro em quartos ou amassado. Gema e clara firmes, nunca moles. Depois de tolerado, ofereça algumas vezes por semana.",
+    "en": "Can start at 6 months, always fully cooked: a well-cooked omelet in strips, or hard-boiled egg in quarters or mashed. Yolk and white firm, never runny. Once tolerated, offer a few times a week.",
+    "es": "Puede empezar a los 6 meses, siempre bien cocido: tortilla bien hecha en tiras o huevo duro en cuartos o aplastado. Yema y clara firmes, nunca blandas. Una vez tolerado, ofrécelo varias veces por semana."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém ovo, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains egg, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene huevo, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Nunca ovo cru ou mole (salmonela); atenção a massas e cremes com ovo cru.",
+    "en": "Never raw or runny egg (salmonella); watch for raw egg in batters and creams.",
+    "es": "Nunca huevo crudo o poco hecho (salmonela); cuidado con masas y cremas con huevo crudo."
+   },
+   "reason": "Idade 9 meses está desatualizada: AAP/NIAID e NHS recomendam ovo (inteiro, bem cozido) a partir de ~6 meses; adiar não previne e pode aumentar o risco de alergia.",
+   "sources": [
+    "aap_allergens",
+    "niaid_peanut_2017",
+    "nhs_foods_to_avoid",
+    "ss_egg"
+   ]
+  },
+  {
+   "id": "camarao",
+   "name_pt": "Camarao",
+   "name_en": "Shrimp",
+   "name_es": "Camaron",
+   "category": "proteins",
+   "current_min_age": "afterOneYear",
+   "current_prep": {
+    "pt": "Cozinhe bem e corte em pedacos pequenos. Introduza com cautela.",
+    "en": "Cook well and cut into small pieces. Introduce with caution.",
+    "es": "Cocina bien y corta en pedazos pequenos. Introduce con precaucion."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Frutos do mar sao altamente alergenicos. Introduza apos 1 ano com supervisao.",
+    "en": "Shellfish are highly allergenic. Introduce after 1 year with supervision.",
+    "es": "Los mariscos son altamente alergenicos. Introduce despues de 1 ano con supervision."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre bem cozido, nunca cru. 6–9 meses: picado bem fino e misturado a algo macio, ou em bolinho. 9+ meses: pedacinhos cortados no comprimento. Nunca em rodelas nem inteiro.",
+    "en": "Always fully cooked, never raw. 6–9 months: finely chopped and mixed into something soft, or in a patty. 9+ months: small pieces cut lengthwise. Never in rounds or whole.",
+    "es": "Siempre bien cocido, nunca crudo. 6–9 meses: picado muy fino y mezclado con algo blando, o en tortita. 9+ meses: trocitos cortados a lo largo. Nunca en rodajas ni entero."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém crustáceo (frutos do mar), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains shellfish (crustacean), a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene marisco (crustáceo), un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Textura borrachuda e formato redondo: camarão inteiro ou em rodelas é alto risco de engasgo.",
+    "en": "Rubbery and round: whole shrimp or shrimp rounds are a high choking risk.",
+    "es": "Textura gomosa y forma redonda: el camarón entero o en rodajas es alto riesgo de atragantamiento."
+   },
+   "reason": "'Após 1 ano' é desatualizado: AAP e Solid Starts — frutos do mar podem entrar ~6 meses; adiar alergênicos não previne alergia. O risco real é engasgo (forma), não a idade.",
+   "sources": [
+    "aap_allergens",
+    "ss_shrimp",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "carne_suina",
+   "name_pt": "Carne Suína",
+   "name_en": "Pork",
+   "name_es": "Cerdo",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até desfiar (lombo ou pernil) e ofereça em tiras grandes e macias. Rica em ferro e zinco.",
+    "en": "Slow-cook until shreddable (loin or shoulder) and serve in large soft strips. Rich in iron and zinc.",
+    "es": "Cocina hasta que se deshebre (lomo o paleta) y sirve en tiras grandes y blandas. Rica en hierro y zinc."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até desfiar, sem partes rosadas (lombo ou pernil), e ofereça em tiras grandes e macias ou desfiada. Rica em ferro e zinco. Evite presunto, bacon, linguiça e outros embutidos.",
+    "en": "Cook until shreddable with no pink inside (loin or shoulder) and serve in large soft strips or shredded. Rich in iron and zinc. Avoid ham, bacon, sausages and other processed meats.",
+    "es": "Cocínalo hasta que se deshebre y sin partes rosadas (lomo o paleta), en tiras grandes y blandas o deshebrado. Rico en hierro y zinc. Evita jamón, bacon, salchichas y otros embutidos."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Correto; faltava cozimento completo e o alerta sobre embutidos (sal e nitritos).",
+   "sources": [
+    "ss_pork",
+    "nhs_foods_to_avoid",
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "peru",
+   "name_pt": "Peru",
+   "name_en": "Turkey",
+   "name_es": "Pavo",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça desfiado ou em tiras macias da coxa, que é mais suculenta. Evite embutidos como peito de peru.",
+    "en": "Serve shredded or in soft strips from the thigh, which is juicier. Avoid deli turkey products.",
+    "es": "Sirve deshebrado o en tiras blandas del muslo, que es más jugoso. Evita el fiambre de pavo."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Ofereça desfiado ou em tiras macias da coxa, que é mais suculenta. Evite embutidos como peito de peru.",
+    "en": "Serve shredded or in soft strips from the thigh, which is juicier. Avoid deli turkey products.",
+    "es": "Sirve deshebrado o en tiras blandas del muslo, que es más jugoso. Evita el fiambre de pavo."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Correto: carne macia da coxa e evitar embutidos.",
+   "sources": [
+    "ss_chicken",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "cordeiro",
+   "name_pt": "Cordeiro",
+   "name_en": "Lamb",
+   "name_es": "Cordero",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe lentamente até ficar bem macio, em tiras ou desfiado. Uma das carnes mais ricas em ferro.",
+    "en": "Slow-cook until very tender, in strips or shredded. One of the most iron-rich meats.",
+    "es": "Cocínalo lento hasta que esté muy tierno, en tiras o deshebrado. Una de las carnes más ricas en hierro."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe lentamente até ficar bem macio, em tiras ou desfiado. Uma das carnes mais ricas em ferro.",
+    "en": "Slow-cook until very tender, in strips or shredded. One of the most iron-rich meats.",
+    "es": "Cocínalo lento hasta que esté muy tierno, en tiras o deshebrado. Una de las carnes más ricas en hierro."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Correto: cozimento lento até macio, em tiras ou desfiado.",
+   "sources": [
+    "ss_steak"
+   ]
+  },
+  {
+   "id": "figado",
+   "name_pt": "Fígado",
+   "name_en": "Liver",
+   "name_es": "Hígado",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Extremamente rico em ferro. Ofereça em pequenas quantidades, 1x por semana, bem cozido e amassado.",
+    "en": "Extremely iron-rich. Offer small amounts once a week, well cooked and mashed.",
+    "es": "Riquísimo en hierro. Ofrécelo en pequeñas cantidades, 1 vez por semana, bien cocido y aplastado."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Extremamente rico em ferro. Ofereça em pequenas quantidades, 1x por semana, bem cozido e amassado.",
+    "en": "Extremely iron-rich. Offer small amounts once a week, well cooked and mashed.",
+    "es": "Riquísimo en hierro. Ofrécelo en pequeñas cantidades, 1 vez por semana, bien cocido y aplastado."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Correto: Solid Starts — 1–2 colheres de sopa 1x por semana pelo excesso de vitamina A.",
+   "sources": [
+    "ss_liver"
+   ]
+  },
+  {
+   "id": "tilapia",
+   "name_pt": "Tilápia",
+   "name_en": "Tilapia",
+   "name_es": "Tilapia",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Peixe branco suave, ideal para começar. Cozinhe bem, desfie e confira espinha por espinha.",
+    "en": "Mild white fish, ideal to start. Cook well, flake and double-check for bones.",
+    "es": "Pescado blanco suave, ideal para empezar. Cocínalo bien, desmenuza y revisa bien las espinas."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Peixe é alergênico comum. Introduza cedo e sozinho, observando por 2 horas.",
+    "en": "Fish is a common allergen. Introduce early and on its own, watching for 2 hours.",
+    "es": "El pescado es un alérgeno común. Introdúcelo pronto y solo, observando 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Peixe branco suave, ideal para começar. Cozinhe bem, desfie e confira espinha por espinha.",
+    "en": "Mild white fish, ideal to start. Cook well, flake and double-check for bones.",
+    "es": "Pescado blanco suave, ideal para empezar. Cocínalo bien, desmenuza y revisa bien las espinas."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém peixe, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains fish, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene pescado, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Preparo correto; allergen info sem a orientação de eczema/alergia prévia.",
+   "sources": [
+    "fda_epa_fish",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "salmao",
+   "name_pt": "Salmão",
+   "name_en": "Salmon",
+   "name_es": "Salmón",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Rico em ômega-3 para o cérebro. Asse ou cozinhe, desfie em lascas grandes e remova todas as espinhas.",
+    "en": "Rich in brain-building omega-3. Bake or poach, flake into large pieces and remove all bones.",
+    "es": "Rico en omega-3 para el cerebro. Al horno o pochado, en lascas grandes y sin ninguna espina."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Peixe é alergênico comum. Introduza cedo e sozinho, observando por 2 horas.",
+    "en": "Fish is a common allergen. Introduce early and on its own, watching for 2 hours.",
+    "es": "El pescado es un alérgeno común. Introdúcelo pronto y solo, observando 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Rico em ômega-3 para o cérebro. Asse ou cozinhe, desfie em lascas grandes e remova todas as espinhas.",
+    "en": "Rich in brain-building omega-3. Bake or poach, flake into large pieces and remove all bones.",
+    "es": "Rico en omega-3 para el cerebro. Al horno o pochado, en lascas grandes y sin ninguna espina."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém peixe, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains fish, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene pescado, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Nunca salmão cru (sushi) ou defumado: risco de listeria e muito sal.",
+    "en": "Never raw (sushi) or smoked salmon: listeria risk and very salty.",
+    "es": "Nunca salmón crudo (sushi) ni ahumado: riesgo de listeria y mucha sal."
+   },
+   "reason": "Preparo correto (salmão é 'best choice' da FDA); allergen info incompleta; faltava o alerta de cru/defumado.",
+   "sources": [
+    "fda_epa_fish",
+    "ss_salmon",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "sardinha",
+   "name_pt": "Sardinha",
+   "name_en": "Sardine",
+   "name_es": "Sardina",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Fresca ou em lata (em água, sem sal), amassada com as espinhas macias removidas. Cheia de ômega-3 e cálcio.",
+    "en": "Fresh or canned (in water, no salt), mashed with soft bones removed. Packed with omega-3 and calcium.",
+    "es": "Fresca o en lata (en agua, sin sal), aplastada y sin espinas. Llena de omega-3 y calcio."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Peixe é alergênico comum. Introduza cedo e sozinho, observando por 2 horas.",
+    "en": "Fish is a common allergen. Introduce early and on its own, watching for 2 hours.",
+    "es": "El pescado es un alérgeno común. Introdúcelo pronto y solo, observando 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Fresca ou em lata (em água, sem sal), amassada com as espinhas macias removidas. Cheia de ômega-3 e cálcio.",
+    "en": "Fresh or canned (in water, no salt), mashed with soft bones removed. Packed with omega-3 and calcium.",
+    "es": "Fresca o en lata (en agua, sin sal), aplastada y sin espinas. Llena de omega-3 y calcio."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém peixe, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains fish, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene pescado, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Preparo correto (baixo mercúrio); allergen info incompleta.",
+   "sources": [
+    "fda_epa_fish",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "atum",
+   "name_pt": "Atum",
+   "name_en": "Tuna",
+   "name_es": "Atún",
+   "category": "proteins",
+   "current_min_age": "nineMonths",
+   "current_prep": {
+    "pt": "Prefira atum claro em lata (em água, sem sal), no máximo 1x por semana por causa do mercúrio.",
+    "en": "Choose canned light tuna (in water, no salt), at most once a week due to mercury.",
+    "es": "Prefiere atún claro en lata (en agua, sin sal), máximo 1 vez por semana por el mercurio."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Peixe é alergênico comum. Introduza cedo e sozinho, observando por 2 horas.",
+    "en": "Fish is a common allergen. Introduce early and on its own, watching for 2 hours.",
+    "es": "El pescado es un alérgeno común. Introdúcelo pronto y solo, observando 2 horas."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Use atum light/claro em lata (bonito), em água e sem sal, desfiado e misturado a purê ou papa. No máximo 1–2 vezes por semana. Evite atum branco (albacora), bigeye e bifes de atum.",
+    "en": "Use canned light (skipjack) tuna in water, no salt added, flaked and mixed into a mash or porridge. At most 1–2 times a week. Avoid albacore (white), bigeye and tuna steaks.",
+    "es": "Usa atún claro en lata (listado), al natural y sin sal, desmenuzado y mezclado con puré o papilla. Máximo 1–2 veces por semana. Evita el atún blanco (albacora), el patudo y los filetes de atún."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém peixe, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains fish, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene pescado, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Atum branco, bigeye e bifes de atum têm mais mercúrio: prefira o light em lata.",
+    "en": "Albacore, bigeye and tuna steaks are higher in mercury: choose canned light tuna.",
+    "es": "El atún blanco, el patudo y los filetes de atún tienen más mercurio: elige el claro en lata."
+   },
+   "reason": "Idade 9 meses sem base: FDA lista atum light em lata como 'best choice' e Solid Starts libera aos 6 meses. Faltava distinguir albacora/bigeye.",
+   "sources": [
+    "fda_epa_fish",
+    "ss_tuna"
+   ]
+  },
+  {
+   "id": "tofu",
+   "name_pt": "Tofu",
+   "name_en": "Tofu",
+   "name_es": "Tofu",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça o firme em palitos grossos, puro ou levemente grelhado. Fonte de proteína e cálcio.",
+    "en": "Serve firm tofu in thick sticks, plain or lightly pan-seared. Good source of protein and calcium.",
+    "es": "Ofrece el firme en bastones gruesos, solo o ligeramente dorado. Fuente de proteína y calcio."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Soja é alergênico. Introduza sozinha e observe por 2 horas.",
+    "en": "Soy is an allergen. Introduce on its own and watch for 2 hours.",
+    "es": "La soja es un alérgeno. Introdúcela sola y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Ofereça o firme em palitos grossos, puro ou levemente grelhado. Fonte de proteína e cálcio.",
+    "en": "Serve firm tofu in thick sticks, plain or lightly pan-seared. Good source of protein and calcium.",
+    "es": "Ofrece el firme en bastones gruesos, solo o ligeramente dorado. Fuente de proteína y calcio."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém soja, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains soy, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene soja, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "edamame",
+   "name_pt": "Edamame",
+   "name_en": "Edamame",
+   "name_es": "Edamame",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e amasse cada grão antes de oferecer, ou sirva como pasta. Grãos inteiros são risco de engasgo.",
+    "en": "Cook well and flatten each bean before serving, or offer as a mash. Whole beans are a choking hazard.",
+    "es": "Cocínalo bien y aplasta cada grano antes de ofrecerlo, o sirve como pasta. Enteros son riesgo de atragantamiento."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Soja é alergênico. Introduza sozinha e observe por 2 horas.",
+    "en": "Soy is an allergen. Introduce on its own and watch for 2 hours.",
+    "es": "La soja es un alérgeno. Introdúcela sola y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe bem e amasse cada grão antes de oferecer, ou sirva como pasta. Grãos inteiros são risco de engasgo.",
+    "en": "Cook well and flatten each bean before serving, or offer as a mash. Whole beans are a choking hazard.",
+    "es": "Cocínalo bien y aplasta cada grano antes de ofrecerlo, o sirve como pasta. Enteros son riesgo de atragantamiento."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém soja, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains soy, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene soja, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Preparo correto (grão achatado); allergen info incompleta.",
+   "sources": [
+    "aap_allergens",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "amendoim",
+   "name_pt": "Amendoim",
+   "name_en": "Peanut",
+   "name_es": "Cacahuete",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Só como pasta 100% amendoim, em camada fina ou diluída em papa. Nunca inteiro ou em pedaços antes dos 4 anos.",
+    "en": "Only as 100% peanut butter, thinly spread or thinned into porridge. Never whole or in pieces before age 4.",
+    "es": "Solo como crema 100% cacahuete, en capa fina o diluida en papilla. Nunca entero ni en trozos antes de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Alergênico principal. Introduzir CEDO e com frequência reduz o risco de alergia. Comece com 1/4 de colher de chá.",
+    "en": "Top allergen. EARLY and frequent introduction reduces allergy risk. Start with 1/4 teaspoon.",
+    "es": "Alérgeno principal. Introducirlo PRONTO y con frecuencia reduce el riesgo de alergia. Empieza con 1/4 de cucharadita."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só como pasta 100% amendoim, em camada fina ou diluída em papa. Nunca inteiro ou em pedaços antes dos 4 anos.",
+    "en": "Only as 100% peanut butter, thinly spread or thinned into porridge. Never whole or in pieces before age 4.",
+    "es": "Solo como crema 100% cacahuete, en capa fina o diluida en papilla. Nunca entero ni en trozos antes de los 4 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Alergênico principal. Introduzir cedo (por volta dos 6 meses) e manter 2–3x por semana reduz o risco de alergia. Comece com 1/4 de colher de chá de pasta diluída e observe por 2 horas. Eczema grave ou alergia a ovo: fale com o pediatra ANTES — pode precisar de teste e introdução já aos 4–6 meses.",
+    "en": "Top allergen. Introducing it early (around 6 months) and keeping it 2–3 times a week lowers allergy risk. Start with 1/4 teaspoon of thinned peanut butter and watch for 2 hours. Severe eczema or egg allergy: talk to your pediatrician FIRST — testing and introduction at 4–6 months may be advised.",
+    "es": "Alérgeno principal. Introducirlo pronto (hacia los 6 meses) y mantenerlo 2–3 veces por semana reduce el riesgo de alergia. Empieza con 1/4 de cucharadita de crema diluida y observa 2 horas. Eczema grave o alergia al huevo: habla con el pediatra ANTES — puede indicar pruebas e introducción a los 4–6 meses."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Castanha inteira ou em pedaços e bolotas de pasta são risco de engasgo: só pasta fina ou farinha.",
+    "en": "Whole nuts, nut pieces and globs of nut butter are choking hazards: thin spread or ground only.",
+    "es": "Frutos secos enteros, trozos y pegotes de crema son riesgo de atragantamiento: solo capa fina o molidos."
+   },
+   "reason": "Preparo correto (só pasta fina/diluída). Allergen info boa mas sem o caminho NIAID para bebê de alto risco (eczema grave/alergia a ovo) nem manutenção semanal.",
+   "sources": [
+    "niaid_peanut_2017",
+    "aap_allergens",
+    "ss_peanut",
+    "aap_choking"
+   ]
+  },
+  {
+   "id": "castanha_caju",
+   "name_pt": "Castanha de Caju",
+   "name_en": "Cashew",
+   "name_es": "Anacardo",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Só como pasta fina diluída ou farinha polvilhada na comida. Castanha inteira é proibida antes dos 4 anos.",
+    "en": "Only as thinned nut butter or ground meal sprinkled on food. Whole cashews are off-limits before age 4.",
+    "es": "Solo como crema diluida o harina espolvoreada. El anacardo entero está prohibido antes de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Oleaginosas são alergênicas. Introduza uma de cada vez, em dias separados.",
+    "en": "Tree nuts are allergens. Introduce one at a time, on separate days.",
+    "es": "Los frutos secos son alérgenos. Introduce uno a la vez, en días separados."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só como pasta fina diluída ou farinha polvilhada na comida. Castanha inteira é proibida antes dos 4 anos.",
+    "en": "Only as thinned nut butter or ground meal sprinkled on food. Whole cashews are off-limits before age 4.",
+    "es": "Solo como crema diluida o harina espolvoreada. El anacardo entero está prohibido antes de los 4 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém oleaginosa (castanha), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Introduza cada castanha separadamente.",
+    "en": "Contains tree nut, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Introduce each type of nut separately.",
+    "es": "Contiene fruto seco, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Introduce cada fruto seco por separado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Castanha inteira ou em pedaços e bolotas de pasta são risco de engasgo: só pasta fina ou farinha.",
+    "en": "Whole nuts, nut pieces and globs of nut butter are choking hazards: thin spread or ground only.",
+    "es": "Frutos secos enteros, trozos y pegotes de crema son riesgo de atragantamiento: solo capa fina o molidos."
+   },
+   "reason": "Preparo correto; allergen info sem orientação de eczema/médico.",
+   "sources": [
+    "aap_allergens",
+    "aap_choking",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "amendoa",
+   "name_pt": "Amêndoa",
+   "name_en": "Almond",
+   "name_es": "Almendra",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Como pasta fina diluída ou farinha de amêndoas em receitas. Nunca inteira ou em lascas antes dos 4 anos.",
+    "en": "As thinned almond butter or almond flour in recipes. Never whole or slivered before age 4.",
+    "es": "Como crema diluida o harina de almendra en recetas. Nunca entera ni en láminas antes de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Oleaginosas são alergênicas. Introduza uma de cada vez, em dias separados.",
+    "en": "Tree nuts are allergens. Introduce one at a time, on separate days.",
+    "es": "Los frutos secos son alérgenos. Introduce uno a la vez, en días separados."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Como pasta fina diluída ou farinha de amêndoas em receitas. Nunca inteira ou em lascas antes dos 4 anos.",
+    "en": "As thinned almond butter or almond flour in recipes. Never whole or slivered before age 4.",
+    "es": "Como crema diluida o harina de almendra en recetas. Nunca entera ni en láminas antes de los 4 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém oleaginosa (castanha), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Introduza cada castanha separadamente.",
+    "en": "Contains tree nut, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Introduce each type of nut separately.",
+    "es": "Contiene fruto seco, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Introduce cada fruto seco por separado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Castanha inteira ou em pedaços e bolotas de pasta são risco de engasgo: só pasta fina ou farinha.",
+    "en": "Whole nuts, nut pieces and globs of nut butter are choking hazards: thin spread or ground only.",
+    "es": "Frutos secos enteros, trozos y pegotes de crema son riesgo de atragantamiento: solo capa fina o molidos."
+   },
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "aap_allergens",
+    "aap_choking",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "nozes",
+   "name_pt": "Nozes",
+   "name_en": "Walnut",
+   "name_es": "Nuez",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Como pasta fina ou trituradas até virar farinha, misturadas na comida. Inteiras só depois dos 4 anos.",
+    "en": "As thin nut butter or ground into meal and mixed into food. Whole only after age 4.",
+    "es": "Como crema fina o molidas como harina, mezcladas en la comida. Enteras solo después de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Oleaginosas são alergênicas. Introduza uma de cada vez, em dias separados.",
+    "en": "Tree nuts are allergens. Introduce one at a time, on separate days.",
+    "es": "Los frutos secos son alérgenos. Introduce uno a la vez, en días separados."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Como pasta fina ou trituradas até virar farinha, misturadas na comida. Inteiras só depois dos 4 anos.",
+    "en": "As thin nut butter or ground into meal and mixed into food. Whole only after age 4.",
+    "es": "Como crema fina o molidas como harina, mezcladas en la comida. Enteras solo después de los 4 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém oleaginosa (castanha), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Introduza cada castanha separadamente.",
+    "en": "Contains tree nut, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Introduce each type of nut separately.",
+    "es": "Contiene fruto seco, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Introduce cada fruto seco por separado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Castanha inteira ou em pedaços e bolotas de pasta são risco de engasgo: só pasta fina ou farinha.",
+    "en": "Whole nuts, nut pieces and globs of nut butter are choking hazards: thin spread or ground only.",
+    "es": "Frutos secos enteros, trozos y pegotes de crema son riesgo de atragantamiento: solo capa fina o molidos."
+   },
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "aap_allergens",
+    "aap_choking",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "gergelim",
+   "name_pt": "Gergelim (Tahine)",
+   "name_en": "Sesame (Tahini)",
+   "name_es": "Sésamo (Tahini)",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça como tahine em camada fina no pão ou diluído em papas e purês.",
+    "en": "Serve as tahini thinly spread on bread or thinned into porridge and mashes.",
+    "es": "Ofrécelo como tahini en capa fina sobre pan o diluido en papillas y purés."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Gergelim é alergênico crescente. Introduza cedo, sozinho, e observe por 2 horas.",
+    "en": "Sesame is a growing allergen. Introduce early, on its own, and watch for 2 hours.",
+    "es": "El sésamo es un alérgeno en aumento. Introdúcelo pronto, solo, y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Ofereça como tahine em camada fina no pão ou diluído em papas e purês.",
+    "en": "Serve as tahini thinly spread on bread or thinned into porridge and mashes.",
+    "es": "Ofrécelo como tahini en capa fina sobre pan o diluido en papillas y purés."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém gergelim, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains sesame, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene sésamo, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto (tahine em camada fina); allergen info incompleta.",
+   "sources": [
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "ovo_codorna",
+   "name_pt": "Ovo de Codorna",
+   "name_en": "Quail Egg",
+   "name_es": "Huevo de Codorniz",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e corte em quartos. Nunca inteiro — o formato redondo é risco de engasgo.",
+    "en": "Cook thoroughly and quarter. Never whole — the round shape is a choking hazard.",
+    "es": "Cocínalo bien y corta en cuartos. Nunca entero: la forma redonda es riesgo de atragantamiento."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Ovo é um dos principais alergênicos. Introduza em pequenas quantidades e observe por 3 dias.",
+    "en": "Egg is a top allergen. Introduce in small amounts and watch for 3 days.",
+    "es": "El huevo es un alérgeno principal. Introdúcelo en pequeñas cantidades y observa 3 días."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe bem e corte em quartos. Nunca inteiro — o formato redondo é risco de engasgo.",
+    "en": "Cook thoroughly and quarter. Never whole — the round shape is a choking hazard.",
+    "es": "Cocínalo bien y corta en cuartos. Nunca entero: la forma redonda es riesgo de atragantamiento."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém ovo, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains egg, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene huevo, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Preparo correto (bem cozido, em quartos); allergen info usa a regra antiga de '3 dias' sem orientação médica.",
+   "sources": [
+    "ss_quail_egg",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "carne_moida",
+   "name_pt": "Carne Moída",
+   "name_en": "Ground Beef",
+   "name_es": "Carne Molida",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Faça almôndegas macias e alongadas, bem cozidas, ou solta e úmida misturada a purês. Rica em ferro.",
+    "en": "Shape into soft oblong meatballs, fully cooked, or serve loose and moist mixed into mashes. Iron-rich.",
+    "es": "Haz albóndigas blandas y alargadas, bien cocidas, o suelta y húmeda mezclada con purés. Rica en hierro."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Faça almôndegas macias e alongadas, bem cozidas, ou solta e úmida misturada a purês. Rica em ferro.",
+    "en": "Shape into soft oblong meatballs, fully cooked, or serve loose and moist mixed into mashes. Iron-rich.",
+    "es": "Haz albóndigas blandas y alargadas, bien cocidas, o suelta y húmeda mezclada con purés. Rica en hierro."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Correto: almôndegas macias bem cozidas ou solta e úmida.",
+   "sources": [
+    "ss_ground_beef"
+   ]
+  },
+  {
+   "id": "castanha_para",
+   "name_pt": "Castanha-do-Pará",
+   "name_en": "Brazil Nut",
+   "name_es": "Castaña de Brasil",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Só ralada fina ou como pasta diluída. Limite a 1 castanha por dia pelo selênio. Inteira, nunca antes dos 4 anos.",
+    "en": "Only finely grated or as thinned paste. Limit to 1 nut per day due to selenium. Never whole before age 4.",
+    "es": "Solo rallada fina o como crema diluida. Limita a 1 al día por el selenio. Entera, nunca antes de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Oleaginosas são alergênicas. Introduza uma de cada vez, em dias separados.",
+    "en": "Tree nuts are allergens. Introduce one at a time, on separate days.",
+    "es": "Los frutos secos son alérgenos. Introduce uno a la vez, en días separados."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Só depois de 1 ano, por causa do selênio: uma castanha pode passar do limite diário do bebê. Ofereça ralada bem fina ou em pasta lisa diluída, no máximo meia castanha por dia, poucas vezes na semana.",
+    "en": "Only after 1 year because of selenium: a single nut can exceed a baby's daily limit. Serve finely grated or as a smooth thinned paste, at most half a nut per day, a few times a week.",
+    "es": "Solo después del año, por el selenio: una sola nuez puede superar el límite diario del bebé. Ofrécela rallada muy fina o en crema lisa diluida, máximo media al día, pocas veces por semana."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém oleaginosa (castanha), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Introduza cada castanha separadamente.",
+    "en": "Contains tree nut, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Introduce each type of nut separately.",
+    "es": "Contiene fruto seco, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Introduce cada fruto seco por separado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Uma castanha-do-pará tem ~70–90 mcg de selênio; o limite seguro de 7–12 meses é 60 mcg/dia.",
+    "en": "One Brazil nut has ~70–90 mcg of selenium; the safe upper limit at 7–12 months is 60 mcg/day.",
+    "es": "Una nuez de Brasil tiene ~70–90 mcg de selenio; el límite seguro a los 7–12 meses es 60 mcg/día."
+   },
+   "reason": "Liberar aos 6 meses com '1 castanha por dia' excede o UL de selênio do bebê (60 mcg/dia 7–12m; 1 castanha = 70–90 mcg). Solid Starts: só após 12 meses.",
+   "sources": [
+    "ss_brazil_nut",
+    "nih_ods_selenium",
+    "aap_choking"
+   ]
+  },
+  {
+   "id": "pistache",
+   "name_pt": "Pistache",
+   "name_en": "Pistachio",
+   "name_es": "Pistacho",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Como pasta fina diluída ou moído como farinha na comida. Inteiro só depois dos 4 anos.",
+    "en": "As thinned paste or ground into meal over food. Whole only after age 4.",
+    "es": "Como crema diluida o molido como harina sobre la comida. Entero solo después de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Oleaginosas são alergênicas. Introduza uma de cada vez, em dias separados.",
+    "en": "Tree nuts are allergens. Introduce one at a time, on separate days.",
+    "es": "Los frutos secos son alérgenos. Introduce uno a la vez, en días separados."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Como pasta fina diluída ou moído como farinha na comida. Inteiro só depois dos 4 anos.",
+    "en": "As thinned paste or ground into meal over food. Whole only after age 4.",
+    "es": "Como crema diluida o molido como harina sobre la comida. Entero solo después de los 4 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém oleaginosa (castanha), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Introduza cada castanha separadamente.",
+    "en": "Contains tree nut, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Introduce each type of nut separately.",
+    "es": "Contiene fruto seco, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Introduce cada fruto seco por separado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Castanha inteira ou em pedaços e bolotas de pasta são risco de engasgo: só pasta fina ou farinha.",
+    "en": "Whole nuts, nut pieces and globs of nut butter are choking hazards: thin spread or ground only.",
+    "es": "Frutos secos enteros, trozos y pegotes de crema son riesgo de atragantamiento: solo capa fina o molidos."
+   },
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "aap_allergens",
+    "aap_choking"
+   ]
+  },
+  {
+   "id": "macadamia",
+   "name_pt": "Macadâmia",
+   "name_en": "Macadamia",
+   "name_es": "Macadamia",
+   "category": "proteins",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Como pasta fina diluída ou ralada sobre a comida. Muito dura — inteira só depois dos 4 anos.",
+    "en": "As thinned paste or grated over food. Very hard — whole only after age 4.",
+    "es": "Como crema diluida o rallada sobre la comida. Muy dura: entera solo después de los 4 años."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Oleaginosas são alergênicas. Introduza uma de cada vez, em dias separados.",
+    "en": "Tree nuts are allergens. Introduce one at a time, on separate days.",
+    "es": "Los frutos secos son alérgenos. Introduce uno a la vez, en días separados."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Como pasta fina diluída ou ralada sobre a comida. Muito dura — inteira só depois dos 4 anos.",
+    "en": "As thinned paste or grated over food. Very hard — whole only after age 4.",
+    "es": "Como crema diluida o rallada sobre la comida. Muy dura: entera solo después de los 4 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém oleaginosa (castanha), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Introduza cada castanha separadamente.",
+    "en": "Contains tree nut, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Introduce each type of nut separately.",
+    "es": "Contiene fruto seco, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Introduce cada fruto seco por separado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Castanha inteira ou em pedaços e bolotas de pasta são risco de engasgo: só pasta fina ou farinha.",
+    "en": "Whole nuts, nut pieces and globs of nut butter are choking hazards: thin spread or ground only.",
+    "es": "Frutos secos enteros, trozos y pegotes de crema son riesgo de atragantamiento: solo capa fina o molidos."
+   },
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "aap_allergens",
+    "aap_choking"
+   ]
+  },
+  {
+   "id": "arroz",
+   "name_pt": "Arroz",
+   "name_en": "Rice",
+   "name_es": "Arroz",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe ate ficar bem macio. Pode amassar levemente ou fazer bolinhos.",
+    "en": "Cook until very soft. Can mash lightly or make balls.",
+    "es": "Cocina hasta que este muy suave. Puede aplastar ligeramente o hacer bolitas."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe bem macio e ofereça em bolinhos prensados ou amassado com feijão. Por causa do arsênio, cozinhe em bastante água, escorra o excesso e alterne com outros cereais (aveia, milho, quinoa).",
+    "en": "Cook until very soft and serve as pressed balls or mashed with beans. Because of arsenic, cook in plenty of water, drain the excess and rotate with other grains (oats, corn, quinoa).",
+    "es": "Cocínalo muy blando y ofrécelo en bolitas prensadas o aplastado con frijoles. Por el arsénico, cuécelo en mucha agua, escurre el exceso y alterna con otros cereales (avena, maíz, quinoa)."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Arroz absorve arsênio: alterne com outros cereais e não use bebida de arroz no lugar do leite.",
+    "en": "Rice absorbs arsenic: rotate with other grains and never use rice drink instead of milk.",
+    "es": "El arroz absorbe arsénico: alterna con otros cereales y no uses bebida de arroz en lugar de leche."
+   },
+   "reason": "Idade correta; faltava o cuidado com arsênio (variar cereais, nada de bebida de arroz) recomendado por AAP e NHS. Sem acentos.",
+   "sources": [
+    "aap_arsenic",
+    "nhs_foods_to_avoid",
+    "ss_rice"
+   ]
+  },
+  {
+   "id": "aveia",
+   "name_pt": "Aveia",
+   "name_en": "Oatmeal",
+   "name_es": "Avena",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe com agua ou leite materno. Faca mingau ou panquecas.",
+    "en": "Cook with water or breast milk. Make porridge or pancakes.",
+    "es": "Cocina con agua o leche materna. Haz papilla o panqueques."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Pode conter tracos de gluten. Use aveia certificada sem gluten se necessario.",
+    "en": "May contain traces of gluten. Use certified gluten-free oats if necessary.",
+    "es": "Puede contener trazas de gluten. Usa avena certificada sin gluten si es necesario."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe com água, leite materno ou fórmula até virar um mingau grosso, que o bebê pega com a mão ou com colher pré-carregada. Também em panquecas macias sem açúcar.",
+    "en": "Cook with water, breast milk or formula into a thick porridge the baby can scoop by hand or from a pre-loaded spoon. Also in soft pancakes with no sugar.",
+    "es": "Cocínala con agua, leche materna o fórmula hasta una papilla espesa que el bebé pueda tomar con la mano o con cuchara precargada. También en tortitas blandas sin azúcar."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "A aveia em si não é um alergênico comum, mas costuma vir contaminada com trigo e entra na lista de cereais com glúten. Pode entrar aos 6 meses. Em caso de doença celíaca na família, fale com o pediatra e use aveia certificada sem glúten.",
+    "en": "Oats are not a common allergen themselves, but they are often cross-contaminated with wheat and are listed among gluten cereals. They can start at 6 months. If celiac disease runs in the family, ask your pediatrician and use certified gluten-free oats.",
+    "es": "La avena no es un alérgeno común por sí misma, pero suele contaminarse con trigo y figura entre los cereales con gluten. Puede empezar a los 6 meses. Si hay celiaquía en la familia, consulta al pediatra y usa avena certificada sin gluten."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Flag mantida (ANVISA RDC 26/2015 e UE listam aveia entre cereais com glúten), mas o texto precisa deixar claro que o risco é contaminação/celíaca, não alergia clássica. Prep sem acentos.",
+   "sources": [
+    "anvisa_rdc26_2015_alergenicos",
+    "aap_arsenic",
+    "ss_oatmeal"
+   ]
+  },
+  {
+   "id": "macarrao",
+   "name_pt": "Macarrao",
+   "name_en": "Pasta",
+   "name_es": "Pasta",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe ate ficar bem macio. Formatos como fusilli sao faceis de pegar.",
+    "en": "Cook until very soft. Shapes like fusilli are easy to grab.",
+    "es": "Cocina hasta que este muy suave. Formatos como fusilli son faciles de agarrar."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Contem gluten. Observe reacoes.",
+    "en": "Contains gluten. Watch for reactions.",
+    "es": "Contiene gluten. Observa reacciones."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até ficar bem macio (um pouco além do al dente). Formatos grandes como fusilli e penne são fáceis de segurar; para 9+ meses, pedacinhos curtos. Sem sal na água.",
+    "en": "Cook until very soft (a bit past al dente). Large shapes like fusilli and penne are easy to hold; from 9 months, short small pieces. No salt in the water.",
+    "es": "Cocínala hasta que esté muy blanda (un poco más que al dente). Formas grandes como fusilli y penne son fáciles de agarrar; desde 9 meses, trocitos cortos. Sin sal en el agua."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém trigo (glúten), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Doença celíaca na família: converse com o pediatra.",
+    "en": "Contains wheat (gluten), a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Celiac disease in the family: check with your pediatrician.",
+    "es": "Contiene trigo (gluten), un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Celiaquía en la familia: consulta al pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Idade e preparo corretos; allergen info ('Contém glúten. Observe reações') incompleta; sem acentos.",
+   "sources": [
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "pao",
+   "name_pt": "Pao",
+   "name_en": "Bread",
+   "name_es": "Pan",
+   "category": "grains",
+   "current_min_age": "sevenMonths",
+   "current_prep": {
+    "pt": "Ofereca em tiras ou torrado levemente. Prefira paes sem acucar.",
+    "en": "Offer in strips or lightly toasted. Prefer breads without sugar.",
+    "es": "Ofrece en tiras o ligeramente tostado. Prefiere panes sin azucar."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Contem gluten e pode conter leite.",
+    "en": "Contains gluten and may contain milk.",
+    "es": "Contiene gluten y puede contener leche."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Tiras levemente torradas, do tamanho de um dedo, com algo úmido por cima (abacate, homus, ricota). Escolha pão com pouco sal e sem açúcar. Confira no rótulo se tem leite, ovo ou gergelim.",
+    "en": "Lightly toasted finger-sized strips topped with something moist (avocado, hummus, ricotta). Choose bread with little salt and no sugar. Check the label for milk, egg or sesame.",
+    "es": "Tiras ligeramente tostadas, del tamaño de un dedo, con algo húmedo encima (aguacate, hummus, ricotta). Elige pan con poca sal y sin azúcar. Revisa la etiqueta por leche, huevo o sésamo."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém trigo (glúten), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Doença celíaca na família: converse com o pediatra.",
+    "en": "Contains wheat (gluten), a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Celiac disease in the family: check with your pediatrician.",
+    "es": "Contiene trigo (gluten), un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Celiaquía en la familia: consulta al pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Miolo fresco e macio vira uma bola grudenta na boca: prefira tiras levemente torradas.",
+    "en": "Soft fresh bread can form a sticky ball in the mouth: prefer lightly toasted strips.",
+    "es": "La miga fresca forma una bola pegajosa en la boca: mejor tiras ligeramente tostadas."
+   },
+   "reason": "7 meses é arbitrário: pão torrado em tiras pode entrar aos 6 meses (Solid Starts/NHS). Texto não alertava que miolo fresco embola; tinha typo 'torrrado'.",
+   "sources": [
+    "ss_bread",
+    "nhs_foods_to_avoid",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "quinoa",
+   "name_pt": "Quinoa",
+   "name_en": "Quinoa",
+   "name_es": "Quinoa",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e misture com vegetais. Muito nutritiva!",
+    "en": "Cook well and mix with vegetables. Very nutritious!",
+    "es": "Cocina bien y mezcla con verduras. Muy nutritiva!"
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Lave bem antes de cozinhar (tira o amargor) e cozinhe até ficar macia. Ofereça na colher pré-carregada, misturada a purês ou em bolinhos prensados que o bebê segura.",
+    "en": "Rinse well before cooking (removes bitterness) and cook until soft. Serve on a pre-loaded spoon, mixed into mashes or in pressed patties the baby can hold.",
+    "es": "Lávala bien antes de cocinar (quita el amargor) y cocínala hasta que esté blanda. Ofrécela en cuchara precargada, mezclada con purés o en tortitas prensadas que el bebé pueda agarrar."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Idade correta; faltava lavar (saponinas) e a forma de servir; sem acentos.",
+   "sources": [
+    "ss_quinoa"
+   ]
+  },
+  {
+   "id": "arroz_integral",
+   "name_pt": "Arroz Integral",
+   "name_en": "Brown Rice",
+   "name_es": "Arroz Integral",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até ficar bem macio, quase papa. Bolinhos de arroz prensado são fáceis de segurar.",
+    "en": "Cook until very soft, almost porridge-like. Pressed rice balls are easy to hold.",
+    "es": "Cocínalo hasta que esté muy blando. Las bolitas de arroz prensado son fáciles de agarrar."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até ficar bem macio, quase papa, e ofereça em bolinhos prensados. Tem mais arsênio que o branco: cozinhe em bastante água, escorra o excesso e alterne com outros cereais.",
+    "en": "Cook until very soft, almost porridge-like, and serve as pressed balls. It has more arsenic than white rice: cook in plenty of water, drain the excess and rotate with other grains.",
+    "es": "Cocínalo muy blando, casi papilla, y ofrécelo en bolitas prensadas. Tiene más arsénico que el blanco: cuécelo en mucha agua, escurre el exceso y alterna con otros cereales."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Arroz absorve arsênio: alterne com outros cereais e não use bebida de arroz no lugar do leite.",
+    "en": "Rice absorbs arsenic: rotate with other grains and never use rice drink instead of milk.",
+    "es": "El arroz absorbe arsénico: alterna con otros cereales y no uses bebida de arroz en lugar de leche."
+   },
+   "reason": "Faltava o alerta de arsênio (o integral concentra mais na casca).",
+   "sources": [
+    "aap_arsenic",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "polenta",
+   "name_pt": "Polenta",
+   "name_en": "Polenta",
+   "name_es": "Polenta",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Sirva cremosa na colher ou firme em palitos grelhados. Sem queijo salgado no preparo.",
+    "en": "Serve creamy on a spoon or set firm and cut into grilled sticks. Skip salty cheese in the recipe.",
+    "es": "Sírvela cremosa en cuchara o firme en bastones a la plancha. Sin queso salado en la preparación."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sirva cremosa na colher ou firme em palitos grelhados. Sem queijo salgado no preparo.",
+    "en": "Serve creamy on a spoon or set firm and cut into grilled sticks. Skip salty cheese in the recipe.",
+    "es": "Sírvela cremosa en cuchara o firme en bastones a la plancha. Sin queso salado en la preparación."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Correto: cremosa na colher ou firme em palitos, sem queijo salgado.",
+   "sources": [
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "cuscuz",
+   "name_pt": "Cuscuz",
+   "name_en": "Couscous",
+   "name_es": "Cuscús",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Bem hidratado e úmido, em bolinhos prensados ou na colher. Contém glúten (trigo).",
+    "en": "Well hydrated and moist, as pressed balls or on a spoon. Contains gluten (wheat).",
+    "es": "Bien hidratado y húmedo, en bolitas prensadas o en cuchara. Contiene gluten (trigo)."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Trigo é alergênico. Introduza sozinho e observe por 2 horas.",
+    "en": "Wheat is an allergen. Introduce on its own and watch for 2 hours.",
+    "es": "El trigo es un alérgeno. Introdúcelo solo y observa 2 horas."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "O cuscuz de milho (nordestino) não tem glúten; o marroquino é de trigo. Ofereça bem hidratado e úmido, na colher ou em bolinhos prensados, sem sal e sem manteiga salgada.",
+    "en": "Brazilian corn couscous (cuscuz) is gluten-free; Moroccan couscous is wheat. Serve well hydrated and moist, on a spoon or as pressed balls, with no salt or salted butter.",
+    "es": "El cuscús de maíz brasileño no tiene gluten; el marroquí es de trigo. Ofrécelo bien hidratado y húmedo, en cuchara o en bolitas prensadas, sin sal ni mantequilla salada."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Só o cuscuz marroquino (de trigo) é alergênico e contém glúten; o de milho não. Trigo: ofereça a partir dos 6 meses, pouca quantidade, um alimento novo por vez, e observe por 2 horas. Doença celíaca na família ou alergia conhecida: fale antes com o pediatra.",
+    "en": "Only Moroccan (wheat) couscous is an allergen and contains gluten; corn couscous does not. Wheat: offer from 6 months, a small amount, one new food at a time, and watch for 2 hours. Celiac disease in the family or a known allergy: talk to your pediatrician first.",
+    "es": "Solo el cuscús marroquí (de trigo) es alérgeno y contiene gluten; el de maíz no. Trigo: ofrécelo desde los 6 meses, en poca cantidad, un alimento nuevo a la vez, y observa 2 horas. Celiaquía en la familia o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "No Brasil 'cuscuz' é quase sempre de milho (sem glúten); o texto afirmava 'Contém glúten (trigo)' para todos. Sugerir renomear para 'Cuscuz (milho ou trigo)'.",
+   "sources": [
+    "ss_couscous",
+    "anvisa_rdc26_2015_alergenicos"
+   ]
+  },
+  {
+   "id": "tapioca",
+   "name_pt": "Tapioca",
+   "name_en": "Tapioca",
+   "name_es": "Tapioca",
+   "category": "grains",
+   "current_min_age": "nineMonths",
+   "current_prep": {
+    "pt": "Faça fininha e macia, com recheio úmido (banana amassada, queijo). Seca demais pode embolar na boca.",
+    "en": "Make it thin and soft with a moist filling (mashed banana, cheese). Too dry it can clump in the mouth.",
+    "es": "Hazla fina y blanda, con relleno húmedo (plátano aplastado, queso). Muy seca puede apelmazarse en la boca."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "nineMonths",
+   "new_prep": {
+    "pt": "Faça fininha e macia, com recheio úmido (banana amassada, queijo). Seca demais pode embolar na boca.",
+    "en": "Make it thin and soft with a moist filling (mashed banana, cheese). Too dry it can clump in the mouth.",
+    "es": "Hazla fina y blanda, con relleno húmedo (plátano aplastado, queso). Muy seca puede apelmazarse en la boca."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "Idade conservadora (9 meses) aceitável pela textura elástica; preparo fino, macio e úmido correto.",
+   "sources": [
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "cevada",
+   "name_pt": "Cevada",
+   "name_en": "Barley",
+   "name_es": "Cebada",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até ficar bem macia, em sopas e risotos. Contém glúten.",
+    "en": "Cook until very soft, in soups and stews. Contains gluten.",
+    "es": "Cocínala hasta que esté muy blanda, en sopas y guisos. Contiene gluten."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Cevada contém glúten. Introduza sozinha e observe por 2 horas.",
+    "en": "Barley contains gluten. Introduce on its own and watch for 2 hours.",
+    "es": "La cebada contiene gluten. Introdúcela sola y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe até ficar bem macia, em sopas e risotos. Contém glúten.",
+    "en": "Cook until very soft, in soups and stews. Contains gluten.",
+    "es": "Cocínala hasta que esté muy blanda, en sopas y guisos. Contiene gluten."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "A cevada contém glúten. Pode entrar a partir dos 6 meses, em pequena quantidade no início, um alimento novo por vez; observe por 2 horas. Doença celíaca na família, eczema grave ou alergia conhecida: fale antes com o pediatra.",
+    "en": "Barley contains gluten. It can start from 6 months, in a small amount at first, one new food at a time; watch for 2 hours. Celiac disease in the family, severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "La cebada contiene gluten. Puede empezar desde los 6 meses, en poca cantidad al principio, un alimento nuevo a la vez; observa 2 horas. Celiaquía en la familia, eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "anvisa_rdc26_2015_alergenicos",
+    "aap_arsenic"
+   ]
+  },
+  {
+   "id": "bulgur",
+   "name_pt": "Trigo Bulgur",
+   "name_en": "Bulgur Wheat",
+   "name_es": "Bulgur",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem até ficar macio e úmido. Ótimo em bolinhos com legumes. Contém glúten.",
+    "en": "Cook well until soft and moist. Great in veggie patties. Contains gluten.",
+    "es": "Cocínalo bien hasta que esté blando y húmedo. Ideal en tortitas de verduras. Contiene gluten."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Trigo é alergênico. Introduza sozinho e observe por 2 horas.",
+    "en": "Wheat is an allergen. Introduce on its own and watch for 2 hours.",
+    "es": "El trigo es un alérgeno. Introdúcelo solo y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe bem até ficar macio e úmido. Ótimo em bolinhos com legumes. Contém glúten.",
+    "en": "Cook well until soft and moist. Great in veggie patties. Contains gluten.",
+    "es": "Cocínalo bien hasta que esté blando y húmedo. Ideal en tortitas de verduras. Contiene gluten."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém trigo (glúten), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Doença celíaca na família: converse com o pediatra.",
+    "en": "Contains wheat (gluten), a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Celiac disease in the family: check with your pediatrician.",
+    "es": "Contiene trigo (gluten), un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Celiaquía en la familia: consulta al pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "centeio",
+   "name_pt": "Pão de Centeio",
+   "name_en": "Rye Bread",
+   "name_es": "Pan de Centeno",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça em tiras levemente tostadas. Miolo fresco demais pode embolar — prefira tostado. Contém glúten.",
+    "en": "Serve in lightly toasted strips. Very fresh crumb can ball up — toast it first. Contains gluten.",
+    "es": "Ofrécelo en tiras ligeramente tostadas. La miga muy fresca puede apelmazarse. Contiene gluten."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Centeio contém glúten. Introduza sozinho e observe por 2 horas.",
+    "en": "Rye contains gluten. Introduce on its own and watch for 2 hours.",
+    "es": "El centeno contiene gluten. Introdúcelo solo y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Ofereça em tiras levemente tostadas. Miolo fresco demais pode embolar — prefira tostado. Contém glúten.",
+    "en": "Serve in lightly toasted strips. Very fresh crumb can ball up — toast it first. Contains gluten.",
+    "es": "Ofrécelo en tiras ligeramente tostadas. La miga muy fresca puede apelmazarse. Contiene gluten."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "O centeio contém glúten. Pode entrar a partir dos 6 meses, em pequena quantidade no início, um alimento novo por vez; observe por 2 horas. Doença celíaca na família, eczema grave ou alergia conhecida: fale antes com o pediatra.",
+    "en": "Rye contains gluten. It can start from 6 months, in a small amount at first, one new food at a time; watch for 2 hours. Celiac disease in the family, severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "El centeno contiene gluten. Puede empezar desde los 6 meses, en poca cantidad al principio, un alimento nuevo a la vez; observa 2 horas. Celiaquía en la familia, eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Miolo fresco e macio vira uma bola grudenta na boca: prefira tiras levemente torradas.",
+    "en": "Soft fresh bread can form a sticky ball in the mouth: prefer lightly toasted strips.",
+    "es": "La miga fresca forma una bola pegajosa en la boca: mejor tiras ligeramente tostadas."
+   },
+   "reason": "Preparo correto (tiras tostadas); allergen info incompleta.",
+   "sources": [
+    "anvisa_rdc26_2015_alergenicos",
+    "ss_bread"
+   ]
+  },
+  {
+   "id": "chia",
+   "name_pt": "Chia",
+   "name_en": "Chia Seeds",
+   "name_es": "Chía",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Sempre hidratada (deixe de molho 15 min) em papas, iogurte ou pudim. Seca pode irritar a garganta.",
+    "en": "Always hydrated (soak 15 min) in porridge, yogurt or pudding. Dry seeds can irritate the throat.",
+    "es": "Siempre hidratada (remoja 15 min) en papillas, yogur o pudín. Seca puede irritar la garganta."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre hidratada (deixe de molho 15 min) em papas, iogurte ou pudim. Seca pode irritar a garganta.",
+    "en": "Always hydrated (soak 15 min) in porridge, yogurt or pudding. Dry seeds can irritate the throat.",
+    "es": "Siempre hidratada (remoja 15 min) en papillas, yogur o pudín. Seca puede irritar la garganta."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Correto: sempre hidratada; seca pode grudar/expandir na garganta.",
+   "sources": [
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "linhaca",
+   "name_pt": "Linhaça",
+   "name_en": "Flaxseed",
+   "name_es": "Linaza",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Use moída, polvilhada em papas e frutas. A semente inteira não é digerida pelo bebê.",
+    "en": "Use ground, sprinkled over porridge and fruit. Whole seeds pass through undigested.",
+    "es": "Úsala molida, espolvoreada en papillas y fruta. La semilla entera no se digiere."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Use moída, polvilhada em papas e frutas. A semente inteira não é digerida pelo bebê.",
+    "en": "Use ground, sprinkled over porridge and fruit. Whole seeds pass through undigested.",
+    "es": "Úsala molida, espolvoreada en papillas y fruta. La semilla entera no se digiere."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Correto: moída.",
+   "sources": [
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "painco",
+   "name_pt": "Painço",
+   "name_en": "Millet",
+   "name_es": "Mijo",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe como mingau cremoso ou em bolinhos prensados. Sem glúten e fácil de digerir.",
+    "en": "Cook as a creamy porridge or pressed patties. Gluten-free and easy to digest.",
+    "es": "Cocínalo como papilla cremosa o en tortitas prensadas. Sin gluten y fácil de digerir."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozinhe como mingau cremoso ou em bolinhos prensados. Sem glúten e fácil de digerir.",
+    "en": "Cook as a creamy porridge or pressed patties. Gluten-free and easy to digest.",
+    "es": "Cocínalo como papilla cremosa o en tortitas prensadas. Sin gluten y fácil de digerir."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Correto.",
+   "sources": [
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "trigo_sarraceno",
+   "name_pt": "Trigo Sarraceno",
+   "name_en": "Buckwheat",
+   "name_es": "Trigo Sarraceno",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Apesar do nome, não tem glúten. Cozinhe bem em mingau ou use a farinha em panquecas.",
+    "en": "Despite the name, it is gluten-free. Cook well as porridge or use the flour in pancakes.",
+    "es": "A pesar del nombre, no tiene gluten. Cocínalo bien en papilla o usa la harina en tortitas."
+   },
+   "current_is_allergen": false,
+   "current_allergen_info": null,
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Apesar do nome, não tem glúten. Cozinhe bem em mingau ou use a farinha em panquecas.",
+    "en": "Despite the name, it is gluten-free. Cook well as porridge or use the flour in pancakes.",
+    "es": "A pesar del nombre, no tiene gluten. Cocínalo bien en papilla o usa la harina en tortitas."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Correto (sem glúten). Observação: é alergênico relevante em países asiáticos, não na lista US/UE/ANVISA.",
+   "sources": [
+    "anvisa_rdc26_2015_alergenicos"
+   ]
+  },
+  {
+   "id": "pao_sirio",
+   "name_pt": "Pão Sírio",
+   "name_en": "Pita Bread",
+   "name_es": "Pan de Pita",
+   "category": "grains",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Em tiras, puro ou com pasta úmida (homus, tahine). Prefira sem sal adicionado. Contém glúten.",
+    "en": "In strips, plain or with a moist spread (hummus, tahini). Choose low-salt versions. Contains gluten.",
+    "es": "En tiras, solo o con crema húmeda (hummus, tahini). Prefiere versiones sin sal. Contiene gluten."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Trigo é alergênico. Introduza sozinho e observe por 2 horas.",
+    "en": "Wheat is an allergen. Introduce on its own and watch for 2 hours.",
+    "es": "El trigo es un alérgeno. Introdúcelo solo y observa 2 horas."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Em tiras, levemente aquecido ou torrado, puro ou com pasta úmida (homus, tahine). Prefira versões com pouco sal. Contém glúten.",
+    "en": "In strips, lightly warmed or toasted, plain or with a moist spread (hummus, tahini). Choose low-salt versions. Contains gluten.",
+    "es": "En tiras, ligeramente calentado o tostado, solo o con crema húmeda (hummus, tahini). Prefiere versiones bajas en sal. Contiene gluten."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém trigo (glúten), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Doença celíaca na família: converse com o pediatra.",
+    "en": "Contains wheat (gluten), a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Celiac disease in the family: check with your pediatrician.",
+    "es": "Contiene trigo (gluten), un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Celiaquía en la familia: consulta al pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": null,
+   "reason": "8 meses sem base: pão em tiras entra aos 6 meses como os outros pães do app (inconsistência). 'Sem sal adicionado' não existe em pão sírio; 'pouco sal'.",
+   "sources": [
+    "ss_bread",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "pao_integral",
+   "name_pt": "Pão Integral",
+   "name_en": "Whole Wheat Bread",
+   "name_es": "Pan Integral",
+   "category": "grains",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Tiras levemente tostadas são mais seguras que o miolo fresco. Escolha pães sem açúcar e com pouco sal.",
+    "en": "Lightly toasted strips are safer than fresh crumb. Choose bread with no sugar and little salt.",
+    "es": "Tiras ligeramente tostadas son más seguras que la miga fresca. Elige pan sin azúcar y con poca sal."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Trigo é alergênico. Introduza sozinho e observe por 2 horas.",
+    "en": "Wheat is an allergen. Introduce on its own and watch for 2 hours.",
+    "es": "El trigo es un alérgeno. Introdúcelo solo y observa 2 horas."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Tiras levemente tostadas são mais seguras que o miolo fresco. Escolha pães sem açúcar e com pouco sal.",
+    "en": "Lightly toasted strips are safer than fresh crumb. Choose bread with no sugar and little salt.",
+    "es": "Tiras ligeramente tostadas son más seguras que la miga fresca. Elige pan sin azúcar y con poca sal."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém trigo (glúten), um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra. Doença celíaca na família: converse com o pediatra.",
+    "en": "Contains wheat (gluten), a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first. Celiac disease in the family: check with your pediatrician.",
+    "es": "Contiene trigo (gluten), un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra. Celiaquía en la familia: consulta al pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Miolo fresco e macio vira uma bola grudenta na boca: prefira tiras levemente torradas.",
+    "en": "Soft fresh bread can form a sticky ball in the mouth: prefer lightly toasted strips.",
+    "es": "La miga fresca forma una bola pegajosa en la boca: mejor tiras ligeramente tostadas."
+   },
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "ss_bread",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "iogurte_natural",
+   "name_pt": "Iogurte Natural",
+   "name_en": "Plain Yogurt",
+   "name_es": "Yogur Natural",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereca integral e sem acucar. Pode misturar com frutas.",
+    "en": "Offer whole and unsweetened. Can mix with fruits.",
+    "es": "Ofrece entero y sin azucar. Puede mezclar con frutas."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Derivado do leite de vaca. Observe intolerancia a lactose ou alergia a proteina do leite.",
+    "en": "Dairy product. Watch for lactose intolerance or milk protein allergy.",
+    "es": "Derivado de la leche de vaca. Observa intolerancia a la lactosa o alergia a la proteina de la leche."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Integral, natural e sem açúcar, desde os 6 meses. Na colher pré-carregada ou misturado a fruta amassada. Evite iogurtes infantis adoçados e bebidas lácteas.",
+    "en": "Whole-milk, plain and unsweetened, from 6 months. On a pre-loaded spoon or mixed with mashed fruit. Avoid sweetened kids' yogurts and yogurt drinks.",
+    "es": "Entero, natural y sin azúcar, desde los 6 meses. En cuchara precargada o mezclado con fruta aplastada. Evita los yogures infantiles azucarados y las bebidas lácteas."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Idade correta. Allergen info falava em intolerância à lactose (rara em bebês) em vez de alergia à proteína do leite; prep sem acentos.",
+   "sources": [
+    "ss_yogurt",
+    "nhs_foods_to_avoid",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "queijo",
+   "name_pt": "Queijo",
+   "name_en": "Cheese",
+   "name_es": "Queso",
+   "category": "dairy",
+   "current_min_age": "nineMonths",
+   "current_prep": {
+    "pt": "Prefira queijos pasteurizados como mussarela ou ricota. Corte em palitos.",
+    "en": "Prefer pasteurized cheeses like mozzarella or ricotta. Cut into sticks.",
+    "es": "Prefiere quesos pasteurizados como mozzarella o ricotta. Corta en palitos."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Derivado do leite. Evite queijos maturados pelo alto teor de sodio.",
+    "en": "Dairy product. Avoid aged cheeses due to high sodium content.",
+    "es": "Derivado de la leche. Evita quesos madurados por el alto contenido de sodio."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só pasteurizado e com pouco sal (muçarela, minas frescal industrializado). 6–9 meses: ralado, derretido ou em fatias finas. Cubos só depois dos 2 anos. Evite brie, camembert e queijos curados salgados.",
+    "en": "Pasteurized, low-salt cheese only (mozzarella, fresh white cheese). 6–9 months: grated, melted or in thin slices. Cubes only after age 2. Avoid brie, camembert and salty aged cheeses.",
+    "es": "Solo pasteurizado y con poca sal (mozzarella, queso fresco). 6–9 meses: rallado, fundido o en lonchas finas. Dados solo después de los 2 años. Evita brie, camembert y quesos curados salados."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Cubos e palitos firmes de queijo são risco de engasgo; ofereça ralado ou em fatia fina.",
+    "en": "Cubes and firm sticks of cheese are a choking hazard; serve grated or thinly sliced.",
+    "es": "Los dados y bastones firmes de queso son riesgo de atragantamiento; ofrécelo rallado o en lonchas finas."
+   },
+   "reason": "9 meses é desatualizado: NHS e Solid Starts — queijo pasteurizado a partir de 6 meses. 'Corte em palitos' contraria AAP (pedaços de queijo/string cheese = engasgo).",
+   "sources": [
+    "ss_cheese",
+    "nhs_foods_to_avoid",
+    "aap_choking"
+   ]
+  },
+  {
+   "id": "leite_vaca",
+   "name_pt": "Leite de Vaca",
+   "name_en": "Cow's Milk",
+   "name_es": "Leche de Vaca",
+   "category": "dairy",
+   "current_min_age": "afterOneYear",
+   "current_prep": {
+    "pt": "Apenas apos 1 ano como bebida. Antes pode usar em preparacoes.",
+    "en": "Only after 1 year as a drink. Before that can use in preparations.",
+    "es": "Solo despues de 1 ano como bebida. Antes puede usar en preparaciones."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Nao deve substituir o leite materno ou formula antes de 1 ano.",
+    "en": "Should not replace breast milk or formula before 1 year.",
+    "es": "No debe sustituir la leche materna o formula antes de 1 ano."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Como bebida, só depois de 1 ano: integral, pasteurizado, no copo, até uns 400–500 ml por dia. Antes de 1 ano, só em pequena quantidade em preparações (purê, mingau). Nunca substitui leite materno ou fórmula.",
+    "en": "As a drink, only after 1 year: whole, pasteurized, in a cup, up to about 16 oz (480 ml) a day. Before 1 year, only small amounts in cooking (mash, porridge). Never a substitute for breast milk or formula.",
+    "es": "Como bebida, solo después del año: entera, pasteurizada, en vaso, hasta unos 400–500 ml al día. Antes del año, solo en poca cantidad en preparaciones (puré, papilla). Nunca sustituye la leche materna o la fórmula."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Leite em excesso (mais de ~700 ml/dia) tira o apetite e causa anemia por falta de ferro.",
+    "en": "Too much milk (over ~24 oz/700 ml a day) curbs appetite and causes iron-deficiency anemia.",
+    "es": "Demasiada leche (más de ~700 ml/día) quita el apetito y causa anemia por falta de hierro."
+   },
+   "reason": "Idade correta (AAP, NHS, SBP: bebida só após 12 meses). Faltavam limite diário e o risco de anemia; o 'allergen info' atual nem fala de alergia.",
+   "sources": [
+    "aap_cows_milk",
+    "nhs_foods_to_avoid",
+    "sbp_leite_vaca",
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "queijo_cottage",
+   "name_pt": "Queijo Cottage",
+   "name_en": "Cottage Cheese",
+   "name_es": "Queso Cottage",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Escolha versões com menos sódio e sirva na colher ou misturado a frutas amassadas.",
+    "en": "Choose lower-sodium versions and serve on a spoon or mixed with mashed fruit.",
+    "es": "Elige versiones bajas en sodio y sirve en cuchara o mezclado con fruta aplastada."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Escolha versões com menos sódio e sirva na colher ou misturado a frutas amassadas.",
+    "en": "Choose lower-sodium versions and serve on a spoon or mixed with mashed fruit.",
+    "es": "Elige versiones bajas en sodio y sirve en cuchara o mezclado con fruta aplastada."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto (menos sódio, na colher); allergen info incompleta.",
+   "sources": [
+    "ss_cottage_cheese",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "ricota",
+   "name_pt": "Ricota",
+   "name_en": "Ricotta",
+   "name_es": "Ricotta",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cremosa e pobre em sódio. Sirva na colher, em camada no pão ou misturada a legumes.",
+    "en": "Creamy and low in sodium. Serve on a spoon, spread on bread or mixed into vegetables.",
+    "es": "Cremosa y baja en sodio. Sirve en cuchara, untada en pan o mezclada con verduras."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cremosa e pobre em sódio. Sirva na colher, em camada no pão ou misturada a legumes.",
+    "en": "Creamy and low in sodium. Serve on a spoon, spread on bread or mixed into vegetables.",
+    "es": "Cremosa y baja en sodio. Sirve en cuchara, untada en pan o mezclada con verduras."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "ss_cheese",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "kefir",
+   "name_pt": "Kefir",
+   "name_en": "Kefir",
+   "name_es": "Kéfir",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Natural, sem açúcar, na colher ou misturado a frutas. Probiótico natural para o intestino.",
+    "en": "Plain, unsweetened, on a spoon or mixed with fruit. A natural probiotic for the gut.",
+    "es": "Natural, sin azúcar, en cuchara o mezclado con fruta. Probiótico natural para el intestino."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Natural, sem açúcar, feito com leite pasteurizado, na colher ou misturado a frutas e papas. Não substitui leite materno ou fórmula como bebida antes de 1 ano.",
+    "en": "Plain, unsweetened, made with pasteurized milk, on a spoon or mixed into fruit and porridge. Not a replacement for breast milk or formula as a drink before 1 year.",
+    "es": "Natural, sin azúcar, hecho con leche pasteurizada, en cuchara o mezclado con fruta y papillas. No sustituye la leche materna o la fórmula como bebida antes del año."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Faltava exigir leite pasteurizado (kefir caseiro com leite cru é comum) e deixar claro que não é bebida principal antes de 1 ano.",
+   "sources": [
+    "ss_kefir",
+    "nhs_foods_to_avoid",
+    "aap_cows_milk"
+   ]
+  },
+  {
+   "id": "manteiga",
+   "name_pt": "Manteiga",
+   "name_en": "Butter",
+   "name_es": "Mantequilla",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Use sem sal, para cozinhar legumes ou em camada fina no pão. Fonte de gordura boa para energia.",
+    "en": "Use unsalted, for cooking vegetables or thinly spread on bread. Good fat for energy.",
+    "es": "Úsala sin sal, para cocinar verduras o en capa fina sobre pan. Grasa buena para energía."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Use sem sal, para cozinhar legumes ou em camada fina no pão. Fonte de gordura boa para energia.",
+    "en": "Use unsalted, for cooking vegetables or thinly spread on bread. Good fat for energy.",
+    "es": "Úsala sin sal, para cocinar verduras o en capa fina sobre pan. Grasa buena para energía."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto (sem sal); allergen info incompleta.",
+   "sources": [
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "cream_cheese",
+   "name_pt": "Cream Cheese",
+   "name_en": "Cream Cheese",
+   "name_es": "Queso Crema",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Em camada fina no pão ou como base cremosa com legumes. Prefira versões sem sal adicionado.",
+    "en": "Thinly spread on bread or as a creamy base with vegetables. Choose no-added-salt versions.",
+    "es": "En capa fina sobre pan o como base cremosa con verduras. Prefiere versiones sin sal añadida."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Em camada fina no pão ou como base cremosa com legumes. Prefira versões sem sal adicionado.",
+    "en": "Thinly spread on bread or as a creamy base with vegetables. Choose no-added-salt versions.",
+    "es": "En capa fina sobre pan o como base cremosa con verduras. Prefiere versiones sin sal añadida."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto; allergen info incompleta.",
+   "sources": [
+    "ss_cheese",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "iogurte_grego",
+   "name_pt": "Iogurte Grego Natural",
+   "name_en": "Plain Greek Yogurt",
+   "name_es": "Yogur Griego Natural",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Natural e integral, sem açúcar. Mais espesso, ótimo para o bebê pegar com colher pré-carregada.",
+    "en": "Plain whole-milk, unsweetened. Thicker texture — great on a pre-loaded spoon.",
+    "es": "Natural y entero, sin azúcar. Más espeso: ideal en cuchara precargada."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_allergen",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Natural e integral, sem açúcar. Mais espesso, ótimo para o bebê pegar com colher pré-carregada.",
+    "en": "Plain whole-milk, unsweetened. Thicker texture — great on a pre-loaded spoon.",
+    "es": "Natural y entero, sin azúcar. Más espeso: ideal en cuchara precargada."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Preparo correto (natural, integral, sem açúcar — no Brasil muitos 'gregos' são adoçados); allergen info incompleta.",
+   "sources": [
+    "ss_yogurt",
+    "aap_allergens"
+   ]
+  },
+  {
+   "id": "queijo_fresco",
+   "name_pt": "Queijo Minas Frescal",
+   "name_en": "Fresh White Cheese",
+   "name_es": "Queso Fresco",
+   "category": "dairy",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Escolha versões com pouco sal e ofereça em palitos grossos. Derreta em preparações para bebês menores.",
+    "en": "Choose low-salt versions and serve in thick sticks. Melt into dishes for younger babies.",
+    "es": "Elige versiones bajas en sal y sirve en bastones gruesos. Fúndelo en platos para bebés más pequeños."
+   },
+   "current_is_allergen": true,
+   "current_allergen_info": {
+    "pt": "Leite é alergênico. Introduza derivados um de cada vez e observe.",
+    "en": "Milk is an allergen. Introduce dairy products one at a time and observe.",
+    "es": "La leche es un alérgeno. Introduce los lácteos de uno en uno y observa."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só minas frescal industrializado (pasteurizado, com selo SIF); o artesanal de leite cru pode transmitir listeria e brucelose. Ofereça em fatias finas, amassado ou derretido, e prefira versões com pouco sal.",
+    "en": "Only pasteurized fresh white cheese from a licensed producer; raw-milk artisanal cheese can carry listeria and brucella. Serve in thin slices, mashed or melted, and choose low-salt versions.",
+    "es": "Solo queso fresco pasteurizado y de productor registrado; el artesanal de leche cruda puede transmitir listeria y brucelosis. Ofrécelo en lonchas finas, aplastado o fundido, y elige versiones bajas en sal."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.",
+    "en": "Contains cow's milk protein, a common allergen. Offer it early (around 6 months), in a small amount, one new allergen at a time, ideally in the morning. Watch for 2 hours (hives, swelling, vomiting). If tolerated, keep it in the routine. Severe eczema or a known allergy: talk to your pediatrician first.",
+    "es": "Contiene proteína de leche de vaca, un alérgeno común. Ofrécelo pronto (hacia los 6 meses), en poca cantidad, un alérgeno nuevo a la vez, mejor por la mañana. Observa durante 2 horas (ronchas, hinchazón, vómitos). Si lo tolera, mantenlo en la rutina. Eczema grave o alergia conocida: habla antes con el pediatra."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Queijo de leite cru (artesanal, de feira) não é seguro para bebês.",
+    "en": "Raw-milk cheese (artisanal, farmers' market) is not safe for babies.",
+    "es": "El queso de leche cruda (artesanal, de mercado) no es seguro para bebés."
+   },
+   "reason": "Minas frescal artesanal/de feira costuma ser de leite cru; texto não exigia pasteurizado. 'Palitos grossos' de queijo firme vira risco de engasgo.",
+   "sources": [
+    "nhs_foods_to_avoid",
+    "ss_cheese",
+    "aap_choking"
+   ]
+  }
+ ],
+ "summary": {
+  "count_audited": 57,
+  "count_in_scope_source": 57,
+  "by_verdict": {
+   "fix_text": 15,
+   "fix_age_and_text": 7,
+   "ok": 10,
+   "fix_allergen": 25
+  },
+  "age_changes": [
+   "ovo_inteiro: nineMonths -> sixMonths",
+   "camarao: afterOneYear -> sixMonths",
+   "atum: nineMonths -> sixMonths",
+   "castanha_para: sixMonths -> afterOneYear",
+   "pao: sevenMonths -> sixMonths",
+   "pao_sirio: eightMonths -> sixMonths",
+   "queijo: nineMonths -> sixMonths"
+  ],
+  "allergen_flag_changes": [],
+  "app_level_findings": [
+   "Toda allergen_info do app usava regra antiga ('observe 3 dias') ou genérica, sem dizer para manter o alergênico na rotina nem procurar o pediatra antes em caso de eczema grave/alergia conhecida — padronizada aqui para 38 alimentos.",
+   "Strings ES antigas usam 'ano' em vez de 'año' ('despues de 1 ano') e 'pequenas' sem ñ — erro grave em espanhol; todos os textos novos corrigem.",
+   "Strings PT dos 16 alimentos originais (frango..leite_vaca) estão sem acentuação; textos novos acentuados.",
+   "lib/l10n/app_localizations.dart: as chaves genéricas allergenDefaultInfo (pt/en/es, usada pela food_detail_screen quando falta allergen_<id>) também dizem 'observe por 3 dias' e o es está sem acento — atualizar junto (fora do escopo por alimento).",
+   "AppLocalizations.get() cai no mapa 'pt' quando falta chave em en/es (não no inglês); hoje todas as chaves do escopo existem nos 3 mapas, mas chave nova precisa entrar nos 3.",
+   "Não existe faixa 'evitar/após 4 anos' no AgeGroup; itens como pipoca e oleaginosas inteiras dependem só do texto."
+  ]
+ },
+ "missing_high_value": [
+  {
+   "id": "mel",
+   "icon": "🍯",
+   "category": "grains (sugerir categoria 'other'/'avoid')",
+   "name": {
+    "pt": "Mel",
+    "en": "Honey",
+    "es": "Miel"
+   },
+   "name_pt": "Mel",
+   "min_age": "afterOneYear",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Nunca antes de 1 ano, nem cozido ou assado em bolos e pães: os esporos do botulismo resistem ao calor. Depois de 1 ano, pouca quantidade e de vez em quando, como qualquer açúcar.",
+    "en": "Never before 1 year, not even cooked or baked into cakes and bread: botulism spores survive heat. After 1 year, small amounts occasionally, like any sugar.",
+    "es": "Nunca antes del año, ni cocida ni horneada en bizcochos o panes: las esporas del botulismo resisten el calor. Después del año, poca cantidad y de vez en cuando, como cualquier azúcar."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Mel antes de 1 ano pode causar botulismo infantil, que é grave.",
+    "en": "Honey before age 1 can cause infant botulism, a serious illness.",
+    "es": "La miel antes del año puede causar botulismo infantil, que es grave."
+   },
+   "reason": "Pergunta nº 1 de pais em BLW e regra de segurança universal; ausente no app (e receitas podem conter mel).",
+   "sources": [
+    "nhs_foods_to_avoid",
+    "cdc_botulism",
+    "ss_honey"
+   ]
+  },
+  {
+   "id": "salsicha",
+   "icon": "🌭",
+   "category": "proteins",
+   "name": {
+    "pt": "Salsicha e embutidos",
+    "en": "Hot dogs and processed meats",
+    "es": "Salchichas y embutidos"
+   },
+   "name_pt": "Salsicha e embutidos",
+   "min_age": "afterOneYear",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Evite antes de 1 ano (muito sal e nitritos). Depois, raramente, bem cozida e cortada no comprimento em tiras finas. Nunca em rodelas. Vale para linguiça, presunto e mortadela.",
+    "en": "Avoid before 1 year (very salty, with nitrates). After that, rarely, fully cooked and cut lengthwise into thin strips. Never in coins. Same for sausages, ham and bologna.",
+    "es": "Evítalas antes del año (mucha sal y nitritos). Después, rara vez, bien cocidas y cortadas a lo largo en tiras finas. Nunca en rodajas. Igual para chorizo, jamón y mortadela."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Salsicha em rodelas é uma das principais causas de morte por engasgo em crianças pequenas.",
+    "en": "Hot dog coins are a leading cause of choking deaths in young children.",
+    "es": "La salchicha en rodajas es una de las principales causas de muerte por atragantamiento en niños pequeños."
+   },
+   "reason": "Pergunta frequente; principal causa de engasgo fatal citada pela AAP; Guia 2019 desaconselha ultraprocessados.",
+   "sources": [
+    "ss_hot_dog",
+    "aap_choking",
+    "guia_ms_2019"
+   ]
+  },
+  {
+   "id": "pipoca",
+   "icon": "🍿",
+   "category": "grains",
+   "name": {
+    "pt": "Pipoca",
+    "en": "Popcorn",
+    "es": "Palomitas"
+   },
+   "name_pt": "Pipoca",
+   "min_age": "afterOneYear",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Não ofereça antes dos 4 anos: casca e grãos não estourados podem ir para a via aérea. Para bebês, use milho em polenta, cuscuz de milho ou espiga cozida raspada.",
+    "en": "Do not offer before age 4: hulls and unpopped kernels can be inhaled. For babies, use corn as polenta, corn couscous or kernels scraped off a cooked cob.",
+    "es": "No la ofrezcas antes de los 4 años: cáscaras y granos sin reventar pueden aspirarse. Para bebés, usa el maíz en polenta, cuscús de maíz o granos raspados de la mazorca cocida."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Pipoca está na lista de alimentos de engasgo da AAP até os 4 anos.",
+    "en": "Popcorn is on the AAP choking-hazard list until age 4.",
+    "es": "Las palomitas están en la lista de riesgo de atragantamiento de la AAP hasta los 4 años."
+   },
+   "reason": "Pais perguntam muito; o enum não tem 'após 4 anos', então registrar como afterOneYear com o aviso explícito de 4 anos (ou criar faixa 'avoid').",
+   "sources": [
+    "aap_choking",
+    "ss_popcorn",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "biscoito_arroz",
+   "icon": "🍘",
+   "category": "grains",
+   "name": {
+    "pt": "Biscoito de arroz",
+    "en": "Rice cakes",
+    "es": "Tortitas de arroz"
+   },
+   "name_pt": "Biscoito de arroz",
+   "min_age": "sixMonths",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Escolha os finos, sem sal e sem açúcar, que derretem com saliva; quebre em tiras ou passe uma pasta úmida por cima. Ofereça de vez em quando, não todo dia, por causa do arsênio do arroz.",
+    "en": "Choose thin, unsalted, unsweetened ones that dissolve with saliva; break into strips or top with a moist spread. Offer occasionally, not daily, because of arsenic in rice.",
+    "es": "Elige las finas, sin sal ni azúcar, que se deshacen con saliva; pártelas en tiras o úntales una crema húmeda. Ofrécelas de vez en cuando, no a diario, por el arsénico del arroz."
+   },
+   "is_allergen": false,
+   "allergen_info": null,
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Pedaços secos e duros podem engasgar; nunca versões com xarope de arroz ou cobertura doce.",
+    "en": "Dry hard pieces can choke; avoid versions with rice syrup or sweet coatings.",
+    "es": "Los trozos secos y duros pueden atragantar; evita las versiones con sirope de arroz o cobertura dulce."
+   },
+   "reason": "Lanche BLW muito comum; AAP alerta para arsênio em produtos de arroz e xarope de arroz.",
+   "sources": [
+    "aap_arsenic",
+    "nhs_foods_to_avoid"
+   ]
+  },
+  {
+   "id": "bebidas_vegetais",
+   "icon": "🥛",
+   "category": "dairy",
+   "name": {
+    "pt": "Bebidas vegetais (arroz, aveia, amêndoa, soja)",
+    "en": "Plant-based drinks (rice, oat, almond, soy)",
+    "es": "Bebidas vegetales (arroz, avena, almendra, soja)"
+   },
+   "name_pt": "Bebidas vegetais (arroz, aveia, amêndoa, soja)",
+   "min_age": "afterOneYear",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Antes de 1 ano, só em preparações e em pequena quantidade. Depois, como bebida, só soja enriquecida com cálcio, sem açúcar, com orientação do pediatra. Bebida de arroz: nunca antes dos 5 anos.",
+    "en": "Before 1 year, only in small amounts in cooking. After that, as a drink, only unsweetened calcium-fortified soy, with your pediatrician's advice. Rice drink: never before age 5.",
+    "es": "Antes del año, solo en poca cantidad en preparaciones. Después, como bebida, solo soja enriquecida con calcio y sin azúcar, con orientación del pediatra. Bebida de arroz: nunca antes de los 5 años."
+   },
+   "is_allergen": true,
+   "allergen_info": {
+    "pt": "Bebidas de soja e de amêndoa contêm alergênicos (soja, oleaginosas). Introduza o alimento de origem antes, um por vez, e observe por 2 horas. Alergia conhecida: fale com o pediatra.",
+    "en": "Soy and almond drinks contain allergens (soy, tree nuts). Introduce the source food first, one at a time, and watch for 2 hours. Known allergy: talk to your pediatrician.",
+    "es": "Las bebidas de soja y de almendra contienen alérgenos (soja, frutos secos). Introduce antes el alimento de origen, uno a la vez, y observa 2 horas. Alergia conocida: habla con el pediatra."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Bebidas vegetais não substituem leite materno ou fórmula; a de arroz tem arsênio.",
+    "en": "Plant drinks do not replace breast milk or formula; rice drink contains arsenic.",
+    "es": "Las bebidas vegetales no sustituyen la leche materna ni la fórmula; la de arroz tiene arsénico."
+   },
+   "reason": "Pergunta comum de pais com bebê com APLV ou família vegana; NHS proíbe bebida de arroz <5 anos e AAP desaconselha como substituto do leite.",
+   "sources": [
+    "nhs_foods_to_avoid",
+    "aap_arsenic",
+    "aap_cows_milk",
+    "ss_oat_milk"
+   ]
+  }
+ ]
+}

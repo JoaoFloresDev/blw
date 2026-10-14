@@ -1,0 +1,551 @@
+{
+ "generated": "2026-10-14",
+ "source": "lib/data/food_recipe_matcher.dart relatedRecipeIds(), dumped by running the Dart code over allFoods x PT recipes (identical to the Python prototype)",
+ "method": "accent-free, whole-word match on PT ingredients (optional plural s/es), per-food exclusions (batata vs batata-doce, leite vs leite materno/de coco, ovo vs ovo de codorna, couve vs couve-flor, peixe vs peixe-espada...); restricted foods return no recipes",
+ "counts": {
+  "foods": 140,
+  "foods_with_recipes": 61,
+  "recipes_pt": 62
+ },
+ "changes_vs_previous_algorithm": {
+  "maca": {
+   "removed": [
+    "macarrao_molho",
+    "macarrao_molho_legumes",
+    "sopa_feijao_macarrao",
+    "sopa_mandioca_frango"
+   ],
+   "added": []
+  },
+  "frango": {
+   "removed": [],
+   "added": [
+    "sopa_mandioca_frango"
+   ]
+  },
+  "peixe": {
+   "removed": [],
+   "added": [
+    "salmao_assado_batata_doce"
+   ]
+  },
+  "ovo_inteiro": {
+   "removed": [],
+   "added": [
+    "bolinho_espinafre_batata",
+    "bolinho_legumes_assado",
+    "bolinho_tilapia_assado",
+    "bolo_cenoura_banana",
+    "cuscuz_milho_ovo",
+    "fritada_forno_abobrinha",
+    "nhoque_mandioquinha_sugo",
+    "omelete_legumes",
+    "ovo_mexido",
+    "panqueca_banana",
+    "panqueca_trigo_sarraceno",
+    "pao_banana_sem_acucar",
+    "torta_liquidificador_legumes"
+   ]
+  },
+  "queijo": {
+   "removed": [],
+   "added": [
+    "mini_pizza_pao_sirio"
+   ]
+  },
+  "leite_vaca": {
+   "removed": [],
+   "added": [
+    "escondidinho_mandioca_carne",
+    "mingau_milho_verde",
+    "torta_liquidificador_legumes"
+   ]
+  },
+  "batata": {
+   "removed": [
+    "bolinho_batata",
+    "figado_frango_batata_doce",
+    "palitos_legumes",
+    "peixe_legumes",
+    "salmao_assado_batata_doce"
+   ],
+   "added": []
+  },
+  "milho": {
+   "removed": [],
+   "added": [
+    "polenta_palitos"
+   ]
+  },
+  "gergelim": {
+   "removed": [],
+   "added": [
+    "homus_bebe"
+   ]
+  },
+  "polenta": {
+   "removed": [],
+   "added": [
+    "polenta_palitos"
+   ]
+  },
+  "cuscuz": {
+   "removed": [],
+   "added": [
+    "cuscuz_frango",
+    "cuscuz_milho_ovo"
+   ]
+  },
+  "pao_integral": {
+   "removed": [
+    "mini_pizza_pao_sirio"
+   ],
+   "added": []
+  }
+ },
+ "food_to_recipes": {
+  "banana": [
+   "panqueca_banana",
+   "banana_canela",
+   "frutas_iogurte",
+   "torrada_banana",
+   "banana_pasta_amendoim",
+   "panqueca_trigo_sarraceno",
+   "tapioca_recheada",
+   "cookie_banana_aveia",
+   "pao_banana_sem_acucar",
+   "bolo_cenoura_banana"
+  ],
+  "abacate": [
+   "abacate_amassado"
+  ],
+  "manga": [
+   "frutas_iogurte",
+   "iogurte_grego_frutas",
+   "pudim_chia_manga"
+  ],
+  "pera": [
+   "mingau_painco_pera"
+  ],
+  "mamao": [],
+  "melao": [],
+  "melancia": [],
+  "maca": [],
+  "morango": [
+   "frutas_iogurte",
+   "iogurte_grego_frutas"
+  ],
+  "kiwi": [],
+  "laranja": [],
+  "batata_doce": [
+   "peixe_legumes",
+   "palitos_legumes",
+   "bolinho_batata",
+   "salmao_assado_batata_doce",
+   "figado_frango_batata_doce"
+  ],
+  "cenoura": [
+   "pure_batata_cenoura",
+   "frango_desfiado",
+   "sopa_legumes",
+   "palitos_legumes",
+   "quinoa_legumes",
+   "macarrao_molho_legumes",
+   "peixe_papillote",
+   "hamburguer_frango_cenoura",
+   "bolinho_legumes_assado",
+   "sopa_feijao_macarrao",
+   "picadinho_carne_legumes",
+   "torta_liquidificador_legumes",
+   "bolo_cenoura_banana"
+  ],
+  "abobora": [
+   "carne_moida",
+   "sopa_legumes"
+  ],
+  "chuchu": [
+   "sopa_feijao_macarrao"
+  ],
+  "brocolis": [
+   "peixe_legumes",
+   "arroz_brocolis_queijo",
+   "bolinho_legumes_assado",
+   "torta_liquidificador_legumes"
+  ],
+  "couve_flor": [],
+  "abobrinha": [
+   "frango_desfiado",
+   "sopa_legumes",
+   "palitos_legumes",
+   "quinoa_legumes",
+   "macarrao_molho_legumes",
+   "peixe_papillote",
+   "fritada_forno_abobrinha",
+   "bolinho_legumes_assado",
+   "mini_pizza_pao_sirio"
+  ],
+  "vagem": [
+   "picadinho_carne_legumes"
+  ],
+  "beterraba": [],
+  "inhame": [],
+  "tomate": [
+   "macarrao_molho",
+   "omelete_legumes",
+   "macarrao_molho_legumes",
+   "polenta_mole_carne",
+   "carne_panela_mandioca",
+   "escondidinho_mandioca_carne",
+   "pescada_molho_tomate_arroz",
+   "strogonoff_frango_iogurte",
+   "picadinho_carne_legumes",
+   "nhoque_mandioquinha_sugo",
+   "sardinha_pressao_torradinha",
+   "galinhada_familia",
+   "mini_pizza_pao_sirio"
+  ],
+  "pepino": [],
+  "frango": [
+   "frango_desfiado",
+   "sopa_mandioca_frango",
+   "cuscuz_frango",
+   "frango_mandioquinha",
+   "figado_frango_batata_doce",
+   "hamburguer_frango_cenoura",
+   "strogonoff_frango_iogurte",
+   "torta_liquidificador_legumes",
+   "galinhada_familia"
+  ],
+  "carne_bovina": [
+   "carne_moida",
+   "almondegas_macias",
+   "polenta_mole_carne",
+   "carne_panela_mandioca",
+   "escondidinho_mandioca_carne",
+   "picadinho_carne_legumes"
+  ],
+  "gema_ovo": [],
+  "peixe": [
+   "peixe_legumes",
+   "salmao_assado_batata_doce",
+   "peixe_papillote",
+   "bolinho_tilapia_assado",
+   "pescada_molho_tomate_arroz",
+   "sardinha_pressao_torradinha"
+  ],
+  "feijao": [
+   "bolinho_arroz_feijao",
+   "feijao_arroz_amassadinho",
+   "sopa_feijao_macarrao"
+  ],
+  "lentilha": [
+   "lentilha_cremosa_arroz"
+  ],
+  "grao_de_bico": [
+   "homus_bebe",
+   "falafel_assado_grao_de_bico"
+  ],
+  "ovo_inteiro": [
+   "panqueca_banana",
+   "ovo_mexido",
+   "omelete_legumes",
+   "bolinho_espinafre_batata",
+   "panqueca_trigo_sarraceno",
+   "bolinho_tilapia_assado",
+   "fritada_forno_abobrinha",
+   "cuscuz_milho_ovo",
+   "bolinho_legumes_assado",
+   "torta_liquidificador_legumes",
+   "pao_banana_sem_acucar",
+   "nhoque_mandioquinha_sugo",
+   "bolo_cenoura_banana"
+  ],
+  "camarao": [],
+  "arroz": [
+   "bolinho_arroz_feijao",
+   "lentilha_cremosa_arroz",
+   "arroz_brocolis_queijo",
+   "feijao_arroz_amassadinho",
+   "pescada_molho_tomate_arroz",
+   "strogonoff_frango_iogurte",
+   "galinhada_familia"
+  ],
+  "aveia": [
+   "panqueca_banana",
+   "mingau_aveia",
+   "bolinho_arroz_feijao",
+   "bolinho_batata",
+   "bolinho_espinafre_batata",
+   "bolinho_tilapia_assado",
+   "cookie_banana_aveia",
+   "hamburguer_frango_cenoura",
+   "bolinho_legumes_assado",
+   "pao_banana_sem_acucar",
+   "falafel_assado_grao_de_bico"
+  ],
+  "macarrao": [
+   "macarrao_molho",
+   "macarrao_molho_legumes",
+   "sopa_feijao_macarrao"
+  ],
+  "pao": [
+   "torrada_banana",
+   "sardinha_pressao_torradinha",
+   "mini_pizza_pao_sirio"
+  ],
+  "quinoa": [
+   "quinoa_legumes"
+  ],
+  "iogurte_natural": [
+   "frutas_iogurte",
+   "strogonoff_frango_iogurte",
+   "falafel_assado_grao_de_bico"
+  ],
+  "queijo": [
+   "arroz_brocolis_queijo",
+   "fritada_forno_abobrinha",
+   "bolinho_legumes_assado",
+   "escondidinho_mandioca_carne",
+   "mini_pizza_pao_sirio"
+  ],
+  "leite_vaca": [
+   "mingau_milho_verde",
+   "escondidinho_mandioca_carne",
+   "torta_liquidificador_legumes"
+  ],
+  "uva": [],
+  "pessego": [],
+  "ameixa": [],
+  "abacaxi": [],
+  "coco": [
+   "pudim_chia_manga"
+  ],
+  "mirtilo": [
+   "iogurte_grego_frutas"
+  ],
+  "framboesa": [],
+  "amora": [],
+  "cereja": [],
+  "tangerina": [],
+  "goiaba": [],
+  "caqui": [],
+  "damasco": [],
+  "banana_da_terra": [],
+  "maracuja": [],
+  "batata": [
+   "pure_batata_cenoura",
+   "sopa_legumes",
+   "bolinho_espinafre_batata",
+   "almondegas_macias",
+   "bolinho_tilapia_assado",
+   "picadinho_carne_legumes"
+  ],
+  "espinafre": [
+   "omelete_legumes",
+   "bolinho_espinafre_batata"
+  ],
+  "couve": [
+   "sopa_feijao_macarrao"
+  ],
+  "ervilha": [
+   "pure_ervilha_hortela",
+   "galinhada_familia"
+  ],
+  "milho": [
+   "polenta_palitos",
+   "polenta_mole_carne",
+   "mingau_milho_verde",
+   "cuscuz_milho_ovo"
+  ],
+  "pimentao": [],
+  "berinjela": [],
+  "quiabo": [],
+  "repolho": [],
+  "cebola": [
+   "carne_moida",
+   "macarrao_molho",
+   "lentilha_cremosa_arroz",
+   "quinoa_legumes",
+   "almondegas_macias",
+   "sopa_mandioca_frango",
+   "macarrao_molho_legumes",
+   "feijao_arroz_amassadinho",
+   "polenta_mole_carne",
+   "frango_mandioquinha",
+   "figado_frango_batata_doce",
+   "carne_panela_mandioca",
+   "hamburguer_frango_cenoura",
+   "escondidinho_mandioca_carne",
+   "pescada_molho_tomate_arroz",
+   "strogonoff_frango_iogurte",
+   "picadinho_carne_legumes",
+   "falafel_assado_grao_de_bico",
+   "sardinha_pressao_torradinha",
+   "galinhada_familia"
+  ],
+  "alho": [
+   "lentilha_cremosa_arroz",
+   "almondegas_macias",
+   "sopa_mandioca_frango",
+   "macarrao_molho_legumes",
+   "feijao_arroz_amassadinho",
+   "polenta_mole_carne",
+   "frango_mandioquinha",
+   "carne_panela_mandioca",
+   "escondidinho_mandioca_carne",
+   "pescada_molho_tomate_arroz",
+   "picadinho_carne_legumes",
+   "falafel_assado_grao_de_bico",
+   "galinhada_familia"
+  ],
+  "cogumelo": [],
+  "mandioca": [
+   "sopa_mandioca_frango",
+   "carne_panela_mandioca",
+   "escondidinho_mandioca_carne"
+  ],
+  "couve_bruxelas": [],
+  "mandioquinha": [
+   "frango_mandioquinha",
+   "nhoque_mandioquinha_sugo"
+  ],
+  "carne_suina": [],
+  "peru": [],
+  "cordeiro": [],
+  "figado": [
+   "figado_frango_batata_doce"
+  ],
+  "tilapia": [
+   "peixe_legumes",
+   "peixe_papillote",
+   "bolinho_tilapia_assado"
+  ],
+  "salmao": [
+   "salmao_assado_batata_doce"
+  ],
+  "sardinha": [
+   "sardinha_pressao_torradinha"
+  ],
+  "atum": [],
+  "tofu": [
+   "tirinhas_tofu"
+  ],
+  "edamame": [],
+  "amendoim": [
+   "banana_pasta_amendoim"
+  ],
+  "castanha_caju": [],
+  "amendoa": [],
+  "nozes": [],
+  "gergelim": [
+   "homus_bebe"
+  ],
+  "arroz_integral": [],
+  "polenta": [
+   "polenta_palitos",
+   "polenta_mole_carne"
+  ],
+  "cuscuz": [
+   "cuscuz_frango",
+   "cuscuz_milho_ovo"
+  ],
+  "tapioca": [
+   "tapioca_recheada"
+  ],
+  "cevada": [],
+  "bulgur": [],
+  "centeio": [],
+  "chia": [
+   "pudim_chia_manga"
+  ],
+  "linhaca": [],
+  "pao_integral": [
+   "torrada_banana",
+   "sardinha_pressao_torradinha"
+  ],
+  "queijo_cottage": [],
+  "ricota": [
+   "arroz_brocolis_queijo"
+  ],
+  "kefir": [],
+  "manteiga": [
+   "ovo_mexido",
+   "cuscuz_milho_ovo",
+   "escondidinho_mandioca_carne"
+  ],
+  "cream_cheese": [],
+  "nectarina": [],
+  "figo": [],
+  "lichia": [],
+  "graviola": [],
+  "nabo": [],
+  "rabanete": [],
+  "acelga": [],
+  "aspargo": [],
+  "funcho": [],
+  "ervilha_torta": [],
+  "ovo_codorna": [],
+  "carne_moida": [
+   "carne_moida",
+   "almondegas_macias",
+   "polenta_mole_carne",
+   "escondidinho_mandioca_carne"
+  ],
+  "castanha_para": [],
+  "pistache": [],
+  "macadamia": [],
+  "painco": [
+   "mingau_painco_pera"
+  ],
+  "trigo_sarraceno": [
+   "panqueca_trigo_sarraceno"
+  ],
+  "pao_sirio": [
+   "mini_pizza_pao_sirio"
+  ],
+  "iogurte_grego": [
+   "iogurte_grego_frutas"
+  ],
+  "queijo_fresco": [
+   "arroz_brocolis_queijo"
+  ],
+  "acerola": [],
+  "acai": [],
+  "pescada": [
+   "peixe_legumes",
+   "peixe_papillote",
+   "pescada_molho_tomate_arroz"
+  ],
+  "alface": [],
+  "ervas_frescas": [
+   "frango_desfiado",
+   "macarrao_molho",
+   "salmao_assado_batata_doce",
+   "pure_ervilha_hortela",
+   "peixe_papillote",
+   "frango_mandioquinha",
+   "bolinho_tilapia_assado",
+   "carne_panela_mandioca",
+   "hamburguer_frango_cenoura",
+   "pescada_molho_tomate_arroz",
+   "nhoque_mandioquinha_sugo",
+   "falafel_assado_grao_de_bico",
+   "galinhada_familia"
+  ],
+  "pao_de_queijo": [],
+  "uva_passa": [],
+  "azeitona": [],
+  "jabuticaba": [],
+  "roma": [],
+  "aipo": [],
+  "mel": [],
+  "salsicha": [],
+  "pipoca": [],
+  "biscoito_arroz": [],
+  "bebidas_vegetais": [],
+  "suco_fruta": [],
+  "iogurte_com_sabor": [],
+  "biscoito_industrializado": [],
+  "cafe_cha": []
+ }
+}

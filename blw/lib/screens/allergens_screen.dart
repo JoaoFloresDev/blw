@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/food_log.dart';
 import '../providers/food_log_provider.dart';
 import '../l10n/app_localizations.dart';
@@ -27,13 +29,20 @@ class AllergensScreen extends StatelessWidget {
         return l10n.tenToTwelveMonths;
       case AgeGroup.afterOneYear:
         return l10n.afterOneYear;
+      case AgeGroup.twoYears:
+        return l10n.twoYears;
+      case AgeGroup.fourYears:
+        return l10n.fourYears;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final allergenFoods = getAllergenFoods();
+    // Foods to delay or avoid (flavored yogurt, packaged biscuits...) are not
+    // allergen-introduction foods.
+    final allergenFoods =
+        getAllergenFoods().where((food) => !food.isRestricted).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -54,6 +63,10 @@ class AllergensScreen extends StatelessWidget {
           _buildInfoCard(context, l10n),
           const SizedBox(height: 16),
           _buildIntroductionGuide(context, l10n),
+          const SizedBox(height: 16),
+          _buildMildSignsCard(l10n),
+          const SizedBox(height: 16),
+          _buildEmergencyCard(context, l10n),
           const SizedBox(height: 24),
           Text(
             l10n.allergenicFoods,
@@ -70,7 +83,7 @@ class AllergensScreen extends StatelessWidget {
 
   Widget _buildInfoCard(BuildContext context, AppLocalizations l10n) {
     return Card(
-      color: Colors.red[50],
+      color: Colors.blue[50],
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -79,7 +92,7 @@ class AllergensScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.info, color: Colors.red[700]),
+                Icon(Icons.info, color: Colors.blue[700]),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -87,7 +100,7 @@ class AllergensScreen extends StatelessWidget {
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
-                      color: Colors.red[700],
+                      color: Colors.blue[800],
                     ),
                   ),
                 ),
@@ -95,9 +108,18 @@ class AllergensScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              l10n.allergensExplanation,
+              l10n.get('safetyAllergensIntro'),
               style: TextStyle(
-                color: Colors.red[900],
+                color: Colors.blue[900],
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              l10n.get('safetyAllergensDoctorFirst'),
+              style: TextStyle(
+                color: Colors.blue[900],
+                fontWeight: FontWeight.w600,
                 height: 1.5,
               ),
             ),
@@ -119,22 +141,135 @@ class AllergensScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.checklist, color: Colors.blue),
                 const SizedBox(width: 8),
-                Text(
-                  l10n.howToIntroduce,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                Expanded(
+                  child: Text(
+                    l10n.howToIntroduce,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            _buildStep('1', l10n.step1),
-            _buildStep('2', l10n.step2),
-            _buildStep('3', l10n.step3),
-            _buildStep('4', l10n.step4),
-            _buildStep('5', l10n.step5),
+            for (final (index, step) in l10n.getList('safetyAllergensItem').indexed)
+              _buildStep('${index + 1}', step),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMildSignsCard(AppLocalizations l10n) {
+    return Card(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.visibility, color: Colors.orange[700]),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.get('safetyAllergensMildTitle'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              l10n.get('safetyAllergensMildText'),
+              style: const TextStyle(height: 1.5),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmergencyCard(BuildContext context, AppLocalizations l10n) {
+    final isPortuguese = Localizations.localeOf(context).languageCode == 'pt';
+    return Semantics(
+      identifier: 'allergens.emergency',
+      container: true,
+      child: Card(
+        color: Colors.red[50],
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: Colors.red.shade200),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.emergency, color: Colors.red[700]),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.get('safetyAllergensEmergencyTitle'),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: Colors.red[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                l10n.get('safetyAllergensEmergencyText'),
+                style: TextStyle(
+                  color: Colors.red[900],
+                  fontWeight: FontWeight.w600,
+                  height: 1.5,
+                ),
+              ),
+              if (isPortuguese) ...[
+                const SizedBox(height: 12),
+                Semantics(
+                  identifier: 'allergens.callEmergency',
+                  button: true,
+                  label: l10n.safetyCallEmergency,
+                  child: CupertinoButton(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    minimumSize: const Size(44, 44),
+                    color: Colors.red[600],
+                    borderRadius: BorderRadius.circular(12),
+                    onPressed: () => launchUrl(Uri(scheme: 'tel', path: '192')),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(CupertinoIcons.phone_fill, size: 18, color: Colors.white),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            l10n.safetyCallEmergency,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -226,7 +361,9 @@ class AllergensScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          l10n.fromAge(_getAgeName(context, food.minimumAge)),
+                          food.minimumAge == AgeGroup.afterOneYear
+                              ? l10n.fromOneYear
+                              : l10n.fromAge(_getAgeName(context, food.minimumAge)),
                           style: TextStyle(
                             color: Colors.grey[600],
                             fontSize: 13,

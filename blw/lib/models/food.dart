@@ -4,6 +4,7 @@ enum FoodCategory {
   proteins,
   grains,
   dairy,
+  other,
 }
 
 enum AgeGroup {
@@ -13,6 +14,14 @@ enum AgeGroup {
   nineMonths,
   tenToTwelveMonths,
   afterOneYear,
+  twoYears,
+  fourYears,
+}
+
+enum ChokingRisk {
+  low,
+  moderate,
+  high,
 }
 
 extension FoodCategoryExtension on FoodCategory {
@@ -28,6 +37,8 @@ extension FoodCategoryExtension on FoodCategory {
         return 'Cereais e Graos';
       case FoodCategory.dairy:
         return 'Laticinios';
+      case FoodCategory.other:
+        return 'Outros';
     }
   }
 
@@ -43,6 +54,8 @@ extension FoodCategoryExtension on FoodCategory {
         return '🌾';
       case FoodCategory.dairy:
         return '🧀';
+      case FoodCategory.other:
+        return '🍯';
     }
   }
 }
@@ -61,7 +74,11 @@ extension AgeGroupExtension on AgeGroup {
       case AgeGroup.tenToTwelveMonths:
         return '10-12 meses';
       case AgeGroup.afterOneYear:
-        return 'Apos 1 ano';
+        return 'Após 1 ano';
+      case AgeGroup.twoYears:
+        return '2 anos';
+      case AgeGroup.fourYears:
+        return '4 anos';
     }
   }
 }
@@ -75,6 +92,11 @@ class Food {
   final String preparationTip;
   final bool isAllergen;
   final String? allergenInfo;
+  final ChokingRisk chokingRisk;
+
+  /// Foods to delay or limit (honey, processed meats, popcorn...): listed for
+  /// guidance, never offered as a "try next" suggestion.
+  final bool isRestricted;
 
   const Food({
     required this.id,
@@ -85,5 +107,7 @@ class Food {
     required this.preparationTip,
     this.isAllergen = false,
     this.allergenInfo,
+    this.chokingRisk = ChokingRisk.low,
+    this.isRestricted = false,
   });
 }

@@ -18,7 +18,8 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   // MARK: - Constants
-  static const int _featurePageCount = 3;
+  static const int _featurePageCount = 4;
+  static const int _safetyPageIndex = 3;
 
   // MARK: - Properties
   final PageController _pageController = PageController();
@@ -160,6 +161,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         title: l10n.onboardingTitle3,
         description: l10n.onboardingDesc3,
       ),
+      _OnboardingPageData(
+        icon: CupertinoIcons.shield_lefthalf_fill,
+        title: l10n.onboardingTitle4,
+        description: l10n.onboardingDesc4,
+        bullets: l10n.getList('onboardingSafetyItem'),
+        ctaLabel: l10n.onboardingSafetyCta,
+      ),
     ];
 
     return Scaffold(
@@ -169,6 +177,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         physics: const NeverScrollableScrollPhysics(),
         onPageChanged: (index) {
           AnalyticsService.onboardingStepViewed(index);
+          // Seeing the safety page here replaces the one-time sheet shown to
+          // users who onboarded before it existed.
+          if (index == _safetyPageIndex) StorageService.setSafetyIntroSeen();
           setState(() => _currentPage = index);
         },
         itemCount: pages.length,
@@ -286,60 +297,127 @@ class _OnboardingFeaturePageState extends State<_OnboardingFeaturePage>
 
   // MARK: - Subviews
   Widget _buildContent() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+    final compact = widget.data.bullets.isNotEmpty;
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: _buildContentColumn(compact),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContentColumn(bool compact) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _buildIcon(compact: compact),
+        SizedBox(height: compact ? 28 : 44),
+        AnimatedSlide(
+          offset: _showTitle ? Offset.zero : const Offset(0, 0.15),
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOut,
+          child: AnimatedOpacity(
+            opacity: _showTitle ? 1 : 0,
+            duration: const Duration(milliseconds: 500),
+            child: Text(
+              widget.data.title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 29,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+                color: Colors.white,
+                height: 1.2,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        AnimatedSlide(
+          offset: _showDescription ? Offset.zero : const Offset(0, 0.15),
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOut,
+          child: AnimatedOpacity(
+            opacity: _showDescription ? 1 : 0,
+            duration: const Duration(milliseconds: 500),
+            child: Column(
+              children: [
+                if (compact) ...[
+                  _buildBullets(),
+                  const SizedBox(height: 16),
+                ],
+                Text(
+                  widget.data.description,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: compact ? 15 : 17,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.white.withValues(alpha: 0.92),
+                    height: 1.5,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+
+  Widget _buildBullets() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildIcon(),
-          const SizedBox(height: 44),
-          AnimatedSlide(
-            offset: _showTitle ? Offset.zero : const Offset(0, 0.15),
-            duration: const Duration(milliseconds: 500),
-            curve: Curves.easeOut,
-            child: AnimatedOpacity(
-              opacity: _showTitle ? 1 : 0,
-              duration: const Duration(milliseconds: 500),
-              child: Text(
-                widget.data.title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 29,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                  color: Colors.white,
-                  height: 1.2,
-                ),
+          for (final bullet in widget.data.bullets)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: Icon(
+                      CupertinoIcons.checkmark_circle_fill,
+                      size: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      bullet,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                        height: 1.4,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          AnimatedSlide(
-            offset: _showDescription ? Offset.zero : const Offset(0, 0.15),
-            duration: const Duration(milliseconds: 500),
-            curve: Curves.easeOut,
-            child: AnimatedOpacity(
-              opacity: _showDescription ? 1 : 0,
-              duration: const Duration(milliseconds: 500),
-              child: Text(
-                widget.data.description,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.white.withValues(alpha: 0.92),
-                  height: 1.5,
-                  letterSpacing: -0.2,
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildIcon() {
+  Widget _buildIcon({bool compact = false}) {
+    final outer = compact ? 150.0 : 196.0;
+    final inner = compact ? 124.0 : 164.0;
     return AnimatedOpacity(
       opacity: _showIcon ? 1 : 0,
       duration: const Duration(milliseconds: 500),
@@ -355,16 +433,16 @@ class _OnboardingFeaturePageState extends State<_OnboardingFeaturePage>
             alignment: Alignment.center,
             children: [
               Container(
-                width: 196,
-                height: 196,
+                width: outer,
+                height: outer,
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.13),
                   shape: BoxShape.circle,
                 ),
               ),
               Container(
-                width: 164,
-                height: 164,
+                width: inner,
+                height: inner,
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.20),
                   shape: BoxShape.circle,
@@ -378,7 +456,7 @@ class _OnboardingFeaturePageState extends State<_OnboardingFeaturePage>
                   fit: BoxFit.contain,
                 )
               else
-                Icon(widget.data.icon, size: 58, color: Colors.white),
+                Icon(widget.data.icon, size: compact ? 56 : 58, color: Colors.white),
             ],
           ),
         ),
@@ -397,42 +475,53 @@ class _OnboardingFeaturePageState extends State<_OnboardingFeaturePage>
           onTapUp: (_) => setState(() => _isButtonPressed = false),
           onTapCancel: () => setState(() => _isButtonPressed = false),
           onTap: widget.onNext,
-          child: AnimatedScale(
-            scale: _isButtonPressed ? 0.95 : 1.0,
-            duration: const Duration(milliseconds: 150),
-            child: Container(
-              width: double.infinity,
-              height: 56,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.12),
-                    blurRadius: 14,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    widget.l10n.next,
-                    style: const TextStyle(
-                      color: Color(0xFF1B9A43),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.3,
+          child: Semantics(
+            identifier: widget.data.ctaLabel != null
+                ? 'onboarding.safety.acknowledge'
+                : 'onboarding.next',
+            button: true,
+            child: AnimatedScale(
+              scale: _isButtonPressed ? 0.95 : 1.0,
+              duration: const Duration(milliseconds: 150),
+              child: Container(
+                width: double.infinity,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.12),
+                      blurRadius: 14,
+                      offset: const Offset(0, 6),
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  const Icon(
-                    CupertinoIcons.chevron_right,
-                    color: Color(0xFF1B9A43),
-                    size: 18,
-                  ),
-                ],
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        widget.data.ctaLabel ?? widget.l10n.next,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Color(0xFF1B9A43),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.3,
+                        ),
+                      ),
+                    ),
+                    if (widget.data.ctaLabel == null) ...[
+                      const SizedBox(width: 6),
+                      const Icon(
+                        CupertinoIcons.chevron_right,
+                        color: Color(0xFF1B9A43),
+                        size: 18,
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -469,11 +558,15 @@ class _OnboardingPageData {
   final String? image;
   final String title;
   final String description;
+  final List<String> bullets;
+  final String? ctaLabel;
 
   _OnboardingPageData({
     required this.icon,
     this.image,
     required this.title,
     required this.description,
+    this.bullets = const [],
+    this.ctaLabel,
   });
 }

@@ -1,0 +1,2067 @@
+{
+ "scope": "fruits+vegetables",
+ "audited_on": "2026-10-14",
+ "food_count_in_source": 63,
+ "food_count_audited": 63,
+ "notes": [
+  "The UI (food_detail_screen.dart) shows the age badge (minimumAge), the category and the localized prep_<id> from app_localizations.dart (pt/en/es). Any other device language resolves to English (main.dart localeResolutionCallback); a key missing in a map falls back to pt. The preparationTip field in foods_data.dart is NOT shown and should be kept in sync with the pt text.",
+  "new_min_age follows official guidance that fruits and vegetables can start at 6 months with age-appropriate preparation (NHS, WHO 2023, MS 2019, Solid Starts). Kept later on purpose: lichia (afterOneYear) and graviola (nineMonths) - conservative, not contradicted by any source.",
+  "No fruit or vegetable needs a later age. The danger is in the SHAPE and TEXTURE, so every new_prep states shape by age."
+ ],
+ "sources": [
+  {
+   "id": "cdc_choking",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+  },
+  {
+   "id": "cdc_foods_6_24",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/index.html"
+  },
+  {
+   "id": "aap_choking",
+   "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+  },
+  {
+   "id": "nhs_prep",
+   "url": "https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/preparing-food-safely/"
+  },
+  {
+   "id": "nhs_avoid",
+   "url": "https://www.nhs.uk/conditions/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+  },
+  {
+   "id": "who_cf_2023",
+   "url": "https://www.who.int/publications/i/item/9789240081864"
+  },
+  {
+   "id": "ms_guia_2019",
+   "url": "https://edisciplinas.usp.br/pluginfile.php/5633116/mod_resource/content/1/Guia%20Alimentar%20para%20crian%C3%A7as%20menores%20de%202%20anos.pdf"
+  },
+  {
+   "id": "solidstarts_watermelon",
+   "url": "https://solidstarts.com/foods/watermelon/"
+  },
+  {
+   "id": "solidstarts_garlic",
+   "url": "https://solidstarts.com/foods/garlic/"
+  },
+  {
+   "id": "solidstarts_apple",
+   "url": "https://solidstarts.com/foods/apple/"
+  },
+  {
+   "id": "solidstarts_cucumber",
+   "url": "https://solidstarts.com/foods/cucumber/"
+  },
+  {
+   "id": "solidstarts_carrots",
+   "url": "https://solidstarts.com/foods/carrots/"
+  },
+  {
+   "id": "solidstarts_strawberry",
+   "url": "https://solidstarts.com/foods/strawberry/"
+  },
+  {
+   "id": "solidstarts_kiwi",
+   "url": "https://solidstarts.com/foods/kiwi/"
+  },
+  {
+   "id": "solidstarts_tomato",
+   "url": "https://solidstarts.com/foods/tomato/"
+  },
+  {
+   "id": "solidstarts_lychee",
+   "url": "https://solidstarts.com/foods/lychee/"
+  },
+  {
+   "id": "solidstarts_passion_fruit",
+   "url": "https://solidstarts.com/foods/passion-fruit/"
+  },
+  {
+   "id": "solidstarts_persimmon",
+   "url": "https://solidstarts.com/foods/persimmon/"
+  },
+  {
+   "id": "solidstarts_coconut",
+   "url": "https://solidstarts.com/foods/coconut/"
+  },
+  {
+   "id": "solidstarts_cassava",
+   "url": "https://solidstarts.com/foods/cassava/"
+  },
+  {
+   "id": "solidstarts_cantaloupe",
+   "url": "https://solidstarts.com/foods/cantaloupe/"
+  },
+  {
+   "id": "solidstarts_orange",
+   "url": "https://solidstarts.com/foods/orange/"
+  },
+  {
+   "id": "solidstarts_blueberries",
+   "url": "https://solidstarts.com/foods/blueberries/"
+  },
+  {
+   "id": "solidstarts_pineapple",
+   "url": "https://solidstarts.com/foods/pineapple/"
+  },
+  {
+   "id": "solidstarts_mango",
+   "url": "https://solidstarts.com/foods/mango/"
+  },
+  {
+   "id": "solidstarts_brussels_sprouts",
+   "url": "https://solidstarts.com/foods/brussels-sprouts/"
+  },
+  {
+   "id": "solidstarts_radish",
+   "url": "https://solidstarts.com/foods/radish/"
+  },
+  {
+   "id": "solidstarts_corn",
+   "url": "https://solidstarts.com/foods/corn/"
+  },
+  {
+   "id": "solidstarts_raisins",
+   "url": "https://solidstarts.com/foods/raisins/"
+  },
+  {
+   "id": "solidstarts_olive",
+   "url": "https://solidstarts.com/foods/olive/"
+  },
+  {
+   "id": "solidstarts_pomegranate",
+   "url": "https://solidstarts.com/foods/pomegranate/"
+  },
+  {
+   "id": "solidstarts_celery",
+   "url": "https://solidstarts.com/foods/celery/"
+  },
+  {
+   "id": "solidstarts_spinach",
+   "url": "https://solidstarts.com/foods/spinach/"
+  },
+  {
+   "id": "solidstarts_taro",
+   "url": "https://solidstarts.com/foods/taro/"
+  },
+  {
+   "id": "solidstarts_okra",
+   "url": "https://solidstarts.com/foods/okra/"
+  }
+ ],
+ "foods": [
+  {
+   "id": "banana",
+   "name_pt": "Banana",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte em formato de palito ou amasse levemente. Pode deixar com parte da casca para facilitar a pegada.",
+    "en": "Cut into stick shape or mash lightly. Can leave part of the peel to help grip.",
+    "es": "Corta en forma de palito o aplasta ligeramente. Puede dejar parte de la cascara para facilitar el agarre."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Banana madura em pedaço do comprimento de um dedo adulto, com um pouco de casca embaixo como alça (o bebê não come a casca), ou amassada. A partir de 9 meses, pedacinhos macios.",
+    "en": "Ripe banana in a piece about the length of an adult finger, with some peel left at the bottom as a handle (baby does not eat the peel), or mashed. From 9 months, small soft pieces.",
+    "es": "Plátano maduro en un trozo del largo de un dedo adulto, con algo de piel abajo como asa (el bebé no come la piel), o aplastado. Desde los 9 meses, trocitos blandos."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age and shape are correct. Only clarifies that the peel is a handle and not eaten, and fixes the missing accents in the Spanish text (\"cascara\").",
+   "sources": [
+    "nhs_prep",
+    "cdc_foods_6_24"
+   ],
+   "name_fix": {
+    "es": "Plátano"
+   }
+  },
+  {
+   "id": "abacate",
+   "name_pt": "Abacate",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte em fatias ou amasse. Rico em gorduras boas para o desenvolvimento cerebral.",
+    "en": "Cut into slices or mash. Rich in healthy fats for brain development.",
+    "es": "Corta en rodajas o aplasta. Rico en grasas saludables para el desarrollo cerebral."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Abacate maduro em fatias grossas ou gomos; se escorregar, passe em aveia moída ou deixe um pedaço da casca como alça. Também pode ser amassado na papa ou no pão.",
+    "en": "Ripe avocado in thick slices or wedges; if it is too slippery, roll it in ground oats or leave a strip of skin on as a handle. It can also be mashed into porridge or onto toast.",
+    "es": "Aguacate maduro en láminas gruesas o gajos; si resbala, rebózalo en avena molida o deja un trozo de piel como asa. También puede aplastarse en la papilla o sobre pan."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age is correct. Removes the overstated \"for brain development\" claim and gives a practical fix for the slippery texture.",
+   "sources": [
+    "nhs_prep",
+    "cdc_foods_6_24"
+   ]
+  },
+  {
+   "id": "manga",
+   "name_pt": "Manga",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte em palitos ou ofereca no caroco para o bebe segurar e chupar.",
+    "en": "Cut into sticks or offer on the pit for baby to hold and suck.",
+    "es": "Corta en palitos u ofrece en el hueso para que el bebe sostenga y chupe."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem madura: em tiras largas com a casca como alça, ou o caroço grande descascado com pouca polpa, para o bebê roer. A partir de 9 meses, pedacinhos macios. Nunca em cubos firmes.",
+    "en": "Very ripe: in wide spears with the skin on as a handle, or the large peeled pit with a little flesh left on for baby to gnaw. From 9 months, small soft pieces. Never firm cubes.",
+    "es": "Muy madura: en tiras anchas con la piel como asa, o el hueso grande pelado con poca pulpa para que el bebé lo roa. Desde los 9 meses, trocitos blandos. Nunca en dados firmes."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Manga firme é escorregadia: ofereça só bem madura e nunca em cubos.",
+    "en": "Firm mango is slippery: serve it only very ripe and never in cubes.",
+    "es": "El mango firme resbala: ofrécelo solo muy maduro y nunca en dados."
+   },
+   "reason": "Solid Starts confirms 6 months and the peeled pit for gnawing, but warns mango is firm and slippery; the old text lacked ripeness/peeling and had no accents (\"ofereca\", \"caroco\", \"bebe\").",
+   "sources": [
+    "solidstarts_mango",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "pera",
+   "name_pt": "Pera",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereca madura e macia, cortada em palitos. Pode cozinhar levemente se estiver muito dura.",
+    "en": "Offer ripe and soft, cut into sticks. Can lightly cook if too hard.",
+    "es": "Ofrece madura y suave, cortada en palitos. Puede cocinar ligeramente si esta muy dura."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só bem madura e macia (amassa com leve pressão dos dedos), em fatias grossas sem casca e sem sementes. Se estiver firme, cozinhe no vapor ou rale fino.",
+    "en": "Only very ripe and soft (squashes with light finger pressure), in thick peeled slices with the seeds removed. If it is firm, steam it or grate it finely.",
+    "es": "Solo muy madura y blanda (se aplasta con una ligera presión de los dedos), en láminas gruesas sin piel ni semillas. Si está firme, cuécela al vapor o rállala fina."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Pera crua firme é risco de engasgo: cozinhe ou rale antes.",
+    "en": "Firm raw pear is a choking hazard: cook or grate it first.",
+    "es": "La pera cruda firme es riesgo de atragantamiento: cuécela o rállala antes."
+   },
+   "reason": "Age correct. Hard raw fruit is on the CDC/AAP choking list; the text now gives a concrete softness test and makes cooking/grating mandatory when firm. Fixes \"Ofereca\".",
+   "sources": [
+    "cdc_choking",
+    "aap_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "mamao",
+   "name_pt": "Mamao",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereca maduro em pedacos ou amassado. Otimo para o intestino.",
+    "en": "Offer ripe in pieces or mashed. Great for digestion.",
+    "es": "Ofrece madura en pedazos o aplastada. Excelente para el intestino."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Mamão bem maduro, sem casca e sem sementes, em fatias grossas ou amassado. Se escorregar, passe em aveia moída. A partir de 9 meses, pedacinhos macios.",
+    "en": "Very ripe papaya, skin and seeds removed, in thick slices or mashed. If it is slippery, roll it in ground oats. From 9 months, small soft pieces.",
+    "es": "Papaya muy madura, sin piel ni semillas, en láminas gruesas o aplastada. Si resbala, rebózala en avena molida. Desde los 9 meses, trocitos blandos."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age correct. Adds seed/skin removal and shape by age; drops the vague health claim and fixes missing accents (\"Ofereca\", \"pedacos\", \"Otimo\").",
+   "sources": [
+    "nhs_prep",
+    "cdc_foods_6_24"
+   ],
+   "name_fix": {
+    "pt": "Mamão"
+   }
+  },
+  {
+   "id": "melao",
+   "name_pt": "Melao",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte em palitos finos. Bem maduro fica mais macio.",
+    "en": "Cut into thin sticks. Very ripe is softer.",
+    "es": "Corta en palitos finos. Muy madura queda mas suave."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Lave e escove a casca antes de cortar. Ofereça bem maduro, sem casca e sem sementes, em fatias longas e achatadas (meia-lua). A partir de 9 meses, pedaços finos do tamanho de um dedo.",
+    "en": "Wash and scrub the rind before cutting. Serve very ripe, rind and seeds removed, in long flat slices (crescents). From 9 months, thin finger-size pieces.",
+    "es": "Lava y frota la cáscara antes de cortar. Ofrécelo muy maduro, sin cáscara ni semillas, en tiras largas y planas (medialunas). Desde los 9 meses, trozos finos del tamaño de un dedo."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Nunca em bolinhas ou cubos: melão firme é risco de engasgo.",
+    "en": "Never as melon balls or cubes: firm melon is a choking hazard.",
+    "es": "Nunca en bolitas ni dados: el melón firme es riesgo de atragantamiento."
+   },
+   "reason": "CDC lists melon balls as a choking hazard; Solid Starts says avoid balls/chunks and wash the rind (bacteria from soil). Old text lacked both.",
+   "sources": [
+    "cdc_choking",
+    "solidstarts_cantaloupe",
+    "nhs_prep"
+   ],
+   "name_fix": {
+    "pt": "Melão",
+    "es": "Melón"
+   }
+  },
+  {
+   "id": "melancia",
+   "name_pt": "Melancia",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Remova as sementes e corte em palitos. Muito refrescante!",
+    "en": "Remove seeds and cut into sticks. Very refreshing!",
+    "es": "Retira las semillas y corta en palitos. Muy refrescante!"
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Tire todas as sementes. 6 a 9 meses: palitos grossos (largura de 2 dedos adultos), sem a casca, para o bebê segurar e chupar. A partir de 9 meses: pedacinhos pequenos. Nunca em bolinhas.",
+    "en": "Remove all seeds. 6 to 9 months: thick sticks (two adult fingers wide), rind removed, for baby to hold and suck. From 9 months: small bite-size pieces. Never as melon balls.",
+    "es": "Quita todas las semillas. De 6 a 9 meses: bastones gruesos (del ancho de 2 dedos adultos), sin cáscara, para que el bebé los sujete y chupe. Desde los 9 meses: trocitos pequeños. Nunca en bolitas."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Sem sementes, e nada de bolinhas ou cubinhos antes dos 9 meses: risco de engasgo.",
+    "en": "Seeds out, and no melon balls or small cubes before 9 months: choking risk.",
+    "es": "Sin semillas, y nada de bolitas ni daditos antes de los 9 meses: riesgo de atragantamiento."
+   },
+   "reason": "Watermelon at 6 months is correct (Solid Starts, NHS), but \"cut into sticks\" was too vague and triggered the 1-star review: now states thickness, rind off, seeds out (aspiration risk) and no balls (CDC). Drops \"Muito refrescante!\".",
+   "sources": [
+    "solidstarts_watermelon",
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "maca",
+   "name_pt": "Maca",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor ate ficar macia ou rale. Crua so apos 1 ano.",
+    "en": "Steam until soft or grate. Raw only after 1 year.",
+    "es": "Cocina al vapor hasta que este suave o ralla. Cruda solo despues de 1 ano."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida no vapor até amassar entre os dedos, em metades ou fatias grossas sem sementes, ou crua ralada fina. Crua só em fatias bem finas depois dos 12 meses; pedaços crus, só perto dos 2 anos.",
+    "en": "Steamed until it squashes between your fingers, in halves or thick slices without seeds, or finely grated raw. Raw only as very thin slices after 12 months; raw chunks not until about age 2.",
+    "es": "Cocida al vapor hasta que se aplaste entre los dedos, en mitades o láminas gruesas sin semillas, o cruda rallada fina. Cruda solo en láminas muy finas después de los 12 meses; trozos crudos, hacia los 2 años."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Maçã crua em pedaços é um dos principais riscos de engasgo.",
+    "en": "Raw apple chunks are one of the top choking hazards.",
+    "es": "La manzana cruda en trozos es uno de los principales riesgos de atragantamiento."
+   },
+   "reason": "\"Raw only after 1 year\" implied raw chunks are fine at 12 months; CDC/AAP list raw apple pieces as a hazard and Solid Starts reserves raw quarters/wedges for 24 months+. Fixes \"ate\", \"so\", \"apos\".",
+   "sources": [
+    "solidstarts_apple",
+    "cdc_choking",
+    "aap_choking",
+    "nhs_prep"
+   ],
+   "name_fix": {
+    "pt": "Maçã"
+   }
+  },
+  {
+   "id": "morango",
+   "name_pt": "Morango",
+   "category": "fruits",
+   "current_min_age": "sevenMonths",
+   "current_prep": {
+    "pt": "Corte ao meio ou em quartos. Lave muito bem.",
+    "en": "Cut in half or quarters. Wash very well.",
+    "es": "Corta a la mitad o en cuartos. Lava muy bien."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "6 a 9 meses: morangos grandes, maduros e macios, inteiros e sem as folhas, ou amassados. A partir de 9 meses: fatias finas ou em 4. Morango pequeno ou firme, sempre em 4. Lave bem.",
+    "en": "6 to 9 months: large, ripe, soft strawberries, whole with the leaves removed, or mashed. From 9 months: thin slices or quarters. Small or firm berries always quartered. Wash well.",
+    "es": "De 6 a 9 meses: fresas grandes, maduras y blandas, enteras y sin hojas, o aplastadas. Desde los 9 meses: láminas finas o en cuartos. Fresa pequeña o firme, siempre en cuartos. Lávalas bien."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Morango pequeno e firme inteiro é risco de engasgo: corte em 4.",
+    "en": "A small, firm whole strawberry is a choking hazard: quarter it.",
+    "es": "Una fresa pequeña y firme entera es riesgo de atragantamiento: córtala en cuartos."
+   },
+   "reason": "Solid Starts and NHS allow strawberries from the start of solids (6 months); 7 months had no basis. NHS: cut small berries into quarters.",
+   "sources": [
+    "solidstarts_strawberry",
+    "nhs_prep",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "kiwi",
+   "name_pt": "Kiwi",
+   "category": "fruits",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Descasque e corte em rodelas ou palitos.",
+    "en": "Peel and cut into slices or sticks.",
+    "es": "Pela y corta en rodajas o palitos."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem maduro e macio, sem casca, em metades ou gomos grossos no sentido do comprimento. A partir de 9 meses: fatias finas ou pedacinhos; se escorregar, passe em aveia moída.",
+    "en": "Very ripe and soft, peeled, in halves or thick lengthwise wedges. From 9 months: thin slices or small pieces; roll them in ground oats if slippery.",
+    "es": "Muy maduro y blando, pelado, en mitades o gajos gruesos a lo largo. Desde los 9 meses: láminas finas o trocitos; si resbala, rebózalo en avena molida."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Kiwi firme é escorregadio: ofereça só bem maduro e macio.",
+    "en": "Firm kiwi is slippery: serve it only very ripe and soft.",
+    "es": "El kiwi firme resbala: ofrécelo solo muy maduro y blando."
+   },
+   "reason": "Solid Starts: from 6 months; firm, slippery flesh is a choking risk, so halves/wedges first and slices only from 9 months (old text offered round slices).",
+   "sources": [
+    "solidstarts_kiwi",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "laranja",
+   "name_pt": "Laranja",
+   "category": "fruits",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Ofereca em gomos sem a pele fina. Prefira variedades menos acidas.",
+    "en": "Offer in segments without the thin skin. Prefer less acidic varieties.",
+    "es": "Ofrece en gajos sin la piel fina. Prefiere variedades menos acidas."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "6 a 9 meses: fatias grossas em meia-lua com a casca e sem sementes, para segurar e chupar. A partir de 9 meses: pedacinhos da polpa sem película, casca e sementes. Prefira a fruta ao suco.",
+    "en": "6 to 9 months: thick wedges with the peel on and seeds removed, to hold and suck. From 9 months: small pieces of flesh with membrane, peel and seeds removed. Offer the fruit rather than juice.",
+    "es": "De 6 a 9 meses: gajos gruesos en media luna con la cáscara y sin semillas, para sujetar y chupar. Desde los 9 meses: trocitos de pulpa sin membrana, cáscara ni semillas. Mejor la fruta que el zumo."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Gomo inteiro com película é escorregadio: risco de engasgo antes dos 18 meses.",
+    "en": "Whole segments in their membrane are slippery: a choking risk before 18 months.",
+    "es": "Los gajos enteros con su membrana resbalan: riesgo de atragantamiento antes de los 18 meses."
+   },
+   "reason": "Solid Starts: from 6 months as large peel-on wedges; whole segments with membrane only at 18 months. Old text offered segments at 8 months with no shape guidance. Juice is not recommended in the first year (WHO, MS 2019).",
+   "sources": [
+    "solidstarts_orange",
+    "who_cf_2023",
+    "ms_guia_2019"
+   ]
+  },
+  {
+   "id": "batata_doce",
+   "name_pt": "Batata Doce",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor e corte em palitos. Rica em vitamina A.",
+    "en": "Steam and cut into sticks. Rich in vitamin A.",
+    "es": "Cocina al vapor y corta en palitos. Rica en vitamina A."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida ou assada até ficar bem macia (amassa entre os dedos), em palitos grossos do tamanho de um dedo adulto, com ou sem casca, ou amassada. Fonte de vitamina A.",
+    "en": "Steamed or roasted until very soft (squashes between your fingers), in thick finger-size sticks, skin on or off, or mashed. A source of vitamin A.",
+    "es": "Cocido o asado hasta que esté muy blando (se aplasta entre los dedos), en bastones gruesos del tamaño de un dedo adulto, con o sin piel, o aplastado. Fuente de vitamina A."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age and preparation are correct; new text only adds a concrete softness test and stick size.",
+   "sources": [
+    "nhs_prep",
+    "cdc_foods_6_24"
+   ],
+   "name_fix": {
+    "pt": "Batata-doce",
+    "es": "Boniato"
+   }
+  },
+  {
+   "id": "cenoura",
+   "name_pt": "Cenoura",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor ate ficar bem macia. Corte em palitos grossos.",
+    "en": "Steam until very soft. Cut into thick sticks.",
+    "es": "Cocina al vapor hasta que este muy suave. Corta en palitos gruesos."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida até amassar entre os dedos, em palitos grossos (largura de 2 dedos adultos) cortados no comprimento, ou amassada. Nunca crua em palitos ou rodelas. Crua ralada fina, só a partir de 9 meses e misturada.",
+    "en": "Cooked until it squashes between your fingers, in thick lengthwise sticks (two adult fingers wide), or mashed. Never raw sticks or coins. Finely grated raw only from 9 months, mixed into food.",
+    "es": "Cocida hasta que se aplaste entre los dedos, en bastones gruesos a lo largo (del ancho de 2 dedos adultos), o aplastada. Nunca cruda en bastones ni rodajas. Cruda rallada fina, solo desde los 9 meses y mezclada."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Cenoura crua (palito, rodela ou minicenoura) é risco alto de engasgo.",
+    "en": "Raw carrot (sticks, coins or baby carrots) is a high choking risk.",
+    "es": "La zanahoria cruda (bastones, rodajas o mini) es un riesgo alto de atragantamiento."
+   },
+   "reason": "Preparation was right but did not warn about raw carrot, which CDC, AAP and Solid Starts all list as a top choking hazard; adds the softness test and lengthwise cut. Fixes \"ate\".",
+   "sources": [
+    "solidstarts_carrots",
+    "cdc_choking",
+    "aap_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "abobora",
+   "name_pt": "Abobora",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor ou asse. Fica bem macia e docinha.",
+    "en": "Steam or roast. Becomes very soft and sweet.",
+    "es": "Cocina al vapor o hornea. Queda muy suave y dulce."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida no vapor ou assada até ficar bem macia, sem sementes, em fatias grossas com a casca como alça ou amassada. Fica docinha e fácil de comer.",
+    "en": "Steamed or roasted until very soft, seeds removed, in thick wedges with the skin on as a handle, or mashed. Naturally sweet and easy to eat.",
+    "es": "Al vapor o asada hasta que esté muy blanda, sin semillas, en gajos gruesos con la piel como asa, o aplastada. Dulce y fácil de comer."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age and preparation correct; adds seed removal and shape.",
+   "sources": [
+    "nhs_prep",
+    "cdc_foods_6_24"
+   ],
+   "name_fix": {
+    "pt": "Abóbora"
+   }
+  },
+  {
+   "id": "chuchu",
+   "name_pt": "Chuchu",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e corte em palitos. Sabor suave, otimo para comecar.",
+    "en": "Cook well and cut into sticks. Mild flavor, great for starting.",
+    "es": "Cocina bien y corta en palitos. Sabor suave, excelente para empezar."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sem casca e sem o caroço do meio, cozido até ficar bem macio, em palitos grossos ou amassado. Sabor suave, ótimo para começar.",
+    "en": "Peeled, with the central seed removed, cooked until very soft, in thick sticks or mashed. Mild flavor, great for starting.",
+    "es": "Pelado y sin la semilla central, cocido hasta que esté muy blando, en bastones gruesos o aplastado. Sabor suave, ideal para empezar."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age correct; adds peeling, seed removal and \"very soft\". Fixes \"otimo\", \"comecar\".",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "brocolis",
+   "name_pt": "Brocolis",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor os floretes. O talo serve de \"cabo\" para segurar.",
+    "en": "Steam the florets. The stem serves as a \"handle\" to hold.",
+    "es": "Cocina al vapor los floretes. El tallo sirve de \"mango\" para sostener."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Floretes grandes cozidos no vapor até ficarem bem macios, com o talo como alça para o bebê segurar. A partir de 9 meses, pedacinhos macios. Cru não.",
+    "en": "Large florets steamed until very soft, with the stem as a handle for baby to hold. From 9 months, small soft pieces. Not raw.",
+    "es": "Ramilletes grandes al vapor hasta que estén muy blandos, con el tallo como asa para que el bebé los sujete. Desde los 9 meses, trocitos blandos. Crudo no."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age and shape correct; NHS names broccoli among firm veg to soften. Adds \"very soft\", \"not raw\" and the 9-month step.",
+   "sources": [
+    "nhs_prep"
+   ],
+   "name_fix": {
+    "pt": "Brócolis",
+    "es": "Brócoli"
+   }
+  },
+  {
+   "id": "couve_flor",
+   "name_pt": "Couve-flor",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor ate ficar macia. Ofereca os floretes.",
+    "en": "Steam until soft. Offer the florets.",
+    "es": "Cocina al vapor hasta que este suave. Ofrece los floretes."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Floretes grandes cozidos no vapor até ficarem bem macios, com o talo como alça. A partir de 9 meses, pedacinhos macios. Crua não.",
+    "en": "Large florets steamed until very soft, with the stem as a handle. From 9 months, small soft pieces. Not raw.",
+    "es": "Ramilletes grandes al vapor hasta que estén muy blandos, con el tallo como asa. Desde los 9 meses, trocitos blandos. Cruda no."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age correct; adds floret size and \"not raw\". Fixes \"ate\", \"Ofereca\".",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "abobrinha",
+   "name_pt": "Abobrinha",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor ou grelhada. Corte em palitos com casca.",
+    "en": "Steam or grill. Cut into sticks with skin.",
+    "es": "Cocina al vapor o a la plancha. Corta en palitos con cascara."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida no vapor, assada ou grelhada até ficar bem macia, em palitos grossos com a casca (ajuda a segurar). A partir de 9 meses, pedacinhos macios. Crua não.",
+    "en": "Steamed, roasted or grilled until very soft, in thick sticks with the skin on (helps grip). From 9 months, small soft pieces. Not raw.",
+    "es": "Al vapor, asado o a la plancha hasta que esté muy blando, en bastones gruesos con piel (ayuda a sujetar). Desde los 9 meses, trocitos blandos. Crudo no."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Age and shape correct; clarifies cooking until very soft.",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "vagem",
+   "name_pt": "Vagem",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe no vapor ate ficar macia. Formato ideal para BLW.",
+    "en": "Steam until soft. Ideal shape for BLW.",
+    "es": "Cocina al vapor hasta que este suave. Formato ideal para BLW."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Retire as pontas e o fio e cozinhe até ficar bem macia (amassa entre os dedos). 6 a 9 meses: vagem inteira, para segurar. A partir de 9 meses, pedacinhos. Nunca crua ou durinha.",
+    "en": "Trim the ends and string, then cook until very soft (squashes between your fingers). 6 to 9 months: whole beans to hold. From 9 months, small pieces. Never raw or crunchy.",
+    "es": "Quita las puntas y el hilo y cuécelas hasta que estén muy blandas (se aplastan entre los dedos). De 6 a 9 meses: enteras, para sujetar. Desde los 9 meses, trocitos. Nunca crudas ni duras."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Vagem crua ou mal cozida é dura: risco de engasgo.",
+    "en": "Raw or undercooked green beans are firm: choking risk.",
+    "es": "Las judías crudas o poco cocidas son duras: riesgo de atragantamiento."
+   },
+   "reason": "Age correct; hard raw vegetables are on the CDC/AAP list, so the text now requires a softness test and removes the stringy fiber. Fixes \"ate\".",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "beterraba",
+   "name_pt": "Beterraba",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe ate ficar macia e corte em palitos. Mancha as roupas!",
+    "en": "Cook until soft and cut into sticks. Stains clothes!",
+    "es": "Cocina hasta que este suave y corta en palitos. Mancha la ropa!"
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida ou assada até ficar bem macia, sem casca, em palitos grossos ou gomos, ou amassada. Nunca crua em pedaços. Pode deixar o xixi e o cocô avermelhados: é normal.",
+    "en": "Boiled or roasted until very soft, peeled, in thick sticks or wedges, or mashed. Never raw chunks. It can turn pee and poop reddish, which is normal.",
+    "es": "Cocida o asada hasta que esté muy blanda, pelada, en bastones gruesos o gajos, o aplastada. Nunca cruda en trozos. Puede teñir de rojo la orina y las heces: es normal."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Beterraba crua em pedaços é dura: risco de engasgo.",
+    "en": "Raw beet chunks are hard: choking risk.",
+    "es": "La remolacha cruda en trozos es dura: riesgo de atragantamiento."
+   },
+   "reason": "Age correct (nitrates are not a concern in normal portions from 6 months). Replaces \"Stains clothes!\" with the red urine/stool reassurance parents actually need, and warns against raw pieces.",
+   "sources": [
+    "nhs_prep",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "inhame",
+   "name_pt": "Inhame",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e amasse ou corte em pedacos. Muito nutritivo.",
+    "en": "Cook well and mash or cut into pieces. Very nutritious.",
+    "es": "Cocina bien y aplasta o corta en pedazos. Muy nutritivo."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre bem cozido (cru irrita a boca e a garganta), sem casca, amassado ou em palitos macios. Descasque com luvas se a pele coçar.",
+    "en": "Always thoroughly cooked (raw taro irritates the mouth and throat), peeled, mashed or in soft sticks. Wear gloves to peel it if it makes your skin itch.",
+    "es": "Siempre bien cocido (crudo irrita la boca y la garganta), pelado, aplastado o en bastones blandos. Pélalo con guantes si te pica la piel."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Nunca cru: contém cristais irritantes que só o cozimento elimina.",
+    "en": "Never raw: it contains irritating crystals that only cooking destroys.",
+    "es": "Nunca crudo: contiene cristales irritantes que solo la cocción elimina."
+   },
+   "reason": "In most of Brazil \"inhame\" is taro (Colocasia), whose raw flesh has needle-like oxalate crystals (Solid Starts: must be thoroughly cooked). English name \"Yam\" is misleading; Spanish \"Name\" lacks the ñ.",
+   "sources": [
+    "solidstarts_taro",
+    "nhs_prep"
+   ],
+   "name_fix": {
+    "en": "Taro",
+    "es": "Ñame"
+   }
+  },
+  {
+   "id": "tomate",
+   "name_pt": "Tomate",
+   "category": "vegetables",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Remova as sementes e a pele. Corte em pedacos pequenos.",
+    "en": "Remove seeds and skin. Cut into small pieces.",
+    "es": "Retira las semillas y la piel. Corta en pedazos pequenos."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "6 a 9 meses: tomate grande e maduro em gomos grossos, para segurar e chupar. A partir de 9 meses: pedacinhos ou fatias finas. Tomate-cereja, sempre cortado em 4 no comprimento.",
+    "en": "6 to 9 months: a large ripe tomato in thick wedges to hold and suck. From 9 months: small pieces or thin slices. Cherry tomatoes, always quartered lengthwise.",
+    "es": "De 6 a 9 meses: tomate grande y maduro en gajos gruesos, para sujetar y chupar. Desde los 9 meses: trocitos o láminas finas. Tomates cherry, siempre en cuartos a lo largo."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Tomate-cereja inteiro ou só ao meio é risco alto de engasgo.",
+    "en": "Whole or halved cherry tomatoes are a high choking risk.",
+    "es": "El tomate cherry entero o en mitades es un riesgo alto de atragantamiento."
+   },
+   "reason": "Solid Starts: from 6 months as large wedges. CDC and NHS: cherry tomatoes must be quartered. Old text (8 months, \"small pieces\", no cherry tomato warning) missed the main hazard.",
+   "sources": [
+    "solidstarts_tomato",
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "pepino",
+   "name_pt": "Pepino",
+   "category": "vegetables",
+   "current_min_age": "nineMonths",
+   "current_prep": {
+    "pt": "Descasque, remova as sementes e corte em palitos.",
+    "en": "Peel, remove seeds and cut into sticks.",
+    "es": "Pela, retira las semillas y corta en palitos."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "6 a 9 meses: pepino cortado ao meio no comprimento, sem sementes, em pedaço comprido para o bebê roer. A partir de 9 meses: fatias finas em meia-lua. Nunca em cubos ou rodelas grossas.",
+    "en": "6 to 9 months: cucumber halved lengthwise, seeds scooped out, as a long piece for baby to gnaw. From 9 months: thin half-moon slices. Never chunks or thick rounds.",
+    "es": "De 6 a 9 meses: pepino partido a lo largo, sin semillas, en un trozo largo para que el bebé lo roa. Desde los 9 meses: medialunas finas. Nunca en dados ni rodajas gruesas."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Pepino é firme e escorregadio: nunca em cubos ou rodelas grossas.",
+    "en": "Cucumber is firm and slippery: never in chunks or thick rounds.",
+    "es": "El pepino es firme y resbaladizo: nunca en dados ni rodajas gruesas."
+   },
+   "reason": "Solid Starts and NHS allow cucumber from the start of solids with the right cut (long halved piece, later thin slices); 9 months had no basis. Firm, slippery: chunks are the hazard.",
+   "sources": [
+    "solidstarts_cucumber",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "uva",
+   "name_pt": "Uva",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte SEMPRE em quartos no sentido do comprimento. Uva inteira ou em metades é risco grave de engasgo até os 4 anos.",
+    "en": "ALWAYS quarter lengthwise. Whole or halved grapes are a serious choking hazard until age 4.",
+    "es": "Corta SIEMPRE en cuartos a lo largo. La uva entera o en mitades es un riesgo grave de atragantamiento hasta los 4 años."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Corte SEMPRE em 4 no sentido do comprimento e, para bebês até 9 meses, achate cada pedaço. Prefira uva sem sementes. Inteira ou só ao meio é risco grave de engasgo até os 4 anos.",
+    "en": "ALWAYS cut into quarters lengthwise and, for babies under 9 months, flatten each piece. Prefer seedless grapes. Whole or halved grapes are a serious choking hazard until age 4.",
+    "es": "Córtala SIEMPRE en cuartos a lo largo y, hasta los 9 meses, aplasta cada trozo. Mejor uvas sin semillas. Entera o en mitades es un riesgo grave de atragantamiento hasta los 4 años."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Nunca inteira ou só ao meio antes dos 4 anos.",
+    "en": "Never whole or just halved before age 4.",
+    "es": "Nunca entera ni en mitades antes de los 4 años."
+   },
+   "reason": "Text was already correct (CDC, AAP, NHS: quarter grapes). Adds flattening for young babies and seedless preference.",
+   "sources": [
+    "cdc_choking",
+    "aap_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "pessego",
+   "name_pt": "Pêssego",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça bem maduro em fatias grandes, sem caroço. Se estiver firme, cozinhe levemente até amaciar.",
+    "en": "Offer ripe in large slices, pit removed. If firm, steam briefly until soft.",
+    "es": "Ofrécelo bien maduro en rodajas grandes, sin hueso. Si está firme, cocínalo al vapor hasta ablandar."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem maduro e macio, sem caroço, em fatias grossas com ou sem casca. Se estiver firme, cozinhe no vapor até amaciar. A partir de 9 meses, pedacinhos macios.",
+    "en": "Very ripe and soft, pitted, in thick slices with or without the skin. If it is firm, steam it until soft. From 9 months, small soft pieces.",
+    "es": "Muy maduro y blando, sin hueso, en láminas gruesas con o sin piel. Si está firme, cuécelo al vapor hasta que se ablande. Desde los 9 meses, trocitos blandos."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Pêssego firme escorrega: cozinhe antes de oferecer.",
+    "en": "Firm peach is slippery: cook it before serving.",
+    "es": "El melocotón firme resbala: cuécelo antes de ofrecerlo."
+   },
+   "reason": "Current text is correct and accented; new text only adds the 9-month step.",
+   "sources": [
+    "nhs_prep",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "ameixa",
+   "name_pt": "Ameixa",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Bem madura, em metades sem caroço. A casca escorregadia ajuda o bebê a segurar.",
+    "en": "Ripe, in halves with the pit removed. The skin gives baby extra grip.",
+    "es": "Bien madura, en mitades sin hueso. La piel ayuda al bebé a sujetarla."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem madura e macia, sem caroço, em metades ou fatias grossas; a casca ajuda a segurar. Se estiver firme, cozinhe até amaciar. A partir de 9 meses, pedacinhos macios.",
+    "en": "Very ripe and soft, pitted, in halves or thick slices; the skin helps baby grip. If it is firm, cook it until soft. From 9 months, small soft pieces.",
+    "es": "Muy madura y blanda, sin hueso, en mitades o láminas gruesas; la piel ayuda a sujetarla. Si está firme, cuécela hasta que se ablande. Desde los 9 meses, trocitos blandos."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Sempre sem caroço; ameixa seca, só hidratada e picada fino.",
+    "en": "Always pitted; prunes only rehydrated and finely chopped.",
+    "es": "Siempre sin hueso; ciruelas pasas solo hidratadas y muy picadas."
+   },
+   "reason": "Current text is correct; adds what to do with firm fruit and with dried prunes (dried fruit is a CDC choking hazard).",
+   "sources": [
+    "nhs_prep",
+    "cdc_choking",
+    "solidstarts_raisins"
+   ]
+  },
+  {
+   "id": "abacaxi",
+   "name_pt": "Abacaxi",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte em tiras finas e macias, sem o miolo duro. É ácido: comece com pouco e observe a pele ao redor da boca.",
+    "en": "Cut into thin soft strips, core removed. It is acidic: start small and watch for skin irritation around the mouth.",
+    "es": "Corta en tiras finas y blandas, sin el centro duro. Es ácida: empieza con poco y observa la piel alrededor de la boca."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem maduro, sem casca e sem o miolo, em tiras longas e achatadas. A partir de 9 meses, pedacinhos macios. Nunca em cubos firmes nem em calda. É ácido: vermelhidão leve ao redor da boca é comum.",
+    "en": "Very ripe, peeled and cored, in long flat strips. From 9 months, small soft pieces. Never firm cubes or canned chunks. It is acidic: mild redness around the mouth is common.",
+    "es": "Muy madura, sin cáscara ni centro, en tiras largas y planas. Desde los 9 meses, trocitos blandos. Nunca en dados firmes ni en almíbar. Es ácida: un leve enrojecimiento alrededor de la boca es habitual."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Cubos firmes de abacaxi são risco de engasgo.",
+    "en": "Firm pineapple cubes are a choking hazard.",
+    "es": "Los dados firmes de piña son riesgo de atragantamiento."
+   },
+   "reason": "Solid Starts: from 6 months as long flat strips, avoid cubes/canned chunks (firm + mixed consistency). Old \"thin strips\" did not exclude cubes or canned fruit (CDC: whole canned fruit pieces).",
+   "sources": [
+    "solidstarts_pineapple",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "coco",
+   "name_pt": "Coco",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça ralado fino misturado em papas e frutas, ou lascas bem finas. Pedaços duros são risco de engasgo.",
+    "en": "Offer finely shredded mixed into porridge or fruit, or very thin shavings. Hard chunks are a choking hazard.",
+    "es": "Ofrécelo rallado fino mezclado con papillas o fruta, o en láminas muy finas. Los trozos duros son riesgo de atragantamiento."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Até 9 meses: só coco ralado bem fino e sem açúcar, misturado em papas ou frutas, ou leite de coco na comida. A partir de 9 meses: tirinhas finas e macias. Pedaços, lascas e chips só depois dos 18 meses.",
+    "en": "Up to 9 months: only finely shredded unsweetened coconut mixed into porridge or fruit, or coconut milk in food. From 9 months: thin soft strips. Chunks, flakes and chips only after 18 months.",
+    "es": "Hasta los 9 meses: solo coco rallado muy fino y sin azúcar, mezclado en papillas o fruta, o leche de coco en la comida. Desde los 9 meses: tiras finas y blandas. Trozos, láminas y chips solo después de los 18 meses."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Pedaços e lascas de coco maduro são duros: risco de engasgo.",
+    "en": "Pieces and flakes of mature coconut are hard: choking risk.",
+    "es": "Los trozos y láminas de coco maduro son duros: riesgo de atragantamiento."
+   },
+   "reason": "Old text allowed \"very thin shavings\" at 6 months; Solid Starts says avoid large flakes at 6 months and keep mature coconut pieces/chips for 18 months+. Adds \"no sugar\" (MS 2019: zero added sugar under 2).",
+   "sources": [
+    "solidstarts_coconut",
+    "ms_guia_2019"
+   ]
+  },
+  {
+   "id": "mirtilo",
+   "name_pt": "Mirtilo",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Amasse cada mirtilo entre os dedos antes de oferecer. Inteiros só depois de 12 meses, sempre achatados.",
+    "en": "Flatten each blueberry between your fingers before serving. Whole only after 12 months, always squished.",
+    "es": "Aplasta cada arándano entre los dedos antes de ofrecerlo. Enteros solo después de los 12 meses, siempre aplastados."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "6 a 9 meses: amassado ou cozido até estourar, misturado em iogurte natural ou papa. A partir de 9 meses: achate cada um entre os dedos. Inteiro só quando a criança já mastiga bem, sempre com um adulto perto.",
+    "en": "6 to 9 months: mashed, or cooked until they burst, mixed into plain yogurt or porridge. From 9 months: flatten each one between your fingers. Whole only once the child chews well, always supervised.",
+    "es": "De 6 a 9 meses: aplastados o cocidos hasta que revienten, mezclados en yogur natural o papilla. Desde los 9 meses: aplasta cada uno entre los dedos. Enteros solo cuando el niño ya mastica bien, siempre vigilado."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Mirtilo inteiro é redondo e firme: órgãos de saúde o consideram risco até os 4 anos.",
+    "en": "Whole blueberries are round and firm: health agencies list them as a hazard until age 4.",
+    "es": "El arándano entero es redondo y firme: las autoridades lo consideran riesgo hasta los 4 años."
+   },
+   "reason": "Old text was self-contradictory (\"whole only after 12 months, always squished\"). Solid Starts: mashed/burst at 6 months, flattened at 9 months; CDC lists uncut berries; agencies list them until age 4.",
+   "sources": [
+    "solidstarts_blueberries",
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "framboesa",
+   "name_pt": "Framboesa",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Macia e fácil de amassar, pode oferecer inteira. Lave bem e amasse levemente se o bebê estiver começando.",
+    "en": "Soft and easy to mash — can be served whole. Wash well and flatten slightly for beginners.",
+    "es": "Blanda y fácil de aplastar: puede ofrecerse entera. Lávala bien y aplástala un poco al principio."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem madura e macia: achate cada uma entre os dedos ou rasgue ao meio antes de oferecer, ou amasse na papa. Lave bem. A partir de 12 meses, inteira se a criança mastiga bem.",
+    "en": "Very ripe and soft: flatten each one between your fingers or tear it in half before serving, or mash it into porridge. Wash well. From 12 months, whole if the child chews well.",
+    "es": "Muy madura y blanda: aplasta cada una entre los dedos o pártela por la mitad antes de ofrecerla, o aplástala en la papilla. Lávalas bien. Desde los 12 meses, entera si el niño mastica bien."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Achate antes: fruta pequena inteira pode engasgar.",
+    "en": "Flatten first: small whole fruit can cause choking.",
+    "es": "Aplástala antes: la fruta pequeña entera puede atragantar."
+   },
+   "reason": "\"Can be served whole\" at 6 months conflicts with CDC (uncut berries) and NHS (cut berries into quarters). Raspberries are soft, so flattening/tearing is enough.",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "amora",
+   "name_pt": "Amora",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Corte ao meio se forem grandes. Bem madura fica macia e segura para o bebê.",
+    "en": "Halve large berries. Ripe blackberries are soft and safe for baby.",
+    "es": "Corta por la mitad las más grandes. Bien madura queda blanda y segura para el bebé."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só bem madura e macia. Até 9 meses: amassada ou achatada entre os dedos. A partir de 9 meses: cortada em 4 no comprimento ou achatada. Amora firme ou grande nunca vai inteira.",
+    "en": "Only very ripe and soft. Up to 9 months: mashed or flattened between your fingers. From 9 months: quartered lengthwise or flattened. Never serve firm or large berries whole.",
+    "es": "Solo muy madura y blanda. Hasta los 9 meses: aplastada o chafada entre los dedos. Desde los 9 meses: en cuartos a lo largo o aplastada. Nunca entera si es firme o grande."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Amora inteira e firme é risco de engasgo: achate ou corte em 4.",
+    "en": "Firm whole blackberries are a choking hazard: flatten or quarter them.",
+    "es": "La mora entera y firme es riesgo de atragantamiento: aplástala o córtala en cuartos."
+   },
+   "reason": "Old text only said \"halve large ones\"; NHS says quarter berries and CDC lists uncut berries. Halves of a firm berry are still a hazard.",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "cereja",
+   "name_pt": "Cereja",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Remova o caroço e corte em quartos. Nunca ofereça inteira — mesmo formato de uva, mesmo risco.",
+    "en": "Remove the pit and quarter. Never serve whole — same shape and risk as grapes.",
+    "es": "Quita el hueso y corta en cuartos. Nunca la ofrezcas entera: mismo riesgo que la uva."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre sem caroço e cortada em 4 (ou achatada). Até 9 meses, também pode ser amassada e misturada em iogurte natural ou papa. Nunca inteira ou só ao meio: mesmo formato e risco da uva.",
+    "en": "Always pitted and quartered (or flattened). Up to 9 months it can also be mashed into plain yogurt or porridge. Never whole or just halved: same shape and risk as grapes.",
+    "es": "Siempre sin hueso y en cuartos (o aplastada). Hasta los 9 meses también puede aplastarse y mezclarse en yogur natural o papilla. Nunca entera ni en mitades: misma forma y riesgo que la uva."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Nunca inteira nem só ao meio; sempre sem caroço.",
+    "en": "Never whole or just halved; always pitted.",
+    "es": "Nunca entera ni en mitades; siempre sin hueso."
+   },
+   "reason": "Current text already matches CDC/NHS (pit out, quartered). Only adds the mashed option.",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "tangerina",
+   "name_pt": "Tangerina",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Remova sementes e a pele de cada gomo antes de oferecer. Gomos com película são difíceis de mastigar.",
+    "en": "Remove seeds and the membrane of each segment before serving. Membranes are hard for babies to chew.",
+    "es": "Quita las semillas y la piel de cada gajo antes de ofrecerla. La membrana es difícil de masticar."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Tire as sementes e a película de cada gomo. Até 9 meses: polpa amassada ou em pedaços achatados. A partir de 9 meses: pedacinhos da polpa. Gomo inteiro com película, só depois dos 18 meses.",
+    "en": "Remove the seeds and the membrane of each segment. Up to 9 months: mashed flesh or flattened pieces. From 9 months: small pieces of flesh. Whole segments with membrane only after 18 months.",
+    "es": "Quita las semillas y la membrana de cada gajo. Hasta los 9 meses: pulpa aplastada o en trozos aplastados. Desde los 9 meses: trocitos de pulpa. Gajos enteros con membrana, solo después de los 18 meses."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Gomo inteiro com película escorrega: risco de engasgo.",
+    "en": "Whole segments in their membrane are slippery: choking risk.",
+    "es": "Los gajos enteros con membrana resbalan: riesgo de atragantamiento."
+   },
+   "reason": "Solid Starts: small citrus segments in their membrane are especially risky; whole segments only at 18 months. Old text was right about the membrane but gave no shape by age.",
+   "sources": [
+    "solidstarts_orange",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "goiaba",
+   "name_pt": "Goiaba",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Ofereça a polpa madura sem as sementes duras — raspe com colher. As sementes são pequenas e duras demais.",
+    "en": "Serve the ripe flesh without the hard seeds — scoop with a spoon. The seeds are too small and hard.",
+    "es": "Ofrece la pulpa madura sin las semillas duras: retírala con cuchara. Las semillas son demasiado duras."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem madura e macia: tire a casca e todas as sementes (raspe a polpa com colher) e ofereça amassada ou em pedaços grandes e macios. Nunca com sementes.",
+    "en": "Very ripe and soft: remove the skin and all the seeds (scoop the flesh with a spoon) and serve it mashed or in large soft pieces. Never with seeds.",
+    "es": "Muy madura y blanda: quita la piel y todas las semillas (saca la pulpa con una cuchara) y ofrécela aplastada o en trozos grandes y blandos. Nunca con semillas."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "As sementes da goiaba são pequenas e duras: retire todas.",
+    "en": "Guava seeds are small and hard: remove all of them.",
+    "es": "Las semillas de la guayaba son pequeñas y duras: quítalas todas."
+   },
+   "reason": "Content correct; adds ripeness and shape. Hard small seeds = choking risk.",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "caqui",
+   "name_pt": "Caqui",
+   "category": "fruits",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Só bem maduro e macio, em fatias ou amassado. Caqui firme é adstringente e difícil de mastigar.",
+    "en": "Only when very ripe and soft, in slices or mashed. Firm persimmon is astringent and hard to chew.",
+    "es": "Solo bien maduro y blando, en rodajas o aplastado. El caqui firme es astringente y difícil de masticar."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só bem maduro e mole: polpa raspada com colher ou gomos macios, sem sementes e sem a coroa. A partir de 9 meses, pedacinhos. Caqui firme escorrega e amarra a boca: espere amadurecer.",
+    "en": "Only very ripe and soft: flesh scooped with a spoon or soft wedges, seeds and calyx removed. From 9 months, small pieces. Firm persimmon is slippery and astringent: wait until it ripens.",
+    "es": "Solo muy maduro y blando: pulpa sacada con cuchara o gajos blandos, sin semillas ni el cáliz. Desde los 9 meses, trocitos. El caqui firme resbala y es astringente: espera a que madure."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Caqui firme é escorregadio: só bem maduro.",
+    "en": "Firm persimmon is slippery: only very ripe.",
+    "es": "El caqui firme resbala: solo muy maduro."
+   },
+   "reason": "Solid Starts: from 6 months as soft wedges or scooped flesh; some varieties stay firm and slippery when ripe. 8 months had no basis.",
+   "sources": [
+    "solidstarts_persimmon"
+   ]
+  },
+  {
+   "id": "damasco",
+   "name_pt": "Damasco",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Bem maduro, em metades sem caroço. Seco só depois de 12 meses, picado bem pequeno e hidratado.",
+    "en": "Very ripe, halved and pitted. Dried apricot only after 12 months, finely chopped and rehydrated.",
+    "es": "Bien maduro, en mitades sin hueso. Seco solo después de los 12 meses, muy picado e hidratado."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Fresco: bem maduro, sem caroço, em metades ou amassado. Seco: deixe de molho em água quente e pique bem fino, misturado na comida. Damasco seco inteiro, só depois dos 2 anos.",
+    "en": "Fresh: very ripe, pitted, in halves or mashed. Dried: soak in hot water and chop very finely, mixed into food. Whole dried apricots only after age 2.",
+    "es": "Fresco: muy maduro, sin hueso, en mitades o aplastado. Seco: remójalo en agua caliente y pícalo muy fino, mezclado en la comida. Orejones enteros solo después de los 2 años."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Fruta seca inteira é dura e grudenta: risco de engasgo.",
+    "en": "Whole dried fruit is hard and sticky: choking risk.",
+    "es": "La fruta seca entera es dura y pegajosa: riesgo de atragantamiento."
+   },
+   "reason": "CDC lists uncooked dried fruit as a choking hazard; Solid Starts allows rehydrated, finely chopped dried fruit from 6 months and whole only around 24 months. Old \"after 12 months\" implied pieces were fine at 1 year.",
+   "sources": [
+    "cdc_choking",
+    "solidstarts_raisins"
+   ]
+  },
+  {
+   "id": "banana_da_terra",
+   "name_pt": "Banana-da-terra",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Sempre cozida, assada ou grelhada até ficar macia, em palitos. Crua é dura e indigesta.",
+    "en": "Always cooked — boiled, baked or grilled until soft, in sticks. Raw plantain is hard to digest.",
+    "es": "Siempre cocido, asado o a la plancha hasta que esté blando, en bastones. Crudo es duro e indigesto."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre cozida, assada ou grelhada até ficar bem macia, em palitos grossos ou amassada. Crua é dura e indigesta. Sem açúcar e sem fritura.",
+    "en": "Always cooked, baked or grilled until very soft, in thick sticks or mashed. Raw plantain is hard and hard to digest. No sugar, not fried.",
+    "es": "Siempre cocido, asado o a la plancha hasta que esté muy blando, en bastones gruesos o aplastado. Crudo es duro e indigesto. Sin azúcar ni fritura."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text is correct; adds \"no sugar, not fried\" (MS 2019).",
+   "sources": [
+    "nhs_prep",
+    "ms_guia_2019"
+   ]
+  },
+  {
+   "id": "maracuja",
+   "name_pt": "Maracujá",
+   "category": "fruits",
+   "current_min_age": "tenToTwelveMonths",
+   "current_prep": {
+    "pt": "Coe a polpa e misture em frutas amassadas ou iogurte. As sementes podem ser oferecidas aos poucos após 1 ano.",
+    "en": "Strain the pulp and mix into mashed fruit or yogurt. Seeds can be introduced gradually after age 1.",
+    "es": "Cuela la pulpa y mézclala con fruta aplastada o yogur. Las semillas pueden introducirse poco a poco después del año."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só a polpa da fruta bem madura (casca enrugada), misturada em iogurte natural ou fruta amassada, sem açúcar. As sementes não costumam causar engasgo; coe se preferir.",
+    "en": "Only the pulp of fully ripe fruit (wrinkled skin), mixed into plain yogurt or mashed fruit, without sugar. The seeds are not usually a choking hazard; strain them if you prefer.",
+    "es": "Solo la pulpa de la fruta bien madura (piel arrugada), mezclada en yogur natural o fruta aplastada, sin azúcar. Las semillas no suelen causar atragantamiento; cuélalas si prefieres."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Fruta verde e casca podem ser tóxicas: use só maracujá maduro.",
+    "en": "Unripe fruit and the peel can be toxic: use only ripe passion fruit.",
+    "es": "La fruta verde y la piel pueden ser tóxicas: usa solo maracuyá maduro."
+   },
+   "reason": "Solid Starts: ripe pulp and seeds from 6 months, seeds not a choking hazard; the real hazard (unripe pulp and peel are toxic) was missing. 10-12 months had no basis.",
+   "sources": [
+    "solidstarts_passion_fruit",
+    "ms_guia_2019"
+   ]
+  },
+  {
+   "id": "batata",
+   "name_pt": "Batata",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e corte em palitos grossos, ou amasse. Adicione azeite para dar energia extra.",
+    "en": "Cook well and cut into thick sticks, or mash. Add olive oil for extra energy.",
+    "es": "Cocínala bien y corta en bastones gruesos, o aplasta. Añade aceite de oliva para más energía."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida até ficar bem macia, em palitos grossos ou amassada com um fio de azeite. Sem adicionar sal. Batata frita e chips, não.",
+    "en": "Cooked until very soft, in thick sticks or mashed with a drizzle of olive oil. No added salt. No fries or chips.",
+    "es": "Cocida hasta que esté muy blanda, en bastones gruesos o aplastada con un chorrito de aceite de oliva. Sin añadir sal. Patatas fritas y chips, no."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct; adds \"no added salt\" (NHS) and no fried/ultra-processed potato (MS 2019).",
+   "sources": [
+    "nhs_avoid",
+    "ms_guia_2019"
+   ]
+  },
+  {
+   "id": "espinafre",
+   "name_pt": "Espinafre",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Refogue e pique bem fino, misturado a purês ou bolinhos. Folhas soltas podem grudar no céu da boca.",
+    "en": "Sauté and chop finely, mixed into mashes or patties. Loose leaves can stick to the roof of the mouth.",
+    "es": "Saltéala y pícala fina, mezclada en purés o tortitas. Las hojas sueltas pueden pegarse al paladar."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozido ou refogado e picado bem fino, misturado em purês, arroz, omelete ou bolinhos. Folhas soltas podem grudar no céu da boca e causar ânsia, o que é normal.",
+    "en": "Cooked or sautéed and finely chopped, mixed into mashes, rice, omelets or patties. Loose leaves can stick to the roof of the mouth and cause gagging, which is normal.",
+    "es": "Cocida o salteada y muy picada, mezclada en purés, arroz, tortilla o tortitas. Las hojas sueltas pueden pegarse al paladar y provocar arcadas, lo cual es normal."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Matches Solid Starts (finely chopped, cooked, mixed in at 6 months; nitrates not a concern in normal portions).",
+   "sources": [
+    "solidstarts_spinach"
+   ]
+  },
+  {
+   "id": "couve",
+   "name_pt": "Couve",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Retire o talo, refogue e pique bem fininho. Ótima misturada ao feijão ou purês.",
+    "en": "Remove the stem, sauté and chop very finely. Great mixed into beans or mashes.",
+    "es": "Quita el tallo, saltéala y pícala muy fina. Ideal mezclada con frijoles o purés."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sem o talo, refogada e picada bem fininha, misturada ao feijão, arroz ou purês. Folha crua ou em tiras grandes é difícil de mastigar.",
+    "en": "Stem removed, sautéed and very finely chopped, mixed into beans, rice or mashes. Raw leaves or large strips are hard to chew.",
+    "es": "Sin el tallo, salteada y muy picada, mezclada con legumbres, arroz o purés. La hoja cruda o en tiras grandes es difícil de masticar."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct (same approach as spinach in Solid Starts); adds why large raw pieces are avoided.",
+   "sources": [
+    "solidstarts_spinach",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "ervilha",
+   "name_pt": "Ervilha",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Amasse cada ervilha antes de oferecer, ou sirva como purê. Inteiras são pequenas demais e escorregadias.",
+    "en": "Flatten each pea before serving, or offer as a mash. Whole peas are small and slippery.",
+    "es": "Aplasta cada guisante antes de ofrecerlo, o sirve en puré. Enteros son pequeños y resbaladizos."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem cozida e achatada uma a uma, ou amassada em purê. A partir de 9 meses, com o movimento de pinça, pode ir levemente achatada. Inteira e firme é pequena e escorregadia.",
+    "en": "Well cooked and flattened one by one, or mashed. From 9 months, once baby uses a pincer grasp, lightly flattened is fine. Firm whole peas are small and slippery.",
+    "es": "Bien cocidos y aplastados uno a uno, o en puré. Desde los 9 meses, cuando el bebé hace la pinza, pueden ir ligeramente aplastados. Enteros y firmes son pequeños y resbaladizos."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Ervilha inteira e firme pode engasgar: achate antes.",
+    "en": "Firm whole peas can cause choking: flatten them first.",
+    "es": "El guisante entero y firme puede atragantar: aplástalo antes."
+   },
+   "reason": "Current text is correct; adds the 9-month pincer step.",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "milho",
+   "name_pt": "Milho",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Na espiga cozida, para o bebê raspar com a gengiva. Grãos soltos só depois de 12 meses, amassados.",
+    "en": "On the cooked cob, for baby to gnaw. Loose kernels only after 12 months, flattened.",
+    "es": "En la mazorca cocida, para que el bebé roa. Granos sueltos solo después de los 12 meses, aplastados."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "6 a 12 meses: espiga cozida cortada em rodelas grossas, maiores que a boca do bebê, para roer. Grãos soltos só depois dos 12 meses, amassados ou na comida. Pipoca só depois dos 4 anos.",
+    "en": "6 to 12 months: cooked corn on the cob cut into thick rounds, bigger than baby's mouth, to gnaw. Loose kernels only after 12 months, mashed or mixed in. Popcorn only after age 4.",
+    "es": "De 6 a 12 meses: mazorca cocida cortada en rodajas gruesas, más grandes que la boca del bebé, para roer. Granos sueltos solo después de los 12 meses, aplastados o en la comida. Palomitas, después de los 4 años."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Grão de milho solto é risco de engasgo antes dos 12 meses; pipoca, até os 4 anos.",
+    "en": "Loose kernels are a choking hazard before 12 months; popcorn until age 4.",
+    "es": "Los granos sueltos son riesgo de atragantamiento antes de los 12 meses; las palomitas, hasta los 4 años."
+   },
+   "reason": "Current text matches Solid Starts and CDC (whole kernels are a hazard). Adds cob size and the popcorn rule (AAP).",
+   "sources": [
+    "solidstarts_corn",
+    "cdc_choking",
+    "aap_choking"
+   ]
+  },
+  {
+   "id": "pimentao",
+   "name_pt": "Pimentão",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Asse ou cozinhe até ficar bem macio, em tiras largas sem a pele. Cru só depois de 12 meses.",
+    "en": "Roast or steam until very soft, in wide strips without the skin. Raw only after 12 months.",
+    "es": "Asado o al vapor hasta que esté muy blando, en tiras anchas sin piel. Crudo solo después de los 12 meses."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Assado ou cozido até ficar bem macio, sem pele e sem sementes, em tiras largas. Cru, só em tiras bem finas depois dos 12 meses.",
+    "en": "Roasted or steamed until very soft, skin and seeds removed, in wide strips. Raw only as very thin strips after 12 months.",
+    "es": "Asado o al vapor hasta que esté muy blando, sin piel ni semillas, en tiras anchas. Crudo, solo en tiras muy finas después de los 12 meses."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Pimentão cru em pedaços é firme: risco de engasgo.",
+    "en": "Raw bell pepper pieces are firm: choking risk.",
+    "es": "El pimiento crudo en trozos es firme: riesgo de atragantamiento."
+   },
+   "reason": "Current text correct; specifies raw strips must be very thin.",
+   "sources": [
+    "nhs_prep",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "berinjela",
+   "name_pt": "Berinjela",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Asse ou refogue em tiras grossas até ficar bem macia. A casca ajuda a manter o formato para segurar.",
+    "en": "Roast or sauté in thick strips until very soft. The skin helps the strip hold together for gripping.",
+    "es": "Ásala o saltéala en tiras gruesas hasta que esté muy blanda. La piel ayuda a que no se deshaga al agarrarla."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Assada ou refogada em tiras grossas até ficar bem macia, com a casca, que ajuda a segurar. A partir de 9 meses, pedacinhos macios.",
+    "en": "Roasted or sautéed in thick strips until very soft, skin on to help grip. From 9 months, small soft pieces.",
+    "es": "Asada o salteada en tiras gruesas hasta que esté muy blanda, con la piel, que ayuda a sujetarla. Desde los 9 meses, trocitos blandos."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct.",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "quiabo",
+   "name_pt": "Quiabo",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe inteiro e corte ao meio no comprimento. A textura pegajosa diminui assando em fogo alto.",
+    "en": "Cook whole and halve lengthwise. Roasting at high heat reduces the slimy texture.",
+    "es": "Cocínalo entero y corta a lo largo. Asarlo a fuego alto reduce la textura babosa."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozido inteiro até ficar macio e cortado ao meio no comprimento, ou picado na comida. Nunca em rodelas firmes. Assar em fogo alto diminui a baba.",
+    "en": "Cooked whole until soft and halved lengthwise, or chopped into dishes. Never firm rounds. Roasting at high heat reduces the slime.",
+    "es": "Cocido entero hasta que esté blando y partido a lo largo, o picado en la comida. Nunca en rodajas firmes. Asarlo a fuego alto reduce la baba."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Rodelas de quiabo são redondas e firmes: risco de engasgo.",
+    "en": "Okra rounds are round and firm: choking risk.",
+    "es": "Las rodajas de quimbombó son redondas y firmes: riesgo de atragantamiento."
+   },
+   "reason": "Solid Starts: okra can be round and firm; old text was right but did not warn against rounds, the common way it is cut in Brazil.",
+   "sources": [
+    "solidstarts_okra"
+   ]
+  },
+  {
+   "id": "repolho",
+   "name_pt": "Repolho",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até ficar bem macio e pique fino, misturado a outros pratos. Cru é difícil de mastigar.",
+    "en": "Cook until very soft and chop finely, mixed into dishes. Raw cabbage is hard to chew.",
+    "es": "Cocínalo hasta que esté muy blando y pícalo fino, mezclado en platos. Crudo es difícil de masticar."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozido até ficar bem macio e picado fino, misturado em outros pratos. Cru é difícil de mastigar.",
+    "en": "Cooked until very soft and finely chopped, mixed into other dishes. Raw cabbage is hard to chew.",
+    "es": "Cocido hasta que esté muy blando y muy picado, mezclado en otros platos. Crudo es difícil de masticar."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct.",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "cebola",
+   "name_pt": "Cebola",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Sempre bem cozida ou refogada em preparações. Dá sabor aos pratos sem precisar de sal.",
+    "en": "Always well cooked or sautéed within dishes. Adds flavor without needing salt.",
+    "es": "Siempre bien cocida o salteada dentro de las preparaciones. Da sabor sin necesidad de sal."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre bem cozida ou refogada e picada fino, como tempero da comida da família. Dá sabor sem precisar de sal. Anéis ou pedaços crus, não.",
+    "en": "Always well cooked or sautéed and finely chopped, as seasoning in family food. Adds flavor without salt. No raw rings or chunks.",
+    "es": "Siempre bien cocida o salteada y muy picada, como condimento de la comida familiar. Da sabor sin sal. Aros o trozos crudos, no."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct; MS 2019 recommends natural seasonings (onion, garlic, herbs) instead of salt.",
+   "sources": [
+    "ms_guia_2019",
+    "nhs_avoid"
+   ]
+  },
+  {
+   "id": "alho",
+   "name_pt": "Alho",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Use refogado como tempero desde o início. Ajuda o bebê a aceitar temperos naturais da família.",
+    "en": "Use sautéed as seasoning from the start. Helps baby get used to the family's natural flavors.",
+    "es": "Úsalo salteado como condimento desde el inicio. Ayuda al bebé a aceptar los sabores de la familia."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Só cozido ou assado, ralado, picado bem fino ou amassado, como tempero da comida da família desde os 6 meses. Nunca dente inteiro cru. Ajuda o bebê a se acostumar com os sabores de casa.",
+    "en": "Only cooked or roasted, grated, finely minced or mashed, as seasoning in family food from 6 months. Never a whole raw clove. Helps baby get used to the family's flavors.",
+    "es": "Solo cocinado o asado, rallado, muy picado o aplastado, como condimento de la comida familiar desde los 6 meses. Nunca un diente entero crudo. Ayuda al bebé a acostumbrarse a los sabores de casa."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Alho caseiro conservado em óleo: só na geladeira e por até 4 dias (risco de botulismo).",
+    "en": "Homemade garlic in oil: keep it refrigerated and use within 4 days (botulism risk).",
+    "es": "Ajo casero en aceite: siempre en la nevera y como máximo 4 días (riesgo de botulismo)."
+   },
+   "reason": "Garlic at 6 months as a cooked seasoning is correct (Solid Starts, MS 2019), but the old text did not say \"never raw/whole\", which made it read like garlic served on its own (the 1-star review). Adds the garlic-in-oil botulism rule.",
+   "sources": [
+    "solidstarts_garlic",
+    "ms_guia_2019"
+   ]
+  },
+  {
+   "id": "cogumelo",
+   "name_pt": "Cogumelo",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe bem e corte em fatias finas ou pique. Champignon e shiitake são boas opções para começar.",
+    "en": "Cook well and slice thinly or chop. Button and shiitake mushrooms are good starters.",
+    "es": "Cocínalo bien y corta en láminas finas o pica. Champiñón y shiitake son buenas opciones para empezar."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre bem cozido, nunca cru. 6 a 9 meses: cogumelos grandes em fatias grossas para segurar, ou picados fino na comida. Depois, pedacinhos. Só cogumelos comprados, nunca colhidos na natureza.",
+    "en": "Always well cooked, never raw. 6 to 9 months: large mushrooms in thick slices to hold, or finely chopped into food. Later, small pieces. Only store-bought mushrooms, never foraged.",
+    "es": "Siempre bien cocinado, nunca crudo. De 6 a 9 meses: champiñones grandes en láminas gruesas para sujetar, o muy picados en la comida. Después, trocitos. Solo comprados, nunca recogidos en el campo."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Nunca cru nem colhido na natureza; pedaços borrachudos podem engasgar.",
+    "en": "Never raw or foraged; rubbery pieces can cause choking.",
+    "es": "Nunca crudo ni silvestre; los trozos gomosos pueden atragantar."
+   },
+   "reason": "Old \"thin slices\" for a 6-month-old is the wrong shape (rubbery, hard to grasp). Adds \"never raw\" and \"never foraged\".",
+   "sources": [
+    "nhs_prep",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "mandioca",
+   "name_pt": "Mandioca",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe muito bem até desmanchar, retire as fibras do meio e ofereça em palitos macios ou amassada.",
+    "en": "Cook very well until tender, remove the central fibers and serve in soft sticks or mashed.",
+    "es": "Cocínala muy bien hasta que esté tierna, quita las fibras del centro y sirve en bastones blandos o aplastada."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Use só mandioca de mesa (aipim, macaxeira), descascada e cozida até ficar bem macia. Tire a fibra do meio e ofereça em palitos grossos ou amassada. Nunca crua.",
+    "en": "Use only sweet cassava sold for cooking, peeled and cooked until very soft. Remove the central fiber and serve it in thick sticks or mashed. Never raw.",
+    "es": "Usa solo yuca dulce de mesa, pelada y cocida hasta que esté muy blanda. Quita la fibra central y ofrécela en bastones gruesos o aplastada. Nunca cruda."
+   },
+   "choking_risk": "low",
+   "safety_note": {
+    "pt": "Nunca crua nem mandioca-brava: contém toxinas que só o cozimento elimina.",
+    "en": "Never raw and never bitter cassava: it has toxins that only cooking removes.",
+    "es": "Nunca cruda ni yuca amarga: tiene toxinas que solo la cocción elimina."
+   },
+   "reason": "Solid Starts: never serve raw cassava at any age (natural cyanogenic toxins). The old text was about texture only.",
+   "sources": [
+    "solidstarts_cassava"
+   ]
+  },
+  {
+   "id": "couve_bruxelas",
+   "name_pt": "Couve-de-bruxelas",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até ficar bem macia e corte ao meio. Assada com azeite fica mais saborosa.",
+    "en": "Cook until very soft and halve. Roasting with olive oil improves the flavor.",
+    "es": "Cocínalas hasta que estén muy blandas y corta por la mitad. Asadas con aceite saben mejor."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida até ficar bem macia (amassa entre os dedos), cortada em 4 ou ao meio e levemente achatada. Assada com azeite fica mais saborosa. Crua ou durinha, não.",
+    "en": "Cooked until very soft (squashes between your fingers), quartered or halved and lightly flattened. Roasting with olive oil makes it tastier. Not raw or firm.",
+    "es": "Cocidas hasta que estén muy blandas (se aplastan entre los dedos), en cuartos o mitades y ligeramente aplastadas. Asadas con aceite saben mejor. Crudas o duras, no."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Couve-de-bruxelas crua ou mal cozida é firme: risco de engasgo.",
+    "en": "Raw or undercooked Brussels sprouts are firm: choking risk.",
+    "es": "Las coles de Bruselas crudas o poco cocidas son firmes: riesgo de atragantamiento."
+   },
+   "reason": "Solid Starts: raw/undercooked sprouts are firm and a choking risk; adds softness test and quartering.",
+   "sources": [
+    "solidstarts_brussels_sprouts"
+   ]
+  },
+  {
+   "id": "mandioquinha",
+   "name_pt": "Mandioquinha",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe e ofereça em palitos macios ou purê cremoso. Leve e de fácil digestão, ótima para começar.",
+    "en": "Cook and serve in soft sticks or a creamy mash. Light and easy to digest — great starter food.",
+    "es": "Cocínala y sirve en bastones blandos o puré cremoso. Ligera y fácil de digerir, ideal para empezar."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozida até ficar bem macia, em palitos grossos ou purê cremoso. Leve e de fácil digestão, ótima para começar.",
+    "en": "Cooked until very soft, in thick sticks or a creamy mash. Light and easy to digest, a great first food.",
+    "es": "Cocida hasta que esté muy blanda, en bastones gruesos o puré cremoso. Ligera y fácil de digerir, ideal para empezar."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct.",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "nectarina",
+   "name_pt": "Nectarina",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Bem madura, em fatias grandes sem caroço. Se firme, cozinhe levemente até amaciar.",
+    "en": "Very ripe, in large pitted slices. If firm, steam briefly until soft.",
+    "es": "Bien madura, en rodajas grandes sin hueso. Si está firme, cocínala al vapor hasta ablandar."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bem madura e macia, sem caroço, em fatias grossas. Se estiver firme, cozinhe no vapor até amaciar. A partir de 9 meses, pedacinhos macios.",
+    "en": "Very ripe and soft, pitted, in thick slices. If it is firm, steam it until soft. From 9 months, small soft pieces.",
+    "es": "Muy madura y blanda, sin hueso, en láminas gruesas. Si está firme, cuécela al vapor hasta que se ablande. Desde los 9 meses, trocitos blandos."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Nectarina firme escorrega: cozinhe antes de oferecer.",
+    "en": "Firm nectarine is slippery: cook it before serving.",
+    "es": "La nectarina firme resbala: cuécela antes de ofrecerla."
+   },
+   "reason": "Current text correct; adds the 9-month step.",
+   "sources": [
+    "nhs_prep",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "figo",
+   "name_pt": "Figo",
+   "category": "fruits",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Maduro e macio, cortado ao meio para o bebê raspar a polpa. Lave bem a casca.",
+    "en": "Ripe and soft, halved so baby can scoop the flesh. Wash the skin well.",
+    "es": "Maduro y blando, cortado por la mitad para que el bebé coma la pulpa. Lava bien la piel."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Maduro e macio, lavado, cortado ao meio ou em 4 para o bebê comer a polpa. Figo seco só hidratado e picado bem fino.",
+    "en": "Ripe and soft, washed, halved or quartered so baby can eat the flesh. Dried figs only rehydrated and finely chopped.",
+    "es": "Maduro y blando, lavado, en mitades o cuartos para que el bebé coma la pulpa. Higos secos solo hidratados y muy picados."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct; adds the dried-fig rule (dried fruit is a CDC choking hazard).",
+   "sources": [
+    "cdc_choking",
+    "solidstarts_raisins"
+   ]
+  },
+  {
+   "id": "lichia",
+   "name_pt": "Lichia",
+   "category": "fruits",
+   "current_min_age": "afterOneYear",
+   "current_prep": {
+    "pt": "Sem casca e sem caroço, cortada em quartos. Formato redondo e escorregadio é alto risco de engasgo.",
+    "en": "Peeled and pitted, cut into quarters. Its round slippery shape is a high choking risk.",
+    "es": "Sin piel y sin hueso, cortada en cuartos. Su forma redonda y resbaladiza es de alto riesgo de atragantamiento."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "afterOneYear",
+   "new_prep": {
+    "pt": "Só fruta bem madura, sem casca e sem caroço, picada bem fino ou cortada em 4 e achatada. Ofereça junto de uma refeição, nunca em jejum. Inteira, só depois dos 2 anos.",
+    "en": "Only very ripe fruit, peeled and pitted, finely chopped or quartered and flattened. Offer it with a meal, never on an empty stomach. Whole only after age 2.",
+    "es": "Solo fruta muy madura, sin piel ni hueso, muy picada o en cuartos y aplastada. Ofrécela con una comida, nunca en ayunas. Entera solo después de los 2 años."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Caroço tóxico e fruta redonda e escorregadia: risco alto de engasgo. Nunca verde.",
+    "en": "Toxic seed and a round, slippery fruit: high choking risk. Never unripe.",
+    "es": "Hueso tóxico y fruta redonda y resbaladiza: alto riesgo de atragantamiento. Nunca verde."
+   },
+   "reason": "Solid Starts allows lychee from 6 months finely minced, so \"after 1 year\" is conservative but kept; the text adds flattening, ripe-only (unripe lychee causes stomach upset/hypoglycemia) and never whole before 24 months.",
+   "sources": [
+    "solidstarts_lychee",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "graviola",
+   "name_pt": "Graviola",
+   "category": "fruits",
+   "current_min_age": "nineMonths",
+   "current_prep": {
+    "pt": "Polpa madura sem sementes, amassada ou misturada em papas. Coe se houver fiapos duros.",
+    "en": "Ripe flesh with all seeds removed, mashed or mixed into porridge. Strain any tough fibers.",
+    "es": "Pulpa madura sin semillas, aplastada o mezclada en papillas. Cuela las fibras duras."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "nineMonths",
+   "new_prep": {
+    "pt": "Polpa bem madura sem nenhuma semente, amassada ou misturada em papas. Coe os fiapos duros. Nunca sementes: elas são tóxicas.",
+    "en": "Very ripe flesh with every seed removed, mashed or mixed into porridge. Strain out tough fibers. Never the seeds: they are toxic.",
+    "es": "Pulpa muy madura sin ninguna semilla, aplastada o mezclada en papillas. Cuela las fibras duras. Nunca las semillas: son tóxicas."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "As sementes da graviola são tóxicas e duras: retire todas.",
+    "en": "Soursop seeds are toxic and hard: remove every one.",
+    "es": "Las semillas de la guanábana son tóxicas y duras: quítalas todas."
+   },
+   "reason": "Text was correct; makes explicit WHY seeds must go (toxic, not just a texture issue). Age kept at 9 months (no official source either way; conservative).",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "nabo",
+   "name_pt": "Nabo",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até ficar bem macio, em palitos grossos ou purê. Sabor suave levemente adocicado quando cozido.",
+    "en": "Cook until very soft, in thick sticks or mashed. Mild, slightly sweet when cooked.",
+    "es": "Cocínalo hasta que esté muy blando, en bastones gruesos o puré. Suave y dulce al cocinarse."
+   },
+   "verdict": "ok",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Cozido até ficar bem macio, em palitos grossos ou purê. Fica suave e levemente adocicado. Cru, não.",
+    "en": "Cooked until very soft, in thick sticks or mashed. It turns mild and slightly sweet. Not raw.",
+    "es": "Cocido hasta que esté muy blando, en bastones gruesos o puré. Queda suave y algo dulce. Crudo, no."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Current text correct; adds \"not raw\".",
+   "sources": [
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "rabanete",
+   "name_pt": "Rabanete",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Sempre cozido até amaciar — cru é duro e picante. Corte em fatias finas.",
+    "en": "Always cooked until soft — raw is hard and spicy. Cut into thin slices.",
+    "es": "Siempre cocido hasta ablandar: crudo es duro y picante. Corta en rodajas finas."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Sempre cozido até ficar bem macio (cru é duro e picante): 6 a 9 meses em metades grandes ou amassado; depois, fatias finas cozidas. Cru, só ralado fino depois dos 12 meses.",
+    "en": "Always cooked until very soft (raw is hard and peppery): 6 to 9 months in large halves or mashed; later, thin cooked slices. Raw only finely grated after 12 months.",
+    "es": "Siempre cocido hasta que esté muy blando (crudo es duro y picante): de 6 a 9 meses en mitades grandes o aplastado; después, rodajas finas cocidas. Crudo, solo rallado fino después de los 12 meses."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Rabanete cru é firme e crocante: risco de engasgo.",
+    "en": "Raw radish is firm and crunchy: choking risk.",
+    "es": "El rábano crudo es firme y crujiente: riesgo de atragantamiento."
+   },
+   "reason": "Solid Starts: 6 months cooked very soft in large pieces or mashed, thin slices from 9 months, grated raw later. Old \"thin slices\" at 6 months is the wrong shape for palmar grasp.",
+   "sources": [
+    "solidstarts_radish"
+   ]
+  },
+  {
+   "id": "acelga",
+   "name_pt": "Acelga",
+   "category": "vegetables",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Refogue as folhas e pique bem fino. Os talos precisam cozinhar mais até ficarem macios.",
+    "en": "Sauté the leaves and chop finely. Stems need longer cooking to soften.",
+    "es": "Saltea las hojas y pícalas finas. Los tallos necesitan más cocción para ablandarse."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Folhas cozidas ou refogadas e picadas bem fino, misturadas em purês ou arroz. Os talos precisam cozinhar mais até ficarem macios; ofereça-os em tiras.",
+    "en": "Leaves cooked or sautéed and finely chopped, mixed into mashes or rice. The stems need longer cooking until soft; serve them in strips.",
+    "es": "Hojas cocidas o salteadas y muy picadas, mezcladas en purés o arroz. Los tallos necesitan más cocción hasta ablandarse; ofrécelos en tiras."
+   },
+   "choking_risk": "low",
+   "safety_note": null,
+   "reason": "Same preparation as spinach, which the app (correctly) allows at 6 months; 8 months had no basis.",
+   "sources": [
+    "solidstarts_spinach",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "aspargo",
+   "name_pt": "Aspargo",
+   "category": "vegetables",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Cozinhe inteiro até ficar macio e ofereça o talo para segurar. Descarte a parte fibrosa da base.",
+    "en": "Cook whole spears until soft and offer as a graspable stick. Trim the woody base.",
+    "es": "Cocina los espárragos enteros hasta que estén blandos y ofrécelos como bastón. Quita la base fibrosa."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Talos grossos cozidos inteiros até ficarem bem macios, sem a base fibrosa, para o bebê segurar. A partir de 9 meses, pedacinhos macios. Cru ou durinho, não.",
+    "en": "Thick spears cooked whole until very soft, woody base removed, for baby to hold. From 9 months, small soft pieces. Not raw or firm.",
+    "es": "Espárragos gruesos cocidos enteros hasta que estén muy blandos, sin la base fibrosa, para que el bebé los sujete. Desde los 9 meses, trocitos blandos. Crudos o duros, no."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Aspargo cru ou mal cozido é fibroso: risco de engasgo.",
+    "en": "Raw or undercooked asparagus is stringy: choking risk.",
+    "es": "El espárrago crudo o poco cocido es fibroso: riesgo de atragantamiento."
+   },
+   "reason": "Vegetables can start at 6 months with age-appropriate preparation (NHS, WHO); soft whole spears are a standard first finger food. 8 months had no basis.",
+   "sources": [
+    "nhs_prep",
+    "who_cf_2023"
+   ]
+  },
+  {
+   "id": "funcho",
+   "name_pt": "Erva-doce (Funcho)",
+   "category": "vegetables",
+   "current_min_age": "eightMonths",
+   "current_prep": {
+    "pt": "Asse ou cozinhe o bulbo em fatias até amaciar. Sabor suave de anis que ajuda na digestão.",
+    "en": "Roast or steam the bulb in slices until soft. Mild anise flavor that aids digestion.",
+    "es": "Asa o cocina el bulbo en rodajas hasta ablandar. Sabor anisado suave que ayuda a la digestión."
+   },
+   "verdict": "fix_age_and_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Bulbo assado ou cozido até ficar bem macio, em fatias grossas ou picado na comida. Cru, só em fatias bem finas depois dos 12 meses. Sabor suave de anis.",
+    "en": "Bulb roasted or steamed until very soft, in thick slices or chopped into food. Raw only as very thin slices after 12 months. Mild anise flavor.",
+    "es": "Bulbo asado o al vapor hasta que esté muy blando, en láminas gruesas o picado en la comida. Crudo, solo en láminas muy finas después de los 12 meses. Sabor suave a anís."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Funcho cru é duro e fibroso: risco de engasgo.",
+    "en": "Raw fennel is hard and stringy: choking risk.",
+    "es": "El hinojo crudo es duro y fibroso: riesgo de atragantamiento."
+   },
+   "reason": "Removes the unsupported \"aids digestion\" claim. Vegetables can start at 6 months with soft cooking (NHS, WHO).",
+   "sources": [
+    "nhs_prep",
+    "who_cf_2023"
+   ]
+  },
+  {
+   "id": "ervilha_torta",
+   "name_pt": "Ervilha-torta",
+   "category": "vegetables",
+   "current_min_age": "sixMonths",
+   "current_prep": {
+    "pt": "Cozinhe até ficar macia e corte em pedaços pequenos, amassando as ervilhas internas.",
+    "en": "Cook until soft and cut into small pieces, flattening the inner peas.",
+    "es": "Cocínalos hasta que estén blandos y corta en trozos pequeños, aplastando los guisantes internos."
+   },
+   "verdict": "fix_text",
+   "new_min_age": "sixMonths",
+   "new_prep": {
+    "pt": "Tire o fio e cozinhe até ficar bem macia. 6 a 9 meses: vagem inteira levemente achatada, para segurar. A partir de 9 meses, pedacinhos com as ervilhas de dentro amassadas. Crua, não.",
+    "en": "Remove the string and cook until very soft. 6 to 9 months: whole pod, lightly flattened, to hold. From 9 months, small pieces with the inner peas flattened. Not raw.",
+    "es": "Quita el hilo y cuécelos hasta que estén muy blandos. De 6 a 9 meses: vaina entera ligeramente aplastada, para sujetar. Desde los 9 meses, trocitos con los guisantes de dentro aplastados. Crudos, no."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Crua é dura e fibrosa: risco de engasgo.",
+    "en": "Raw snap peas are hard and stringy: choking risk.",
+    "es": "Crudos son duros y fibrosos: riesgo de atragantamiento."
+   },
+   "reason": "Old text gave \"small pieces\" to a 6-month-old, who cannot pick them up safely; whole soft pod first, pieces only with pincer grasp. Hard raw veg is on the CDC/AAP list.",
+   "sources": [
+    "cdc_choking",
+    "aap_choking",
+    "nhs_prep"
+   ]
+  }
+ ],
+ "missing_high_value": [
+  {
+   "id": "uva_passa",
+   "category": "fruits",
+   "names": {
+    "pt": "Uva-passa",
+    "en": "Raisins",
+    "es": "Pasas"
+   },
+   "icon": "🍇",
+   "min_age": "sixMonths",
+   "prep": {
+    "pt": "Deixe de molho em água quente por 15 minutos e pique bem fino, amasse ou bata, misturada em papa ou iogurte natural. Inteira, só por volta dos 2 anos, poucas por vez.",
+    "en": "Soak in hot water for 15 minutes, then chop very finely, mash or blend into porridge or plain yogurt. Whole raisins only around age 2, a few at a time.",
+    "es": "Remójalas en agua caliente 15 minutos y pícalas muy finas, aplástalas o tritúralas en papilla o yogur natural. Enteras solo hacia los 2 años, pocas cada vez."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Uva-passa inteira é dura e grudenta: risco alto de engasgo.",
+    "en": "Whole raisins are firm and sticky: high choking risk.",
+    "es": "Las pasas enteras son duras y pegajosas: alto riesgo de atragantamiento."
+   },
+   "reason": "Very common snack in all three markets and explicitly on the CDC choking list; parents need the rehydrate-and-chop rule.",
+   "sources": [
+    "solidstarts_raisins",
+    "cdc_choking"
+   ]
+  },
+  {
+   "id": "azeitona",
+   "category": "fruits",
+   "names": {
+    "pt": "Azeitona",
+    "en": "Olive",
+    "es": "Aceituna"
+   },
+   "icon": "🫒",
+   "min_age": "sixMonths",
+   "prep": {
+    "pt": "Sempre sem caroço. 6 a 9 meses: picada bem fino ou em pasta, misturada na comida ou no pão. Depois, rodelas finas. Inteira só depois dos 2 anos. É salgada: pouca quantidade.",
+    "en": "Always pitted. 6 to 9 months: finely chopped or as a paste, mixed into food or on toast. Later, thin rings. Whole only after age 2. It is salty: small amounts.",
+    "es": "Siempre sin hueso. De 6 a 9 meses: muy picada o en paté, mezclada en la comida o sobre pan. Después, aros finos. Entera solo después de los 2 años. Es salada: poca cantidad."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Azeitona inteira é redonda e escorregadia, e pode ter caroço: risco alto de engasgo.",
+    "en": "Whole olives are round, slippery and may hide a pit: high choking risk.",
+    "es": "La aceituna entera es redonda, resbaladiza y puede tener hueso: alto riesgo de atragantamiento."
+   },
+   "reason": "Everyday food in Spain and common in Brazil; round, slippery, pits and high salt.",
+   "sources": [
+    "solidstarts_olive",
+    "nhs_avoid"
+   ]
+  },
+  {
+   "id": "jabuticaba",
+   "category": "fruits",
+   "names": {
+    "pt": "Jabuticaba",
+    "en": "Jaboticaba",
+    "es": "Jabuticaba"
+   },
+   "icon": "🍇",
+   "min_age": "sixMonths",
+   "prep": {
+    "pt": "Retire a casca e o caroço e ofereça só a polpa, amassada ou misturada em iogurte natural. Nunca inteira: tem o tamanho e o formato de uma uva.",
+    "en": "Remove the skin and the seed and serve only the pulp, mashed or mixed into plain yogurt. Never whole: it has the size and shape of a grape.",
+    "es": "Quita la piel y la semilla y ofrece solo la pulpa, aplastada o mezclada en yogur natural. Nunca entera: tiene el tamaño y la forma de una uva."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Jabuticaba inteira é como uva: risco alto de engasgo.",
+    "en": "Whole jaboticaba is like a grape: high choking risk.",
+    "es": "La jabuticaba entera es como una uva: alto riesgo de atragantamiento."
+   },
+   "reason": "Very popular in Brazil and eaten whole by adults; same hazard profile as grapes (small, round, slippery, with seed).",
+   "sources": [
+    "cdc_choking",
+    "nhs_prep"
+   ]
+  },
+  {
+   "id": "roma",
+   "category": "fruits",
+   "names": {
+    "pt": "Romã",
+    "en": "Pomegranate",
+    "es": "Granada"
+   },
+   "icon": "🍎",
+   "min_age": "sixMonths",
+   "prep": {
+    "pt": "6 a 12 meses: sementes amassadas ou esmagadas, misturadas em iogurte natural ou papa. Sementes inteiras só depois dos 12 meses, se a criança mastiga bem, poucas por vez.",
+    "en": "6 to 12 months: arils crushed or flattened, mixed into plain yogurt or porridge. Whole arils only after 12 months if the child chews well, a few at a time.",
+    "es": "De 6 a 12 meses: granos chafados o aplastados, mezclados en yogur natural o papilla. Granos enteros solo después de los 12 meses si el niño mastica bien, pocos cada vez."
+   },
+   "choking_risk": "moderate",
+   "safety_note": {
+    "pt": "Sementes inteiras são pequenas e escorregadias: amasse antes dos 12 meses.",
+    "en": "Whole arils are small and slippery: crush them before 12 months.",
+    "es": "Los granos enteros son pequeños y resbaladizos: aplástalos antes de los 12 meses."
+   },
+   "reason": "Common in Spain (autumn) and Brazil; parents often ask if whole arils are safe.",
+   "sources": [
+    "solidstarts_pomegranate"
+   ]
+  },
+  {
+   "id": "aipo",
+   "category": "vegetables",
+   "names": {
+    "pt": "Salsão (aipo)",
+    "en": "Celery",
+    "es": "Apio"
+   },
+   "icon": "🥬",
+   "min_age": "sixMonths",
+   "prep": {
+    "pt": "Tire os fios e cozinhe até ficar bem macio, em meias-luas finas misturadas na comida. Cru, só em lascas bem finas depois dos 12 meses. Palitos crus, só perto dos 2 anos.",
+    "en": "Remove the strings and cook until very soft, in thin half-moons mixed into food. Raw only as very thin slivers after 12 months. Raw sticks only around age 2.",
+    "es": "Quita las hebras y cuécelo hasta que esté muy blando, en medialunas finas mezcladas en la comida. Crudo, solo en láminas muy finas después de los 12 meses. Bastones crudos, hacia los 2 años."
+   },
+   "choking_risk": "high",
+   "safety_note": {
+    "pt": "Salsão cru é duro e fibroso: risco alto de engasgo.",
+    "en": "Raw celery is hard and stringy: high choking risk.",
+    "es": "El apio crudo es duro y fibroso: alto riesgo de atragantamiento."
+   },
+   "reason": "Raw celery sticks are a classic finger food that parents offer by mistake; NHS names it among vegetables to cut into narrow batons.",
+   "sources": [
+    "solidstarts_celery",
+    "nhs_prep"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,565 @@
+{
+  "sub": {
+    "type": "subscriptions",
+    "id": "6780053806",
+    "attributes": {
+      "name": "BLW Pro Weekly",
+      "productId": "com.bemestar.poc.pro.weekly",
+      "familySharable": true,
+      "state": "APPROVED",
+      "subscriptionPeriod": "ONE_WEEK",
+      "reviewNote": "Fruit and vegetable preparation recipes",
+      "groupLevel": 1,
+      "multiSeatStatus": "ENABLED",
+      "marketSettings": [
+        "APP_STORE"
+      ]
+    },
+    "relationships": {
+      "subscriptionLocalizations": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/subscriptionLocalizations",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/subscriptionLocalizations"
+        }
+      },
+      "appStoreReviewScreenshot": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/appStoreReviewScreenshot",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/appStoreReviewScreenshot"
+        }
+      },
+      "group": {
+        "data": {
+          "type": "subscriptionGroups",
+          "id": "22155895"
+        }
+      },
+      "introductoryOffers": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/introductoryOffers",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/introductoryOffers"
+        }
+      },
+      "promotionalOffers": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/promotionalOffers",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/promotionalOffers"
+        }
+      },
+      "offerCodes": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/offerCodes",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/offerCodes"
+        }
+      },
+      "prices": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/prices",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/prices"
+        }
+      },
+      "pricePoints": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/pricePoints",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/pricePoints"
+        }
+      },
+      "promotedPurchase": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/promotedPurchase",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/promotedPurchase"
+        }
+      },
+      "subscriptionAvailability": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/subscriptionAvailability",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/subscriptionAvailability"
+        }
+      },
+      "winBackOffers": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/winBackOffers",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/winBackOffers"
+        }
+      },
+      "images": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/images",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/images"
+        }
+      },
+      "planAvailabilities": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/planAvailabilities",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/planAvailabilities"
+        }
+      },
+      "versions": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/relationships/versions",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806/versions"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6780053806"
+    }
+  },
+  "group_subs": [
+    {
+      "id": "6780053806",
+      "productId": "com.bemestar.poc.pro.weekly",
+      "name": "BLW Pro Weekly",
+      "state": "APPROVED",
+      "subscriptionPeriod": "ONE_WEEK",
+      "groupLevel": 1,
+      "familySharable": true
+    },
+    {
+      "id": "6780053808",
+      "productId": "com.bemestar.poc.pro.yearly",
+      "name": "BLW Pro Yearly",
+      "state": "APPROVED",
+      "subscriptionPeriod": "ONE_YEAR",
+      "groupLevel": 2,
+      "familySharable": false
+    }
+  ],
+  "localizations": [
+    {
+      "id": "45e65417-9a1c-4103-954f-33aff746ee02",
+      "name": "BLW Pro Weekly",
+      "locale": "en-US",
+      "description": "Full access to BLW Pro",
+      "state": "APPROVED"
+    },
+    {
+      "id": "974b2a91-56bc-46f4-ae8d-48991e3c1bcb",
+      "name": "BLW Pro Semanal",
+      "locale": "es-ES",
+      "description": "Acceso total a BLW Pro",
+      "state": "APPROVED"
+    },
+    {
+      "id": "5ed421ec-aabc-4635-b6ce-3306302f69c7",
+      "name": "BLW Pro Semanal",
+      "locale": "es-MX",
+      "description": "Acceso total a BLW Pro",
+      "state": "APPROVED"
+    },
+    {
+      "id": "9c922be9-5218-40d4-9598-c2366a9fdc62",
+      "name": "BLW Pro Semanal",
+      "locale": "pt-BR",
+      "description": "Acesso total ao BLW Pro",
+      "state": "APPROVED"
+    }
+  ],
+  "availability": {
+    "type": "subscriptionAvailabilities",
+    "id": "6780053806",
+    "attributes": {
+      "availableInNewTerritories": true
+    },
+    "relationships": {
+      "availableTerritories": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/subscriptionAvailabilities/6780053806/relationships/availableTerritories",
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptionAvailabilities/6780053806/availableTerritories"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/subscriptionAvailabilities/6780053806"
+    }
+  },
+  "territories": [
+    "AFG",
+    "AGO",
+    "AIA",
+    "ALB",
+    "ARE",
+    "ARG",
+    "ARM",
+    "ATG",
+    "AUS",
+    "AUT",
+    "AZE",
+    "BEL",
+    "BEN",
+    "BFA",
+    "BGR",
+    "BHR",
+    "BHS",
+    "BIH",
+    "BLR",
+    "BLZ",
+    "BMU",
+    "BOL",
+    "BRA",
+    "BRB",
+    "BRN",
+    "BTN",
+    "BWA",
+    "CAN",
+    "CHE",
+    "CHL",
+    "CHN",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COL",
+    "CPV",
+    "CRI",
+    "CYM",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DMA",
+    "DNK",
+    "DOM",
+    "DZA",
+    "ECU",
+    "EGY",
+    "ESP",
+    "EST",
+    "FIN",
+    "FJI",
+    "FRA",
+    "FSM",
+    "GAB",
+    "GBR",
+    "GEO",
+    "GHA",
+    "GMB",
+    "GNB",
+    "GRC",
+    "GRD",
+    "GTM",
+    "GUY",
+    "HKG",
+    "HND",
+    "HRV",
+    "HUN",
+    "IDN",
+    "IND",
+    "IRL",
+    "IRQ",
+    "ISL",
+    "ISR",
+    "ITA",
+    "JAM",
+    "JOR",
+    "JPN",
+    "KAZ",
+    "KEN",
+    "KGZ",
+    "KHM",
+    "KNA",
+    "KOR",
+    "KWT",
+    "LAO",
+    "LBN",
+    "LBR",
+    "LBY",
+    "LCA",
+    "LKA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAC",
+    "MAR",
+    "MDA",
+    "MDG",
+    "MDV",
+    "MEX",
+    "MKD",
+    "MLI",
+    "MLT",
+    "MMR",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MSR",
+    "MUS",
+    "MWI",
+    "MYS",
+    "NAM",
+    "NER",
+    "NGA",
+    "NIC",
+    "NLD",
+    "NOR",
+    "NPL",
+    "NRU",
+    "NZL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PER",
+    "PHL",
+    "PLW",
+    "PNG",
+    "POL",
+    "PRT",
+    "PRY",
+    "QAT",
+    "ROU",
+    "RUS",
+    "RWA",
+    "SAU",
+    "SEN",
+    "SGP",
+    "SLB",
+    "SLE",
+    "SLV",
+    "SRB",
+    "STP",
+    "SUR",
+    "SVK",
+    "SVN",
+    "SWE",
+    "SWZ",
+    "SYC",
+    "TCA",
+    "TCD",
+    "THA",
+    "TJK",
+    "TKM",
+    "TON",
+    "TTO",
+    "TUN",
+    "TUR",
+    "TWN",
+    "TZA",
+    "UGA",
+    "UKR",
+    "URY",
+    "USA",
+    "UZB",
+    "VCT",
+    "VEN",
+    "VGB",
+    "VNM",
+    "VUT",
+    "XKS",
+    "YEM",
+    "ZAF",
+    "ZMB",
+    "ZWE"
+  ],
+  "current_prices": {
+    "AFG": "1.99",
+    "AGO": "1.99",
+    "AIA": "1.99",
+    "ALB": "1.99",
+    "ARE": "7.99",
+    "ARG": "1.99",
+    "ARM": "1.99",
+    "ATG": "1.99",
+    "AUS": "2.99",
+    "AUT": "1.99",
+    "AZE": "1.99",
+    "BEL": "1.99",
+    "BEN": "1.99",
+    "BFA": "1.99",
+    "BGR": "1.99",
+    "BHR": "1.99",
+    "BHS": "1.99",
+    "BIH": "1.99",
+    "BLR": "1.99",
+    "BLZ": "1.99",
+    "BMU": "1.99",
+    "BOL": "1.99",
+    "BRA": "12.9",
+    "BRB": "1.99",
+    "BRN": "1.99",
+    "BTN": "1.99",
+    "BWA": "1.99",
+    "CAN": "2.99",
+    "CHE": "2.0",
+    "CHL": "1990",
+    "CHN": "15.0",
+    "CIV": "1.99",
+    "CMR": "1.99",
+    "COD": "1.99",
+    "COG": "1.99",
+    "COL": "9900.0",
+    "CPV": "1.99",
+    "CRI": "1.99",
+    "CYM": "1.99",
+    "CYP": "1.99",
+    "CZE": "49.0",
+    "DEU": "1.99",
+    "DMA": "1.99",
+    "DNK": "19.0",
+    "DOM": "1.99",
+    "DZA": "1.99",
+    "ECU": "1.99",
+    "EGY": "99.99",
+    "ESP": "1.99",
+    "EST": "1.99",
+    "FIN": "1.99",
+    "FJI": "1.99",
+    "FRA": "1.99",
+    "FSM": "1.99",
+    "GAB": "1.99",
+    "GBR": "1.99",
+    "GEO": "1.99",
+    "GHA": "1.99",
+    "GMB": "1.99",
+    "GNB": "1.99",
+    "GRC": "1.99",
+    "GRD": "1.99",
+    "GTM": "1.99",
+    "GUY": "1.99",
+    "HKG": "18.0",
+    "HND": "1.99",
+    "HRV": "1.99",
+    "HUN": "999",
+    "IDN": "39000",
+    "IND": "199.0",
+    "IRL": "1.99",
+    "IRQ": "1.99",
+    "ISL": "1.99",
+    "ISR": "4.9",
+    "ITA": "1.99",
+    "JAM": "1.99",
+    "JOR": "1.99",
+    "JPN": "300",
+    "KAZ": "999.0",
+    "KEN": "1.99",
+    "KGZ": "1.99",
+    "KHM": "1.99",
+    "KNA": "1.99",
+    "KOR": "3300",
+    "KWT": "1.99",
+    "LAO": "1.99",
+    "LBN": "1.99",
+    "LBR": "1.99",
+    "LBY": "1.99",
+    "LCA": "1.99",
+    "LKA": "1.99",
+    "LTU": "1.99",
+    "LUX": "1.99",
+    "LVA": "1.99",
+    "MAC": "1.99",
+    "MAR": "1.99",
+    "MDA": "1.99",
+    "MDG": "1.99",
+    "MDV": "1.99",
+    "MEX": "39.0",
+    "MKD": "1.99",
+    "MLI": "1.99",
+    "MLT": "1.99",
+    "MMR": "1.99",
+    "MNE": "1.99",
+    "MNG": "1.99",
+    "MOZ": "1.99",
+    "MRT": "1.99",
+    "MSR": "1.99",
+    "MUS": "1.99",
+    "MWI": "1.99",
+    "MYS": "9.9",
+    "NAM": "1.99",
+    "NER": "1.99",
+    "NGA": "3200.0",
+    "NIC": "1.99",
+    "NLD": "1.99",
+    "NOR": "29.0",
+    "NPL": "1.99",
+    "NRU": "1.99",
+    "NZL": "3.99",
+    "OMN": "1.99",
+    "PAK": "500.0",
+    "PAN": "1.99",
+    "PER": "9.9",
+    "PHL": "129.0",
+    "PLW": "1.99",
+    "PNG": "1.99",
+    "POL": "9.99",
+    "PRT": "1.99",
+    "PRY": "1.99",
+    "QAT": "7.99",
+    "ROU": "9.99",
+    "RUS": "199.0",
+    "RWA": "1.99",
+    "SAU": "9.99",
+    "SEN": "1.99",
+    "SGP": "2.98",
+    "SLB": "1.99",
+    "SLE": "1.99",
+    "SLV": "1.99",
+    "SRB": "1.99",
+    "STP": "1.99",
+    "SUR": "1.99",
+    "SVK": "1.99",
+    "SVN": "1.99",
+    "SWE": "29.0",
+    "SWZ": "1.99",
+    "SYC": "1.99",
+    "TCA": "1.99",
+    "TCD": "1.99",
+    "THA": "79.0",
+    "TJK": "1.99",
+    "TKM": "1.99",
+    "TON": "1.99",
+    "TTO": "1.99",
+    "TUN": "1.99",
+    "TUR": "99.99",
+    "TWN": "60",
+    "TZA": "5900.0",
+    "UGA": "1.99",
+    "UKR": "1.99",
+    "URY": "1.99",
+    "USA": "1.99",
+    "UZB": "1.99",
+    "VCT": "1.99",
+    "VEN": "1.99",
+    "VGB": "1.99",
+    "VNM": "59000",
+    "VUT": "1.99",
+    "XKS": "1.99",
+    "YEM": "1.99",
+    "ZAF": "39.99",
+    "ZMB": "1.99",
+    "ZWE": "1.99"
+  },
+  "price_rows": 350,
+  "intro_offers_count": 175,
+  "intro_offer_sample": {
+    "startDate": "2026-06-14",
+    "endDate": null,
+    "duration": "THREE_DAYS",
+    "offerMode": "FREE_TRIAL",
+    "numberOfPeriods": 1,
+    "targetSubscriptionPlanType": "UPFRONT"
+  },
+  "review_screenshot": {
+    "type": "subscriptionAppStoreReviewScreenshots",
+    "id": "2cc9f1de-8cda-40f7-838e-148d562b7a73",
+    "attributes": {
+      "fileSize": 284374,
+      "fileName": "SOURCE",
+      "sourceFileChecksum": "c830ddfcbae6616636389189ec4d651b",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/kTVpsxN9y3Ov4Odl1t4kPg/{w}x{h}bb.{f}",
+        "width": 1179,
+        "height": 2556
+      },
+      "assetToken": "23510698-6406-faa2-2fd9-850aa23d0ab8",
+      "assetType": "IAP_REVIEW_SCREENSHOT",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": null,
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/subscriptionAppStoreReviewScreenshots/2cc9f1de-8cda-40f7-838e-148d562b7a73"
+    }
+  }
+}

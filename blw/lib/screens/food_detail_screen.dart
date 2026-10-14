@@ -4,12 +4,14 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../models/food.dart';
+import '../data/food_recipe_matcher.dart';
 import '../data/recipes_data.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
 import '../services/screen_view_observer.dart';
 import '../widgets/paywall_view.dart';
 import 'add_food_log_screen.dart';
+import 'tips_screen.dart';
 import '../widgets/food_icon.dart';
 
 class FoodDetailScreen extends StatelessWidget {
@@ -30,6 +32,8 @@ class FoodDetailScreen extends StatelessWidget {
         return l10n.grains;
       case FoodCategory.dairy:
         return l10n.dairy;
+      case FoodCategory.other:
+        return l10n.otherFoods;
     }
   }
 
@@ -48,6 +52,10 @@ class FoodDetailScreen extends StatelessWidget {
         return l10n.tenToTwelveMonths;
       case AgeGroup.afterOneYear:
         return l10n.afterOneYear;
+      case AgeGroup.twoYears:
+        return l10n.twoYears;
+      case AgeGroup.fourYears:
+        return l10n.fourYears;
     }
   }
 
@@ -63,86 +71,30 @@ class FoodDetailScreen extends StatelessWidget {
         return const Color(0xFFC79100);
       case FoodCategory.dairy:
         return const Color(0xFF007AFF);
+      case FoodCategory.other:
+        return const Color(0xFF8E8E93);
     }
   }
 
   List<Recipe> _getRelatedRecipes(String languageCode) {
-    final foodName = food.name.toLowerCase();
-    final keywords = _getFoodKeywords(food);
-
     // Match against the PT recipes (stable keywords), then render the
     // localized versions of the matched recipes by id.
-    final matchedIds = allRecipes.where((recipe) {
-      // Check if any ingredient contains the food name or keywords
-      for (final ingredient in recipe.ingredients) {
-        final ingredientLower = ingredient.toLowerCase();
-        if (ingredientLower.contains(foodName)) return true;
-        for (final keyword in keywords) {
-          if (ingredientLower.contains(keyword)) return true;
-        }
-      }
-      return false;
-    }).map((r) => r.id).toSet();
-
+    final matchedIds = relatedRecipeIds(food).toSet();
     return recipesFor(languageCode)
         .where((r) => matchedIds.contains(r.id))
         .toList();
   }
 
-  List<String> _getFoodKeywords(Food food) {
-    // Map food IDs to search keywords for better matching
-    final keywordMap = {
-      'banana': ['banana'],
-      'maca': ['maçã', 'maca'],
-      'pera': ['pera'],
-      'mamao': ['mamão', 'mamao'],
-      'abacate': ['abacate'],
-      'manga': ['manga'],
-      'morango': ['morango'],
-      'laranja': ['laranja'],
-      'melancia': ['melancia'],
-      'uva': ['uva'],
-      'cenoura': ['cenoura'],
-      'batata_doce': ['batata doce', 'batata-doce'],
-      'batata': ['batata'],
-      'abobora': ['abóbora', 'abobora'],
-      'abobrinha': ['abobrinha'],
-      'brocolis': ['brócolis', 'brocolis'],
-      'espinafre': ['espinafre'],
-      'vagem': ['vagem'],
-      'ervilha': ['ervilha'],
-      'tomate': ['tomate'],
-      'frango': ['frango'],
-      'carne_bovina': ['carne'],
-      'peixe': ['peixe', 'tilápia', 'pescada'],
-      'ovo': ['ovo', 'ovos'],
-      'feijao': ['feijão', 'feijao'],
-      'lentilha': ['lentilha'],
-      'grao_de_bico': ['grão de bico', 'grao de bico'],
-      'tofu': ['tofu'],
-      'arroz': ['arroz'],
-      'aveia': ['aveia'],
-      'quinoa': ['quinoa'],
-      'pao_integral': ['pão', 'pao', 'torrada'],
-      'macarrao': ['macarrão', 'macarrao'],
-      'leite_materno': ['leite'],
-      'iogurte': ['iogurte'],
-      'queijo': ['queijo'],
-    };
-
-    return keywordMap[food.id] ?? [food.name.toLowerCase()];
-  }
-
-  String _getRecipeCategoryName(RecipeCategory category) {
+  String _getRecipeCategoryName(AppLocalizations l10n, RecipeCategory category) {
     switch (category) {
       case RecipeCategory.breakfast:
-        return 'Café da manhã';
+        return l10n.breakfast;
       case RecipeCategory.lunch:
-        return 'Almoço';
+        return l10n.lunch;
       case RecipeCategory.dinner:
-        return 'Jantar';
+        return l10n.dinner;
       case RecipeCategory.snack:
-        return 'Lanche';
+        return l10n.snack;
     }
   }
 
@@ -152,6 +104,10 @@ class FoodDetailScreen extends StatelessWidget {
     final foodName = l10n.getFoodName(food.id);
     final foodPrep = l10n.getFoodPreparation(food.id);
     final foodAllergenInfo = l10n.getFoodAllergenInfo(food.id);
+    final safetyNote = l10n.getFoodSafetyNote(food.id) ??
+        (food.chokingRisk == ChokingRisk.high
+            ? l10n.foodSafetyFallbackHigh
+            : null);
     final relatedRecipes =
         _getRelatedRecipes(Localizations.localeOf(context).languageCode);
     final categoryColor = _getCategoryColor(food.category);
@@ -172,6 +128,9 @@ class FoodDetailScreen extends StatelessWidget {
         ),
         title: Text(
           foodName,
+          softWrap: true,
+          maxLines: 2,
+          textAlign: TextAlign.center,
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
@@ -220,6 +179,7 @@ class FoodDetailScreen extends StatelessWidget {
                   Center(
                     child: Text(
                       foodName,
+                      textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w700,
@@ -230,20 +190,32 @@ class FoodDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Center(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: categoryColor.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        l10n.fromAge(_getAgeName(context, food.minimumAge)),
-                        style: TextStyle(
-                          color: categoryColor,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14,
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: categoryColor.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            food.minimumAge == AgeGroup.afterOneYear
+                                ? l10n.fromOneYear
+                                : l10n.fromAge(_getAgeName(context, food.minimumAge)),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: categoryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                            ),
+                          ),
                         ),
-                      ),
+                        if (food.chokingRisk != ChokingRisk.low)
+                          _buildChokingBadge(l10n),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 28),
@@ -258,6 +230,12 @@ class FoodDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
+                  // How to offer it safely
+                  if (safetyNote != null) ...[
+                    _buildSafetyCard(l10n, safetyNote),
+                    const SizedBox(height: 16),
+                  ],
+
                   // How to prepare section
                   _buildInfoCard(
                     context,
@@ -265,6 +243,9 @@ class FoodDetailScreen extends StatelessWidget {
                     iconColor: const Color(0xFFFF9500),
                     title: l10n.howToPrepare,
                     content: foodPrep,
+                    footnote: food.minimumAge == AgeGroup.sixMonths
+                        ? l10n.get('safetyShapesSquishTest')
+                        : null,
                   ),
 
                   // Allergen warning
@@ -280,6 +261,8 @@ class FoodDetailScreen extends StatelessWidget {
                   ],
 
                   const SizedBox(height: 24),
+                  _buildDisclaimerFooter(context, l10n),
+                  const SizedBox(height: 8),
                 ],
               ),
             ),
@@ -297,6 +280,7 @@ class FoodDetailScreen extends StatelessWidget {
     required Color iconColor,
     required String title,
     required String content,
+    String? footnote,
   }) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -326,13 +310,15 @@ class FoodDetailScreen extends StatelessWidget {
                 child: Icon(icon, size: 18, color: iconColor),
               ),
               const SizedBox(width: 12),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 17,
-                  color: Color(0xFF1C1C1E),
-                  letterSpacing: -0.3,
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 17,
+                    color: Color(0xFF1C1C1E),
+                    letterSpacing: -0.3,
+                  ),
                 ),
               ),
             ],
@@ -346,8 +332,226 @@ class FoodDetailScreen extends StatelessWidget {
               color: Color(0xFF8E8E93),
             ),
           ),
+          if (footnote != null) ...[
+            const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 2),
+                  child: Icon(
+                    CupertinoIcons.hand_point_right_fill,
+                    size: 14,
+                    color: Color(0xFFFF9500),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    footnote,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.4,
+                      color: Color(0xFF3C3C43),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
+    );
+  }
+
+  Widget _buildChokingBadge(AppLocalizations l10n) {
+    final isHigh = food.chokingRisk == ChokingRisk.high;
+    final label = isHigh ? l10n.chokingRiskHigh : l10n.chokingRiskModerate;
+    final background = isHigh ? const Color(0xFFFFEBEE) : const Color(0xFFFFF4E0);
+    final foreground = isHigh ? const Color(0xFFC62828) : const Color(0xFFA15C00);
+    return Semantics(
+      identifier: 'foodDetail.chokingRisk',
+      label: label,
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                CupertinoIcons.exclamationmark_triangle_fill,
+                size: 14,
+                color: foreground,
+              ),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: foreground,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSafetyCard(AppLocalizations l10n, String note) {
+    final color = switch (food.chokingRisk) {
+      ChokingRisk.high => const Color(0xFFFF3B30),
+      ChokingRisk.moderate => const Color(0xFFFF9500),
+      ChokingRisk.low => AppColors.primary,
+    };
+    return Semantics(
+      identifier: 'foodDetail.safetyNote',
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withValues(alpha: 0.35)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(CupertinoIcons.shield_lefthalf_fill, size: 18, color: color),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.foodSafetyTitle,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 17,
+                      color: Color(0xFF1C1C1E),
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              note,
+              style: const TextStyle(
+                fontSize: 15,
+                height: 1.5,
+                color: Color(0xFF3C3C43),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 2),
+                  child: Icon(
+                    CupertinoIcons.eye_fill,
+                    size: 14,
+                    color: Color(0xFF8E8E93),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.foodSafetyAlwaysLine,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.4,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF8E8E93),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDisclaimerFooter(BuildContext context, AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.safetyDisclaimer,
+          style: const TextStyle(
+            fontSize: 13,
+            height: 1.4,
+            color: Color(0xFF8E8E93),
+          ),
+        ),
+        Semantics(
+          identifier: 'foodDetail.safetyGuide',
+          button: true,
+          label: l10n.safetyGuideLink,
+          child: CupertinoButton(
+            padding: EdgeInsets.zero,
+            minimumSize: const Size(44, 44),
+            onPressed: () {
+              AnalyticsService.tipsOpened();
+              AnalyticsService.featureUsed('tips', source: ScreenNames.foodDetail);
+              Navigator.push(
+                context,
+                CupertinoPageRoute(
+                  settings: const RouteSettings(name: ScreenNames.tips),
+                  builder: (_) => const TipsScreen(),
+                ),
+              );
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  CupertinoIcons.shield_lefthalf_fill,
+                  size: 15,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    l10n.safetyGuideLink,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -382,13 +586,15 @@ class FoodDetailScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              Text(
-                l10n.allergenWarning,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 17,
-                  color: Color(0xFFFF3B30),
-                  letterSpacing: -0.3,
+              Expanded(
+                child: Text(
+                  l10n.allergenWarning,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 17,
+                    color: Color(0xFFFF3B30),
+                    letterSpacing: -0.3,
+                  ),
                 ),
               ),
             ],
@@ -445,6 +651,7 @@ class FoodDetailScreen extends StatelessWidget {
   }
 
   Widget _buildRecipeCard(BuildContext context, Recipe recipe) {
+    final l10n = AppLocalizations.of(context);
     final isPremium = context.watch<PremiumProvider>().isPremium;
     // Same freemium rule as the recipes list: the free set opens directly,
     // everything else gates on tap.
@@ -483,31 +690,52 @@ class FoodDetailScreen extends StatelessWidget {
               letterSpacing: -0.3,
             ),
           ),
-          subtitle: Row(
+          subtitle: Wrap(
+            spacing: 10,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Icon(
-                CupertinoIcons.clock_fill,
-                size: 12,
-                color: Colors.grey[500],
-              ),
-              const SizedBox(width: 4),
-              Text(
-                '${recipe.prepTimeMinutes} min',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.grey[500],
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF34C759).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  l10n.recipeMinAge(recipe.ageMonths),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF34C759),
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    CupertinoIcons.clock_fill,
+                    size: 12,
+                    color: Colors.grey[500],
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    '${recipe.prepTimeMinutes} min',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.grey[500],
+                    ),
+                  ),
+                ],
+              ),
               Text(
-                _getRecipeCategoryName(recipe.category),
+                _getRecipeCategoryName(l10n, recipe.category),
                 style: TextStyle(
                   fontSize: 13,
                   color: Colors.grey[500],
                 ),
               ),
               if (recipe.isAllergen) ...[
-                const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
@@ -528,7 +756,7 @@ class FoodDetailScreen extends StatelessWidget {
 
             // Ingredients
             _buildRecipeSubsection(
-              title: 'Ingredientes',
+              title: l10n.ingredients,
               icon: CupertinoIcons.list_bullet,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -557,7 +785,7 @@ class FoodDetailScreen extends StatelessWidget {
 
             // Instructions
             _buildRecipeSubsection(
-              title: 'Modo de Preparo',
+              title: l10n.instructions,
               icon: CupertinoIcons.text_alignleft,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

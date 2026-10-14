@@ -7,28 +7,43 @@ import '../services/storage_service.dart';
 
 /// Owns the premium entitlement state for the whole app.
 /// Backed by [PurchaseService] (native StoreKit). Persists the unlocked
-/// flag locally so the gate resolves instantly on next launch while a
-/// silent restore re-validates the subscription in the background.
+/// flag locally so the gate resolves instantly on every launch; purchases
+/// are only restored when the user asks for it.
 class PremiumProvider extends ChangeNotifier {
   // MARK: - Constants
   /// Free users can attach this many photos per food record.
   static const int freePhotosPerLog = 1;
 
+  /// StoreKit may emit nothing at all when there is nothing to restore.
+  static const Duration restoreTimeout = Duration(seconds: 10);
+
+  /// Restored transactions can land on the stream just after the restore
+  /// call itself returns.
+  static const Duration _restoreGrace = Duration(seconds: 2);
+
   // MARK: - Properties
   final PurchaseService _service = PurchaseService.instance;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
+  Completer<bool>? _restoreCompleter;
 
   // MARK: - State
   bool _isPremium = false;
   bool _isLoading = true;
   bool _purchasePending = false;
+  bool _isRestoring = false;
+  bool _unlockedByRestore = false;
   int _abandonCount = 0;
   List<ProductDetails> _products = [];
+  Map<String, FreeTrialOffer> _eligibleTrials = {};
 
   // MARK: - Computed Properties
   bool get isPremium => _isPremium;
   bool get isLoading => _isLoading;
   bool get purchasePending => _purchasePending;
+  bool get isRestoring => _isRestoring;
+
+  /// True when the latest unlock came from a restore, not a new purchase.
+  bool get unlockedByRestore => _unlockedByRestore;
 
   /// Bumped every time the native payment sheet ends without a purchase,
   /// so the paywall UI can watch where the user goes next.
@@ -56,6 +71,13 @@ class PremiumProvider extends ChangeNotifier {
     return _isPremium || currentPhotoCount < freePhotosPerLog;
   }
 
+  /// The free trial this user can still take on [product], or null when the
+  /// product has none, the user already used it, or products didn't load.
+  FreeTrialOffer? trialFor(ProductDetails? product) {
+    if (product == null) return null;
+    return _eligibleTrials[product.id];
+  }
+
   Future<void> buy(ProductDetails product) async {
     _purchasePending = true;
     notifyListeners();
@@ -67,16 +89,40 @@ class PremiumProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> restore() async {
-    await _service.restore();
-  }
+  /// Asks StoreKit for the user's purchases. Resolves true once a restored
+  /// entitlement unlocks premium, false when nothing arrives in time.
+  Future<bool> restore() async {
+    final running = _restoreCompleter;
+    if (running != null) return running.future;
 
+    final completer = Completer<bool>();
+    _restoreCompleter = completer;
+    _isRestoring = true;
+    notifyListeners();
+
+    final timeout = Timer(restoreTimeout, () => _finishRestore(_isPremium));
+    unawaited(
+      _service
+          .restore()
+          .then((_) {
+            Future.delayed(_restoreGrace, () => _finishRestore(_isPremium));
+          })
+          .catchError((Object _) {
+            _finishRestore(_isPremium);
+          }),
+    );
+
+    final restored = await completer.future;
+    timeout.cancel();
+    return restored;
+  }
 
   // MARK: - Private Methods
   Future<void> _init() async {
     // Resolve cached entitlement immediately for a snappy gate.
     _isPremium = await StorageService.isPremium();
 
+    // Unfinished transactions and renewals still arrive here on launch.
     _subscription = _service.purchaseStream.listen(
       _onPurchasesUpdated,
       onDone: () => _subscription?.cancel(),
@@ -87,13 +133,26 @@ class PremiumProvider extends ChangeNotifier {
     if (available) {
       try {
         _products = await _service.loadProducts();
+        _eligibleTrials = await _loadEligibleTrials(_products);
       } catch (_) {}
-      // Silent restore refreshes the entitlement on every launch.
-      await _service.restore();
     }
 
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<Map<String, FreeTrialOffer>> _loadEligibleTrials(
+    List<ProductDetails> products,
+  ) async {
+    final trials = <String, FreeTrialOffer>{};
+    for (final product in products) {
+      final trial = _service.freeTrialOf(product);
+      if (trial == null) continue;
+      if (await _service.isTrialEligible(product.id)) {
+        trials[product.id] = trial;
+      }
+    }
+    return trials;
   }
 
   Future<void> _onPurchasesUpdated(List<PurchaseDetails> purchases) async {
@@ -104,20 +163,36 @@ class PremiumProvider extends ChangeNotifier {
           break;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
-          await _unlock();
+          if (PurchaseService.entitlementIds.contains(purchase.productID)) {
+            _unlockedByRestore =
+                purchase.status == PurchaseStatus.restored ||
+                _restoreCompleter != null;
+            await _unlock();
+          }
           _purchasePending = false;
           await _service.complete(purchase);
           break;
         case PurchaseStatus.error:
         case PurchaseStatus.canceled:
           AnalyticsService.purchaseAbandoned(
-              purchase.status == PurchaseStatus.canceled ? 'canceled' : 'error');
+            purchase.status == PurchaseStatus.canceled ? 'canceled' : 'error',
+          );
           _abandonCount++;
           _purchasePending = false;
           await _service.complete(purchase);
           break;
       }
     }
+    notifyListeners();
+    if (_isPremium && _restoreCompleter != null) _finishRestore(true);
+  }
+
+  void _finishRestore(bool restored) {
+    final completer = _restoreCompleter;
+    if (completer == null || completer.isCompleted) return;
+    _restoreCompleter = null;
+    _isRestoring = false;
+    completer.complete(restored);
     notifyListeners();
   }
 

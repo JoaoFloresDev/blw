@@ -62,6 +62,8 @@ class _FoodsScreenState extends State<FoodsScreen> {
         return l10n.grains;
       case FoodCategory.dairy:
         return l10n.dairy;
+      case FoodCategory.other:
+        return l10n.otherFoods;
     }
   }
 
@@ -80,6 +82,10 @@ class _FoodsScreenState extends State<FoodsScreen> {
         return l10n.tenToTwelveMonths;
       case AgeGroup.afterOneYear:
         return l10n.afterOneYear;
+      case AgeGroup.twoYears:
+        return l10n.twoYears;
+      case AgeGroup.fourYears:
+        return l10n.fourYears;
     }
   }
 
@@ -278,6 +284,8 @@ class _FoodsScreenState extends State<FoodsScreen> {
                           child: GestureDetector(
                             onTap: () => _selectAge(age),
                             child: Container(
+                              constraints: const BoxConstraints(minHeight: 44),
+                              alignment: Alignment.center,
                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                               decoration: BoxDecoration(
                                 color: isSelected ? AppColors.primary : AppColors.cardBackground,
@@ -358,6 +366,7 @@ class _FoodsScreenState extends State<FoodsScreen> {
       child: GestureDetector(
         onTap: () => setState(() => _selectedCategory = category),
         child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: isSelected ? AppColors.primary : AppColors.cardBackground,
@@ -508,115 +517,136 @@ class _FoodsScreenState extends State<FoodsScreen> {
 
     return Column(
       children: [
-        CupertinoButton(
-          padding: EdgeInsets.zero,
-          onPressed: () {
-            AnalyticsService.foodViewed(food.id);
-            Navigator.push(
-              context,
-              CupertinoPageRoute(
-                settings: const RouteSettings(name: ScreenNames.foodDetail),
-                builder: (_) => FoodDetailScreen(food: food),
-              ),
-            );
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: AppColors.background,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Center(
-                    child: FoodIcon(food, size: 28),
-                  ),
+        Semantics(
+          identifier: 'foods.item.${food.id}',
+          child: CupertinoButton(
+            padding: EdgeInsets.zero,
+            onPressed: () {
+              AnalyticsService.foodViewed(food.id);
+              Navigator.push(
+                context,
+                CupertinoPageRoute(
+                  settings: const RouteSettings(name: ScreenNames.foodDetail),
+                  builder: (_) => FoodDetailScreen(food: food),
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              displayName,
-                              style: const TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textPrimary,
-                                letterSpacing: -0.4,
+              );
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Center(
+                      child: FoodIcon(food, size: 28),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                displayName,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textPrimary,
+                                  letterSpacing: -0.4,
+                                ),
                               ),
                             ),
-                          ),
-                          if (food.isAllergen) ...[
-                            const SizedBox(width: 8),
+                            if (food.chokingRisk == ChokingRisk.high) ...[
+                              const SizedBox(width: 6),
+                              Semantics(
+                                identifier: 'foods.chokingRisk.${food.id}',
+                                label: l10n.chokingRiskHigh,
+                                child: const ExcludeSemantics(
+                                  child: Icon(
+                                    CupertinoIcons.exclamationmark_triangle_fill,
+                                    size: 15,
+                                    color: AppColors.destructive,
+                                  ),
+                                ),
+                              ),
+                            ],
+                            if (food.isAllergen) ...[
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.destructive.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  l10n.allergen,
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.destructive,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              food.minimumAge == AgeGroup.afterOneYear
+                                  ? l10n.fromOneYear
+                                  : l10n.fromAge(_getAgeName(context, food.minimumAge)),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.textSecondary,
+                                letterSpacing: -0.1,
+                              ),
+                            ),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: AppColors.destructive.withValues(alpha: 0.1),
+                                color: timesOffered > 0
+                                    ? AppColors.primary.withValues(alpha: 0.1)
+                                    : AppColors.textSecondary.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              child: const Text(
-                                'Alergenico',
+                              child: Text(
+                                timesOffered > 0
+                                    ? l10n.timesOffered(timesOffered)
+                                    : l10n.neverOffered,
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.destructive,
+                                  color: timesOffered > 0
+                                      ? AppColors.primary
+                                      : AppColors.textSecondary,
                                 ),
                               ),
                             ),
                           ],
-                        ],
-                      ),
-                      const SizedBox(height: 2),
-                      Row(
-                        children: [
-                          Text(
-                            l10n.fromAge(_getAgeName(context, food.minimumAge)),
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                              letterSpacing: -0.1,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: timesOffered > 0
-                                  ? AppColors.primary.withValues(alpha: 0.1)
-                                  : AppColors.textSecondary.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              timesOffered > 0
-                                  ? l10n.timesOffered(timesOffered)
-                                  : l10n.neverOffered,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: timesOffered > 0
-                                    ? AppColors.primary
-                                    : AppColors.textSecondary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const Icon(
-                  CupertinoIcons.chevron_right,
-                  color: AppColors.textSecondary,
-                  size: 18,
-                ),
-              ],
+                  const Icon(
+                    CupertinoIcons.chevron_right,
+                    color: AppColors.textSecondary,
+                    size: 18,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
