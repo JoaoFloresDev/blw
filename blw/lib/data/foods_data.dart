@@ -357,12 +357,15 @@ const List<Food> allFoods = [
     allergenInfo: 'Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.',
   ),
   Food(
+    // Cheese cubes/chunks: CDC choking hazards list, no age set
+    // (https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html). Cheese from
+    // 6 months: Ministry of Health 2019 guide (simple pasteurized cheeses, little salt).
     id: 'queijo',
     name: 'Queijo',
     icon: '🧀',
     category: FoodCategory.dairy,
     minimumAge: AgeGroup.sixMonths,
-    preparationTip: 'Só pasteurizado e com pouco sal (muçarela, minas frescal industrializado). 6–9 meses: ralado, derretido ou em fatias finas. Cubos só depois dos 2 anos. Evite brie, camembert e queijos curados salgados.',
+    preparationTip: 'Só pasteurizado e com pouco sal (muçarela, minas frescal industrializado). Cubos e pedaços grandes ou duros são risco de engasgo para crianças pequenas (CDC): ofereça ralado, derretido ou em fatias finas. Evite brie, camembert e queijos curados salgados.',
     isAllergen: true,
     allergenInfo: 'Contém proteína do leite de vaca, um alergênico comum. Ofereça cedo (por volta dos 6 meses), em pequena quantidade, um alergênico novo por vez, de preferência pela manhã. Observe por 2 horas (urticária, inchaço, vômitos). Se tolerar, mantenha na rotina. Eczema grave ou alergia já conhecida: fale antes com o pediatra.',
     chokingRisk: ChokingRisk.moderate,
@@ -819,12 +822,16 @@ const List<Food> allFoods = [
     allergenInfo: 'Só o cuscuz marroquino (de trigo) é alergênico e contém glúten; o de milho não. Trigo: ofereça a partir dos 6 meses, pouca quantidade, um alimento novo por vez, e observe por 2 horas. Doença celíaca na família ou alergia conhecida: fale antes com o pediatra.',
   ),
   Food(
+    // No official source sets an age for tapioca: general rule = complementary feeding from 6 months
+    // (WHO 2023 guideline https://www.who.int/publications/i/item/9789240081864; Ministry of Health 2019
+    // guide). Sticky foods as choking hazard: CDC
+    // https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html
     id: 'tapioca',
     name: 'Tapioca',
     icon: '🫓',
     category: FoodCategory.grains,
-    minimumAge: AgeGroup.nineMonths,
-    preparationTip: 'Faça fininha e macia, com recheio úmido (banana amassada, queijo). Seca demais pode embolar na boca.',
+    minimumAge: AgeGroup.sixMonths,
+    preparationTip: 'Nenhuma fonte oficial fixa uma idade para a tapioca: vale a regra geral da introdução alimentar, a partir dos 6 meses (OMS, Ministério da Saúde). A massa é elástica e grudenta, e alimentos grudentos estão entre os que mais causam engasgo (CDC): faça fininha e macia, com recheio úmido (banana amassada, queijo). 6 a 9 meses: tiras largas; a partir de 9 meses, pedacinhos. Seca demais pode embolar na boca.',
     chokingRisk: ChokingRisk.moderate,
   ),
   Food(
@@ -1173,12 +1180,17 @@ const List<Food> allFoods = [
     preparationTip: 'Pique bem fino e misture na comida pronta, ou cozinhe junto. Ervas, alho e cebola são o jeito de dar sabor sem sal.',
   ),
   Food(
+    // Ready-to-bake (frozen) pão de queijo is ultra-processed: Ministry of Health 2019 guide says no
+    // ultra-processed foods before 2 years
+    // (https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_criancas_brasileiras_menores_2anos.pdf).
+    // The 1-year age is for homemade with little salt: the app's conservative choice (salt, sticky
+    // dough), not an official age.
     id: 'pao_de_queijo',
     name: 'Pão de queijo',
     icon: '🧀',
     category: FoodCategory.grains,
     minimumAge: AgeGroup.afterOneYear,
-    preparationTip: 'Depois de 1 ano, de vez em quando: de preferência caseiro e com pouco sal, morno e não quente, partido em tiras finas. Ofereça um pedaço por vez, com água no copo por perto. O congelado de mercado costuma ter mais sal e aditivos.',
+    preparationTip: 'O pronto para assar (congelado de mercado) é ultraprocessado: o Ministério da Saúde orienta não oferecer antes dos 2 anos. O caseiro, com pouco sal, pode entrar depois de 1 ano, de vez em quando: morno e não quente, partido em tiras finas, um pedaço por vez, com água no copo por perto.',
     isAllergen: true,
     allergenInfo: 'Contém leite (queijo) e ovo.',
     chokingRisk: ChokingRisk.moderate,
@@ -1231,21 +1243,30 @@ const List<Food> allFoods = [
     chokingRisk: ChokingRisk.high,
   ),
   Food(
+    // Sources: botulism, never before 12 months - SBP 2024 (Alimentação complementar para o lactente
+    // saudável) and CDC https://www.cdc.gov/botulism/prevention/index.html. Age shown = 2 years because
+    // Brazil's Ministry of Health (Guia Alimentar para Crianças Brasileiras Menores de 2 Anos, 2019)
+    // recommends no sugar, honey included, before 2 years:
+    // https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_criancas_brasileiras_menores_2anos.pdf
     id: 'mel',
     name: 'Mel',
     icon: '🍯',
     category: FoodCategory.other,
-    minimumAge: AgeGroup.afterOneYear,
-    preparationTip: 'Nunca antes de 1 ano, nem cozido ou assado em bolos e pães: os esporos do botulismo resistem ao calor. Depois de 1 ano, pouca quantidade e de vez em quando, como qualquer açúcar.',
+    minimumAge: AgeGroup.twoYears,
+    preparationTip: 'Proibido antes de 1 ano, nem cozido ou assado em bolos e pães: risco de botulismo infantil, e os esporos resistem ao calor (SBP, CDC). O Ministério da Saúde vai além e recomenda não oferecer açúcar, inclusive mel, antes dos 2 anos. Depois disso, pouca quantidade e de vez em quando.',
     isRestricted: true,
   ),
   Food(
+    // Processed meats (salsicha, linguiça, presunto, mortadela) are ultra-processed: Ministry of Health
+    // 2019 guide says no ultra-processed foods before 2 years
+    // (https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_criancas_brasileiras_menores_2anos.pdf).
+    // Hot dog coins as choking hazard: CDC choking hazards page.
     id: 'salsicha',
     name: 'Salsicha e embutidos',
     icon: '🌭',
     category: FoodCategory.proteins,
-    minimumAge: AgeGroup.afterOneYear,
-    preparationTip: 'Evite antes de 1 ano (muito sal e nitritos). Depois, raramente, bem cozida e cortada no comprimento em tiras finas. Nunca em rodelas. Vale para linguiça, presunto e mortadela.',
+    minimumAge: AgeGroup.twoYears,
+    preparationTip: 'Embutidos são ultraprocessados, com muito sal e nitritos: o Ministério da Saúde orienta não oferecer antes dos 2 anos. Vale para linguiça, presunto e mortadela. Depois, raramente, bem cozida e cortada no comprimento em tiras finas. Nunca em rodelas.',
     chokingRisk: ChokingRisk.high,
     isRestricted: true,
   ),

@@ -523,7 +523,7 @@ const Map<String, String> _ptTranslations = {
   'prep_cuscuz': 'O cuscuz de milho (nordestino) não tem glúten; o marroquino é de trigo. Ofereça bem hidratado e úmido, na colher ou em bolinhos prensados, sem sal e sem manteiga salgada.',
   'allergen_cuscuz': 'Só o cuscuz marroquino (de trigo) é alergênico e contém glúten; o de milho não. Trigo: ofereça a partir dos 6 meses, pouca quantidade, um alimento novo por vez, e observe por 2 horas. Doença celíaca na família ou alergia conhecida: fale antes com o pediatra.',
   'food_tapioca': 'Tapioca',
-  'prep_tapioca': 'Faça fininha e macia, com recheio úmido (banana amassada, queijo). Seca demais pode embolar na boca.',
+  'prep_tapioca': 'Nenhuma fonte oficial fixa uma idade para a tapioca: vale a regra geral da introdução alimentar, a partir dos 6 meses (OMS, Ministério da Saúde). A massa é elástica e grudenta, e alimentos grudentos estão entre os que mais causam engasgo (CDC): faça fininha e macia, com recheio úmido (banana amassada, queijo). 6 a 9 meses: tiras largas; a partir de 9 meses, pedacinhos. Seca demais pode embolar na boca.',
   'food_cevada': 'Cevada',
   'prep_cevada': 'Cozinhe até ficar bem macia, em sopas e risotos. Contém glúten.',
   'allergen_cevada': 'A cevada contém glúten. Pode entrar a partir dos 6 meses, em pequena quantidade no início, um alimento novo por vez; observe por 2 horas. Doença celíaca na família, eczema grave ou alergia conhecida: fale antes com o pediatra.',
@@ -830,7 +830,7 @@ const Map<String, String> _ptTranslations = {
   'prep_iogurte_natural':
       'Integral, natural e sem açúcar, desde os 6 meses. Na colher pré-carregada ou misturado a fruta amassada. Evite iogurtes infantis adoçados e bebidas lácteas.',
   'prep_queijo':
-      'Só pasteurizado e com pouco sal (muçarela, minas frescal industrializado). 6–9 meses: ralado, derretido ou em fatias finas. Cubos só depois dos 2 anos. Evite brie, camembert e queijos curados salgados.',
+      'Só pasteurizado e com pouco sal (muçarela, minas frescal industrializado). Cubos e pedaços grandes ou duros são risco de engasgo para crianças pequenas (CDC): ofereça ralado, derretido ou em fatias finas. Evite brie, camembert e queijos curados salgados.',
   'prep_leite_vaca':
       'Como bebida, só depois de 1 ano: integral, pasteurizado, no copo, até uns 400–500 ml por dia. Antes de 1 ano, só em pequena quantidade em preparações (purê, mingau). Nunca substitui leite materno ou fórmula.',
 
@@ -1083,11 +1083,11 @@ const Map<String, String> _ptTranslations = {
   'safety_aipo': 'Salsão cru é duro e fibroso: risco alto de engasgo.',
   'food_mel': 'Mel',
   'prep_mel':
-      'Nunca antes de 1 ano, nem cozido ou assado em bolos e pães: os esporos do botulismo resistem ao calor. Depois de 1 ano, pouca quantidade e de vez em quando, como qualquer açúcar.',
+      'Proibido antes de 1 ano, nem cozido ou assado em bolos e pães: risco de botulismo infantil, e os esporos resistem ao calor (SBP, CDC). O Ministério da Saúde vai além e recomenda não oferecer açúcar, inclusive mel, antes dos 2 anos. Depois disso, pouca quantidade e de vez em quando.',
   'safety_mel': 'Mel antes de 1 ano pode causar botulismo infantil, que é grave. Nunca antes de 1 ano; o Guia Alimentar do Ministério da Saúde recomenda esperar até os 2 anos.',
   'food_salsicha': 'Salsicha e embutidos',
   'prep_salsicha':
-      'Evite antes de 1 ano (muito sal e nitritos). Depois, raramente, bem cozida e cortada no comprimento em tiras finas. Nunca em rodelas. Vale para linguiça, presunto e mortadela.',
+      'Embutidos são ultraprocessados, com muito sal e nitritos: o Ministério da Saúde orienta não oferecer antes dos 2 anos. Vale para linguiça, presunto e mortadela. Depois, raramente, bem cozida e cortada no comprimento em tiras finas. Nunca em rodelas.',
   'safety_salsicha':
       'Salsicha em rodelas é uma das principais causas de morte por engasgo em crianças pequenas.',
   'food_pipoca': 'Pipoca',
@@ -1476,7 +1476,7 @@ const Map<String, String> _ptTranslations = {
       'Contém trigo (glúten) e muitas vezes leite, ovo ou soja: leia o rótulo.',
   'food_pao_de_queijo': 'Pão de queijo',
   'prep_pao_de_queijo':
-      'Depois de 1 ano, de vez em quando: de preferência caseiro e com pouco sal, morno e não quente, partido em tiras finas. Ofereça um pedaço por vez, com água no copo por perto. O congelado de mercado costuma ter mais sal e aditivos.',
+      'O pronto para assar (congelado de mercado) é ultraprocessado: o Ministério da Saúde orienta não oferecer antes dos 2 anos. O caseiro, com pouco sal, pode entrar depois de 1 ano, de vez em quando: morno e não quente, partido em tiras finas, um pedaço por vez, com água no copo por perto.',
   'safety_pao_de_queijo':
       'Massa elástica e grudenta pode embolar na boca: tiras finas, um pedaço por vez, bebê sentado.',
   'allergen_pao_de_queijo': 'Contém leite (queijo) e ovo.',
@@ -1647,7 +1647,7 @@ const Map<String, String> _enTranslations = {
   'prep_cuscuz': 'Brazilian corn couscous (cuscuz) is gluten-free; Moroccan couscous is wheat. Serve well hydrated and moist, on a spoon or as pressed balls, with no salt or salted butter.',
   'allergen_cuscuz': 'Only Moroccan (wheat) couscous is an allergen and contains gluten; corn couscous does not. Wheat: offer from 6 months, a small amount, one new food at a time, and watch for 2 hours. Celiac disease in the family or a known allergy: talk to your pediatrician first.',
   'food_tapioca': 'Tapioca',
-  'prep_tapioca': 'Make it thin and soft with a moist filling (mashed banana, cheese). Too dry it can clump in the mouth.',
+  'prep_tapioca': 'No official source sets an age for tapioca: the general rule for starting solids applies, from 6 months (WHO, Brazil\'s Ministry of Health). The dough is chewy and sticky, and sticky foods are among the most common choking hazards (CDC): make it thin and soft with a moist filling (mashed banana, cheese). 6 to 9 months: wide strips; from 9 months, small pieces. Too dry it can clump in the mouth.',
   'food_cevada': 'Barley',
   'prep_cevada': 'Cook until very soft, in soups and stews. Contains gluten.',
   'allergen_cevada': 'Barley contains gluten. It can start from 6 months, in a small amount at first, one new food at a time; watch for 2 hours. Celiac disease in the family, severe eczema or a known allergy: talk to your pediatrician first.',
@@ -1955,7 +1955,7 @@ const Map<String, String> _enTranslations = {
   'prep_iogurte_natural':
       'Whole-milk, plain and unsweetened, from 6 months. On a pre-loaded spoon or mixed with mashed fruit. Avoid sweetened kids\' yogurts and yogurt drinks.',
   'prep_queijo':
-      'Pasteurized, low-salt cheese only (mozzarella, fresh white cheese). 6–9 months: grated, melted or in thin slices. Cubes only after age 2. Avoid brie, camembert and salty aged cheeses.',
+      'Pasteurized, low-salt cheese only (mozzarella, fresh white cheese). Cubes and large or hard chunks are a choking hazard for young children (CDC): serve it grated, melted or in thin slices. Avoid brie, camembert and salty aged cheeses.',
   'prep_leite_vaca':
       'As a drink, only after 1 year: whole, pasteurized, in a cup, up to about 16 oz (480 ml) a day. Before 1 year, only small amounts in cooking (mash, porridge). Never a substitute for breast milk or formula.',
 
@@ -2204,11 +2204,11 @@ const Map<String, String> _enTranslations = {
   'safety_aipo': 'Raw celery is hard and stringy: high choking risk.',
   'food_mel': 'Honey',
   'prep_mel':
-      'Never before 1 year, not even cooked or baked into cakes and bread: botulism spores survive heat. After 1 year, small amounts occasionally, like any sugar.',
+      'Never before 1 year, not even cooked or baked into cakes and bread: risk of infant botulism, and the spores survive heat (Brazilian Society of Pediatrics, CDC). Brazil\'s Ministry of Health goes further and recommends no sugar, honey included, before age 2. After that, small amounts and only occasionally.',
   'safety_mel': 'Honey before age 1 can cause infant botulism, a serious illness. Never before 1 year; Brazil\'s Ministry of Health dietary guide recommends waiting until age 2.',
   'food_salsicha': 'Hot dogs and processed meats',
   'prep_salsicha':
-      'Avoid before 1 year (very salty, with nitrates). After that, rarely, fully cooked and cut lengthwise into thin strips. Never in coins. Same for sausages, ham and bologna.',
+      'Processed meats are ultra-processed, very salty and contain nitrites: Brazil\'s Ministry of Health advises not offering them before age 2. Same for sausages, ham and bologna. After that, rarely: hot dogs fully cooked and cut lengthwise into thin strips. Never in coins.',
   'safety_salsicha': 'Hot dog coins are a leading cause of choking deaths in young children.',
   'food_pipoca': 'Popcorn',
   'prep_pipoca':
@@ -2584,7 +2584,7 @@ const Map<String, String> _enTranslations = {
       'Contains wheat (gluten) and often milk, egg or soy: read the label.',
   'food_pao_de_queijo': 'Brazilian cheese bread (pão de queijo)',
   'prep_pao_de_queijo':
-      'After age 1, occasionally: ideally homemade with little salt, warm not hot, torn into thin strips. Offer one piece at a time with water in a cup nearby. Store-bought frozen ones usually have more salt and additives.',
+      'Store-bought ready-to-bake (frozen) cheese bread is ultra-processed: Brazil\'s Ministry of Health advises not offering it before age 2. Homemade, with little salt, can come in after age 1, occasionally: warm not hot, torn into thin strips, one piece at a time, with water in a cup nearby.',
   'safety_pao_de_queijo':
       'Chewy, sticky dough can clump in the mouth: thin strips, one piece at a time, baby seated.',
   'allergen_pao_de_queijo': 'Contains milk (cheese) and egg.',
@@ -2755,7 +2755,7 @@ const Map<String, String> _esTranslations = {
   'prep_cuscuz': 'El cuscús de maíz brasileño no tiene gluten; el marroquí es de trigo. Ofrécelo bien hidratado y húmedo, en cuchara o en bolitas prensadas, sin sal ni mantequilla salada.',
   'allergen_cuscuz': 'Solo el cuscús marroquí (de trigo) es alérgeno y contiene gluten; el de maíz no. Trigo: ofrécelo desde los 6 meses, en poca cantidad, un alimento nuevo a la vez, y observa 2 horas. Celiaquía en la familia o alergia conocida: habla antes con el pediatra.',
   'food_tapioca': 'Tapioca',
-  'prep_tapioca': 'Hazla fina y blanda, con relleno húmedo (plátano aplastado, queso). Muy seca puede apelmazarse en la boca.',
+  'prep_tapioca': 'Ninguna fuente oficial fija una edad para la tapioca: vale la regla general de la alimentación complementaria, desde los 6 meses (OMS, Ministerio de Salud de Brasil). La masa es elástica y pegajosa, y los alimentos pegajosos están entre los que más causan atragantamiento (CDC): hazla fina y blanda, con relleno húmedo (plátano aplastado, queso). De 6 a 9 meses: tiras anchas; desde los 9 meses, trocitos. Muy seca puede apelmazarse en la boca.',
   'food_cevada': 'Cebada',
   'prep_cevada': 'Cocínala hasta que esté muy blanda, en sopas y guisos. Contiene gluten.',
   'allergen_cevada': 'La cebada contiene gluten. Puede empezar desde los 6 meses, en poca cantidad al principio, un alimento nuevo a la vez; observa 2 horas. Celiaquía en la familia, eczema grave o alergia conocida: habla antes con el pediatra.',
@@ -3063,7 +3063,7 @@ const Map<String, String> _esTranslations = {
   'prep_iogurte_natural':
       'Entero, natural y sin azúcar, desde los 6 meses. En cuchara precargada o mezclado con fruta aplastada. Evita los yogures infantiles azucarados y las bebidas lácteas.',
   'prep_queijo':
-      'Solo pasteurizado y con poca sal (mozzarella, queso fresco). 6–9 meses: rallado, fundido o en lonchas finas. Dados solo después de los 2 años. Evita brie, camembert y quesos curados salados.',
+      'Solo pasteurizado y con poca sal (mozzarella, queso fresco). Los dados y los trozos grandes o duros son riesgo de atragantamiento en niños pequeños (CDC): ofrécelo rallado, fundido o en lonchas finas. Evita brie, camembert y quesos curados salados.',
   'prep_leite_vaca':
       'Como bebida, solo después del año: entera, pasteurizada, en vaso, hasta unos 400–500 ml al día. Antes del año, solo en poca cantidad en preparaciones (puré, papilla). Nunca sustituye la leche materna o la fórmula.',
 
@@ -3323,11 +3323,11 @@ const Map<String, String> _esTranslations = {
   'safety_aipo': 'El apio crudo es duro y fibroso: alto riesgo de atragantamiento.',
   'food_mel': 'Miel',
   'prep_mel':
-      'Nunca antes del año, ni cocida ni horneada en bizcochos o panes: las esporas del botulismo resisten el calor. Después del año, poca cantidad y de vez en cuando, como cualquier azúcar.',
+      'Prohibida antes del año, ni cocida ni horneada en bizcochos o panes: riesgo de botulismo infantil, y las esporas resisten el calor (Sociedad Brasileña de Pediatría, CDC). El Ministerio de Salud de Brasil va más allá y recomienda no ofrecer azúcar, tampoco miel, antes de los 2 años. Después, poca cantidad y de vez en cuando.',
   'safety_mel': 'La miel antes del año puede causar botulismo infantil, que es grave. Nunca antes del año; la guía alimentaria del Ministerio de Salud de Brasil recomienda esperar hasta los 2 años.',
   'food_salsicha': 'Salchichas y embutidos',
   'prep_salsicha':
-      'Evítalas antes del año (mucha sal y nitritos). Después, rara vez, bien cocidas y cortadas a lo largo en tiras finas. Nunca en rodajas. Igual para chorizo, jamón y mortadela.',
+      'Los embutidos son ultraprocesados, con mucha sal y nitritos: el Ministerio de Salud de Brasil recomienda no ofrecerlos antes de los 2 años. Igual para chorizo, jamón y mortadela. Después, rara vez: la salchicha bien cocida y cortada a lo largo en tiras finas. Nunca en rodajas.',
   'safety_salsicha':
       'La salchicha en rodajas es una de las principales causas de muerte por atragantamiento en niños pequeños.',
   'food_pipoca': 'Palomitas',
@@ -3716,7 +3716,7 @@ const Map<String, String> _esTranslations = {
       'Contiene trigo (gluten) y a menudo leche, huevo o soja: lee la etiqueta.',
   'food_pao_de_queijo': 'Pan de queso brasileño',
   'prep_pao_de_queijo':
-      'Después del año, de vez en cuando: mejor casero y con poca sal, templado y no caliente, en tiras finas. Ofrece un trozo cada vez, con agua en un vaso cerca. Los congelados de supermercado suelen tener más sal y aditivos.',
+      'El pan de queso listo para hornear (congelado de supermercado) es ultraprocesado: el Ministerio de Salud de Brasil recomienda no ofrecerlo antes de los 2 años. El casero, con poca sal, puede entrar después del año, de vez en cuando: templado y no caliente, en tiras finas, un trozo cada vez, con agua en un vaso cerca.',
   'safety_pao_de_queijo':
       'La masa elástica y pegajosa puede apelmazarse en la boca: tiras finas, un trozo cada vez, bebé sentado.',
   'allergen_pao_de_queijo': 'Contiene leche (queso) y huevo.',
