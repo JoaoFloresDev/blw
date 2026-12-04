@@ -14,6 +14,7 @@ import 'services/analytics_service.dart';
 import 'services/screen_view_observer.dart';
 import 'services/storage_service.dart';
 import 'services/app_opens_service.dart';
+import 'services/crash_reporting.dart';
 import 'services/review_prompt.dart';
 import 'screens/foods_screen.dart';
 import 'screens/food_log_screen.dart';
@@ -29,6 +30,8 @@ void main() async {
   } catch (_) {
     // Analytics must never block app startup (e.g. offline first launch).
   }
+
+  await CrashReporting.configure();
 
   await _configureReviewPrompt();
 
