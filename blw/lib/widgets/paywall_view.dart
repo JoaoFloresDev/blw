@@ -236,6 +236,10 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
 
   bool _yearlySelected = true;
   bool _wasPremium = false;
+
+  /// Set when the user taps the CTA here: purchase_success is only logged
+  /// for a purchase started on this screen.
+  bool _purchaseStartedHere = false;
   int _seenAbandonCount = 0;
   bool _awaitingAbandonOutcome = false;
   Timer? _abandonTimer;
@@ -304,6 +308,7 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
       widget.source,
     );
     HapticFeedback.mediumImpact();
+    _purchaseStartedHere = true;
     await premium.buy(product);
   }
 
@@ -370,7 +375,9 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
     // _restore as purchase_restored, never as a new sale.
     if (!_isOwned && premium.isPremium && !_wasPremium) {
       _wasPremium = true;
-      if (!premium.unlockedByRestore) {
+      // Only a purchase started on this screen counts as a sale — never an
+      // unlock that arrived on its own (renewal or entitlement replay).
+      if (_purchaseStartedHere && premium.unlockedByUserPurchase) {
         AnalyticsService.purchaseSuccess(widget.source);
       }
       WidgetsBinding.instance.addPostFrameCallback((_) {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
@@ -22,6 +23,10 @@ class PurchaseService {
   static final PurchaseService instance = PurchaseService._();
   PurchaseService._();
 
+  /// For test doubles only: subclasses override the store calls.
+  @visibleForTesting
+  PurchaseService.forTesting();
+
   // MARK: - Product IDs (must match App Store Connect)
   static const String weeklyId = 'com.bemestar.poc.pro.weekly.notrial';
   static const String yearlyId = 'com.bemestar.poc.pro.yearly';
@@ -36,7 +41,8 @@ class PurchaseService {
   static Set<String> get entitlementIds => {...productIds, ...legacyIds};
 
   // MARK: - Properties
-  final InAppPurchase _iap = InAppPurchase.instance;
+  // Lazy so a test double never touches the platform plugin.
+  late final InAppPurchase _iap = InAppPurchase.instance;
 
   // MARK: - Public Methods
   Future<bool> isAvailable() => _iap.isAvailable();
