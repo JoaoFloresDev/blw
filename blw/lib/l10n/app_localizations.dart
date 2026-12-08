@@ -259,10 +259,9 @@ class AppLocalizations {
   String get onboardingDesc2 => get('onboardingDesc2');
   String get onboardingTitle3 => get('onboardingTitle3');
   String get onboardingDesc3 => get('onboardingDesc3');
-  String get onboardingTitle4 => get('onboardingTitle4');
-  String get onboardingDesc4 => get('onboardingDesc4');
   String get getStarted => get('getStarted');
   String get next => get('next');
+  String get bestValueBadge => get('bestValueBadge');
 
   // Tips screen sections
   String get sectionGettingStarted => get('sectionGettingStarted');
@@ -275,7 +274,6 @@ class AppLocalizations {
   String get safetyEmergencyLine => get('safetyEmergencyLine');
   String get safetyCallEmergency => get('safetyCallEmergency');
   String get safetyGuideLink => get('safetyGuideLink');
-  String get onboardingSafetyCta => get('onboardingSafetyCta');
   String get foodSafetyTitle => get('foodSafetyTitle');
   String get foodSafetyFallbackHigh => get('foodSafetyFallbackHigh');
   String get foodSafetyAlwaysLine => get('foodSafetyAlwaysLine');
@@ -314,14 +312,6 @@ class AppLocalizations {
         : (count == 1 ? 'freeTrialDay' : 'freeTrialDays');
     return get(key).replaceAll('{n}', '$count');
   }
-  String trialRenewNote(String trial, String price, String period) =>
-      get('trialRenewNote')
-          .replaceAll('{trial}', trial)
-          .replaceAll('{price}', price)
-          .replaceAll('{period}', period);
-  String renewNote(String price, String period) => get('renewNote')
-      .replaceAll('{price}', price)
-      .replaceAll('{period}', period);
   String get purchaseUnavailable => get('purchaseUnavailable');
   String get premiumFeatureTitle => get('premiumFeatureTitle');
   String get recipesPremiumSubtitle => get('recipesPremiumSubtitle');
@@ -909,10 +899,9 @@ const Map<String, String> _ptTranslations = {
   'onboardingDesc2': 'Saiba o que oferecer em cada fase, no formato e na textura seguros para a idade do bebê.',
   'onboardingTitle3': 'Registre Tudo',
   'onboardingDesc3': 'Anote a aceitação e as reações e tire fotos para acompanhar a evolução.',
-  'onboardingTitle4': 'Segurança em primeiro lugar',
-  'onboardingDesc4': 'Tudo baseado nas orientações do Ministério da Saúde, da SBP e da OMS. O app é informativo e não substitui o pediatra do seu bebê.',
   'getStarted': 'Começar',
   'next': 'Próximo',
+  'bestValueBadge': 'MELHOR VALOR',
 
   // Tips screen sections
   'sectionGettingStarted': 'Primeiros Passos',
@@ -950,8 +939,6 @@ const Map<String, String> _ptTranslations = {
   'freeTrialDays': '{n} dias grátis',
   'freeTrialMonth': '{n} mês grátis',
   'freeTrialMonths': '{n} meses grátis',
-  'trialRenewNote': '{trial}, depois {price}{period}. Renovação automática, cancele quando quiser.',
-  'renewNote': '{price}{period}. Renovação automática, cancele quando quiser.',
   'purchaseUnavailable': 'Loja indisponível no momento. Tente novamente.',
   'premiumFeatureTitle': 'Recurso Premium',
   'recipesPremiumSubtitle': 'Receitas exclusivas para cada fase do bebê',
@@ -1219,10 +1206,6 @@ const Map<String, String> _ptTranslations = {
       'Fale com o pediatra antes se o bebê tem eczema grave, alergia alimentar já diagnosticada ou já teve uma reação.',
   'safetyDisclaimer': 'Conteúdo informativo. Não substitui a orientação do pediatra do seu bebê.',
   'safetyEmergencyLine': 'Em emergência, ligue 192 (SAMU).',
-  'onboardingSafetyItem1': 'Formatos e texturas seguros para cada idade',
-  'onboardingSafetyItem2': 'Como diferenciar gag de engasgo, e o que fazer',
-  'onboardingSafetyItem3': 'Como introduzir os alergênicos com segurança',
-  'onboardingSafetyCta': 'Entendi',
   'safetyGuideLink': 'Ver o guia de segurança',
   'foodSafetyTitle': 'Como oferecer com segurança',
   'chokingRiskHigh': 'Risco de engasgo: alto',
@@ -2030,10 +2013,9 @@ const Map<String, String> _enTranslations = {
   'onboardingDesc2': 'Learn what to offer at each stage, in shapes and textures that are safe for your baby\'s age.',
   'onboardingTitle3': 'Record Everything',
   'onboardingDesc3': 'Note acceptance, reactions, and take photos to track progress.',
-  'onboardingTitle4': 'Safety first',
-  'onboardingDesc4': 'Everything is based on WHO, AAP and NHS guidance. The app is informational and does not replace your pediatrician.',
   'getStarted': 'Get Started',
   'next': 'Next',
+  'bestValueBadge': 'BEST VALUE',
 
   // Tips screen sections
   'sectionGettingStarted': 'Getting Started',
@@ -2071,8 +2053,6 @@ const Map<String, String> _enTranslations = {
   'freeTrialDays': '{n} days free',
   'freeTrialMonth': '{n} month free',
   'freeTrialMonths': '{n} months free',
-  'trialRenewNote': '{trial}, then {price}{period}. Auto-renews, cancel anytime.',
-  'renewNote': '{price}{period}. Auto-renews, cancel anytime.',
   'purchaseUnavailable': 'Store unavailable right now. Please try again.',
   'premiumFeatureTitle': 'Premium Feature',
   'recipesPremiumSubtitle': 'Exclusive recipes for every baby stage',
@@ -2331,10 +2311,6 @@ const Map<String, String> _enTranslations = {
       'Talk to your pediatrician first if your baby has severe eczema, a diagnosed food allergy or has had a reaction before.',
   'safetyDisclaimer': 'Informational content only. It does not replace your pediatrician\'s advice.',
   'safetyEmergencyLine': 'In an emergency, call your local emergency number.',
-  'onboardingSafetyItem1': 'Safe shapes and textures for every age',
-  'onboardingSafetyItem2': 'How to tell gagging from choking, and what to do',
-  'onboardingSafetyItem3': 'How to introduce allergens safely',
-  'onboardingSafetyCta': 'Got it',
   'safetyGuideLink': 'See the safety guide',
   'foodSafetyTitle': 'How to offer it safely',
   'chokingRiskHigh': 'Choking risk: high',
@@ -3134,10 +3110,9 @@ const Map<String, String> _esTranslations = {
   'onboardingDesc2': 'Descubre qué ofrecer en cada etapa, con la forma y la textura seguras para la edad de tu bebé.',
   'onboardingTitle3': 'Registra Todo',
   'onboardingDesc3': 'Anota la aceptación y las reacciones y toma fotos para seguir su evolución.',
-  'onboardingTitle4': 'La seguridad, primero',
-  'onboardingDesc4': 'Todo basado en las recomendaciones de la OMS, la AAP y el NHS. La app es informativa y no sustituye a tu pediatra.',
   'getStarted': 'Comenzar',
   'next': 'Siguiente',
+  'bestValueBadge': 'MEJOR VALOR',
 
   // Tips screen sections
   'sectionGettingStarted': 'Primeros Pasos',
@@ -3175,8 +3150,6 @@ const Map<String, String> _esTranslations = {
   'freeTrialDays': '{n} días gratis',
   'freeTrialMonth': '{n} mes gratis',
   'freeTrialMonths': '{n} meses gratis',
-  'trialRenewNote': '{trial}, luego {price}{period}. Se renueva automáticamente, cancela cuando quieras.',
-  'renewNote': '{price}{period}. Se renueva automáticamente, cancela cuando quieras.',
   'purchaseUnavailable': 'Tienda no disponible. Inténtalo de nuevo.',
   'premiumFeatureTitle': 'Función Premium',
   'recipesPremiumSubtitle': 'Recetas exclusivas para cada etapa del bebé',
@@ -3453,10 +3426,6 @@ const Map<String, String> _esTranslations = {
   'safetyDisclaimer': 'Contenido informativo. No sustituye la orientación del pediatra de tu bebé.',
   'safetyEmergencyLine':
       'En caso de emergencia, llama al 112 o al número de emergencias de tu país.',
-  'onboardingSafetyItem1': 'Formas y texturas seguras para cada edad',
-  'onboardingSafetyItem2': 'Cómo distinguir arcadas de atragantamiento, y qué hacer',
-  'onboardingSafetyItem3': 'Cómo introducir los alérgenos con seguridad',
-  'onboardingSafetyCta': 'Entendido',
   'safetyGuideLink': 'Ver la guía de seguridad',
   'foodSafetyTitle': 'Cómo ofrecerlo con seguridad',
   'chokingRiskHigh': 'Riesgo de atragantamiento: alto',

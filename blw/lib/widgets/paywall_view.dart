@@ -392,28 +392,40 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
           children: [
             Column(
               children: [
+                // Never scrolls (lab rule 08/12/2026): on short phones the
+                // hero + benefits shrink to fit instead.
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 4),
-                        _buildHero(l10n),
-                        const SizedBox(height: 26),
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.topCenter,
+                        child: SizedBox(
+                          width: constraints.maxWidth - 48,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const SizedBox(height: 4),
+                              _buildHero(l10n),
+                              const SizedBox(height: 26),
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.10),
+                                  borderRadius: BorderRadius.circular(22),
+                                ),
+                                child: _buildFeatures(l10n),
+                              ),
+                              const SizedBox(height: 12),
+                            ],
                           ),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.10),
-                            borderRadius: BorderRadius.circular(22),
-                          ),
-                          child: _buildFeatures(l10n),
                         ),
-                        const SizedBox(height: 12),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -591,8 +603,9 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
           title: l10n.planYearly,
           price: yearly,
           period: l10n.weeklyEquivalent(_yearlyPerWeek(premium)),
-          // No "best value" tag (lab paywall rule, 12/2026).
-          badge: null,
+          // Centered pill on the card's top edge, as in Voice Scroll's
+          // PaywallKit hero card (João 08/12/2026).
+          badge: l10n.bestValueBadge,
           subtitle: _trialLabel(l10n, premium.trialFor(premium.yearlyProduct)),
           selected: _yearlySelected,
           onTap: () {
@@ -618,21 +631,9 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
     );
   }
 
-  /// Renewal terms of the selected plan, with the trial only when this user
-  /// can take it. Empty until the store answers with real prices.
-  String? _renewalNote(AppLocalizations l10n, PremiumProvider premium) {
-    final product = _selectedProduct(premium);
-    if (product == null) return null;
-    final period = _yearlySelected ? l10n.perYear : l10n.perWeek;
-    final trial = _trialLabel(l10n, premium.trialFor(product));
-    if (trial == null) return l10n.renewNote(product.price, period);
-    return l10n.trialRenewNote(trial, product.price, period);
-  }
-
   Widget _buildFooter(AppLocalizations l10n, PremiumProvider premium) {
     final hasTrial = premium.trialFor(_selectedProduct(premium)) != null;
     final ctaLabel = hasTrial ? l10n.startTrialButton : l10n.continueButton;
-    final note = _renewalNote(l10n, premium);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
       child: Column(
@@ -656,18 +657,6 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
               ),
             ),
           ),
-          if (note != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              note,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                height: 1.3,
-                color: Colors.white.withValues(alpha: 0.85),
-              ),
-            ),
-          ],
           const SizedBox(height: 4),
           _linksRow([
             _footerLink(
@@ -911,107 +900,136 @@ class _PlanCard extends StatelessWidget {
           scale: selected ? 1.0 : 0.94,
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutBack,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              color: cardColor,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: borderColor, width: selected ? 2 : 1),
-              boxShadow: selected
-                  ? [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.12),
-                        blurRadius: 14,
-                        offset: const Offset(0, 5),
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Row(
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.topCenter,
+            children: [
+              _buildCard(
+                cardColor: cardColor,
+                borderColor: borderColor,
+                checkColor: checkColor,
+                titleColor: titleColor,
+                priceColor: priceColor,
+                subtitleColor: subtitleColor,
+                periodColor: periodColor,
+              ),
+              if (badge != null)
+                Positioned(top: -11, child: _buildBadge(badge!)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // MARK: - Subviews
+  /// "Best value" pill centered on the card's top edge, half over the border
+  /// (proportions of PaywallKit's ThemedPaywallHeroCard saving badge).
+  Widget _buildBadge(String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppColors.secondary,
+        borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: Colors.black.withValues(alpha: 0.18)),
+      ),
+      child: Text(
+        text,
+        maxLines: 1,
+        style: const TextStyle(
+          fontSize: 12,
+          height: 1.15,
+          fontWeight: FontWeight.w900,
+          color: Colors.white,
+          letterSpacing: 0.2,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCard({
+    required Color cardColor,
+    required Color borderColor,
+    required Color checkColor,
+    required Color titleColor,
+    required Color priceColor,
+    required Color subtitleColor,
+    required Color periodColor,
+  }) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      padding: EdgeInsets.fromLTRB(14, badge != null ? 14 : 10, 14, 10),
+      decoration: BoxDecoration(
+        color: cardColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor, width: selected ? 2 : 1),
+        boxShadow: selected
+            ? [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.12),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ]
+            : null,
+      ),
+      child: Row(
+        children: [
+          Icon(
+            selected
+                ? CupertinoIcons.checkmark_circle_fill
+                : CupertinoIcons.circle,
+            color: checkColor,
+            size: 24,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  selected
-                      ? CupertinoIcons.checkmark_circle_fill
-                      : CupertinoIcons.circle,
-                  color: checkColor,
-                  size: 24,
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            title,
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: titleColor,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-                          if (badge != null) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.secondary,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                badge!,
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle!,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: subtitleColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                Row(
                   children: [
                     Text(
-                      price,
+                      title,
                       style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: priceColor,
-                        letterSpacing: -0.4,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: titleColor,
+                        letterSpacing: -0.3,
                       ),
-                    ),
-                    Text(
-                      period,
-                      style: TextStyle(fontSize: 12, color: periodColor),
                     ),
                   ],
                 ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle!,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: subtitleColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-        ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                price,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: priceColor,
+                  letterSpacing: -0.4,
+                ),
+              ),
+              Text(period, style: TextStyle(fontSize: 12, color: periodColor)),
+            ],
+          ),
+        ],
       ),
     );
   }

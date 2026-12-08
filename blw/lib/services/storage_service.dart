@@ -9,7 +9,6 @@ class StorageService {
   static const String _premiumExpiryKey = 'premium_expiry';
   static const String _onboardingCompleteKey = 'onboarding_complete';
   static const String _galleryPhotosKey = 'gallery_photos';
-  static const String _safetyIntroSeenKey = 'safety_intro_seen';
 
   static Future<void> saveLogs(List<FoodLog> logs) async {
     final prefs = await SharedPreferences.getInstance();
@@ -91,15 +90,5 @@ class StorageService {
   static Future<bool> isOnboardingComplete() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_onboardingCompleteKey) ?? false;
-  }
-
-  static Future<void> setSafetyIntroSeen() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_safetyIntroSeenKey, true);
-  }
-
-  static Future<bool> isSafetyIntroSeen() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_safetyIntroSeenKey) ?? false;
   }
 }
