@@ -255,8 +255,6 @@ class AppLocalizations {
   String foodsTriedOf(int tried, int total) => get('foodsTriedOf').replaceAll('{tried}', tried.toString()).replaceAll('{total}', total.toString());
 
   // Onboarding
-  String get onboardingTitle1 => get('onboardingTitle1');
-  String get onboardingDesc1 => get('onboardingDesc1');
   String get onboardingTitle2 => get('onboardingTitle2');
   String get onboardingDesc2 => get('onboardingDesc2');
   String get onboardingTitle3 => get('onboardingTitle3');
@@ -264,7 +262,6 @@ class AppLocalizations {
   String get onboardingTitle4 => get('onboardingTitle4');
   String get onboardingDesc4 => get('onboardingDesc4');
   String get getStarted => get('getStarted');
-  String get skip => get('skip');
   String get next => get('next');
 
   // Tips screen sections
@@ -298,7 +295,6 @@ class AppLocalizations {
   String get perWeek => get('perWeek');
   String get perYear => get('perYear');
   String get freeTrialBadge => get('freeTrialBadge');
-  String get bestValueBadge => get('bestValueBadge');
   String get trialNote => get('trialNote');
   String get continueButton => get('continueButton');
   String get privacyPolicy => get('privacyPolicy');
@@ -909,8 +905,6 @@ const Map<String, String> _ptTranslations = {
   'foodsTriedOf': '{tried} de {total}',
 
   // Onboarding
-  'onboardingTitle1': 'Bem-vindo!',
-  'onboardingDesc1': 'Acompanhe a introdução alimentar do seu bebê de forma simples e organizada.',
   'onboardingTitle2': 'Descubra Alimentos',
   'onboardingDesc2': 'Saiba o que oferecer em cada fase, no formato e na textura seguros para a idade do bebê.',
   'onboardingTitle3': 'Registre Tudo',
@@ -918,7 +912,6 @@ const Map<String, String> _ptTranslations = {
   'onboardingTitle4': 'Segurança em primeiro lugar',
   'onboardingDesc4': 'Tudo baseado nas orientações do Ministério da Saúde, da SBP e da OMS. O app é informativo e não substitui o pediatra do seu bebê.',
   'getStarted': 'Começar',
-  'skip': 'Pular',
   'next': 'Próximo',
 
   // Tips screen sections
@@ -940,7 +933,6 @@ const Map<String, String> _ptTranslations = {
   'perWeek': '/semana',
   'perYear': '/ano',
   'freeTrialBadge': '3 dias grátis',
-  'bestValueBadge': 'MELHOR VALOR',
   'trialNote': '3 dias grátis, depois o valor do plano. Renovação automática, cancele quando quiser.',
   'continueButton': 'Continuar',
   'privacyPolicy': 'Privacidade',
@@ -2034,8 +2026,6 @@ const Map<String, String> _enTranslations = {
   'foodsTriedOf': '{tried} of {total}',
 
   // Onboarding
-  'onboardingTitle1': 'Welcome!',
-  'onboardingDesc1': 'Track your baby\'s food introduction in a simple, organized way.',
   'onboardingTitle2': 'Discover Foods',
   'onboardingDesc2': 'Learn what to offer at each stage, in shapes and textures that are safe for your baby\'s age.',
   'onboardingTitle3': 'Record Everything',
@@ -2043,7 +2033,6 @@ const Map<String, String> _enTranslations = {
   'onboardingTitle4': 'Safety first',
   'onboardingDesc4': 'Everything is based on WHO, AAP and NHS guidance. The app is informational and does not replace your pediatrician.',
   'getStarted': 'Get Started',
-  'skip': 'Skip',
   'next': 'Next',
 
   // Tips screen sections
@@ -2065,7 +2054,6 @@ const Map<String, String> _enTranslations = {
   'perWeek': '/week',
   'perYear': '/year',
   'freeTrialBadge': '3 days free',
-  'bestValueBadge': 'BEST VALUE',
   'trialNote': '3 days free, then the plan price. Auto-renews, cancel anytime.',
   'continueButton': 'Continue',
   'privacyPolicy': 'Privacy',
@@ -3142,8 +3130,6 @@ const Map<String, String> _esTranslations = {
   'foodsTriedOf': '{tried} de {total}',
 
   // Onboarding
-  'onboardingTitle1': '¡Bienvenido!',
-  'onboardingDesc1': 'Acompaña la introducción alimentaria de tu bebé de forma simple y organizada.',
   'onboardingTitle2': 'Descubre Alimentos',
   'onboardingDesc2': 'Descubre qué ofrecer en cada etapa, con la forma y la textura seguras para la edad de tu bebé.',
   'onboardingTitle3': 'Registra Todo',
@@ -3151,7 +3137,6 @@ const Map<String, String> _esTranslations = {
   'onboardingTitle4': 'La seguridad, primero',
   'onboardingDesc4': 'Todo basado en las recomendaciones de la OMS, la AAP y el NHS. La app es informativa y no sustituye a tu pediatra.',
   'getStarted': 'Comenzar',
-  'skip': 'Saltar',
   'next': 'Siguiente',
 
   // Tips screen sections
@@ -3173,7 +3158,6 @@ const Map<String, String> _esTranslations = {
   'perWeek': '/semana',
   'perYear': '/año',
   'freeTrialBadge': '3 días gratis',
-  'bestValueBadge': 'MEJOR VALOR',
   'trialNote': '3 días gratis, luego el precio del plan. Se renueva automáticamente, cancela cuando quieras.',
   'continueButton': 'Continuar',
   'privacyPolicy': 'Privacidad',

@@ -591,7 +591,8 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
           title: l10n.planYearly,
           price: yearly,
           period: l10n.weeklyEquivalent(_yearlyPerWeek(premium)),
-          badge: l10n.bestValueBadge,
+          // No "best value" tag (lab paywall rule, 12/2026).
+          badge: null,
           subtitle: _trialLabel(l10n, premium.trialFor(premium.yearlyProduct)),
           selected: _yearlySelected,
           onTap: () {
