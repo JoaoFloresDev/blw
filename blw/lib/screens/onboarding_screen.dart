@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import '../l10n/app_localizations.dart';
-import '../main.dart';
 import '../services/analytics_service.dart';
 import '../services/storage_service.dart';
 import '../widgets/paywall_view.dart';
@@ -18,8 +17,12 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   // MARK: - Constants
-  static const int _featurePageCount = 4;
-  static const int _safetyPageIndex = 3;
+  /// Stable ids of the onboarding pages, in order. Analytics logs them as
+  /// `step_id` so the funnel stays readable when pages are added or removed.
+  /// At most 3 pages (lab rule), then the closable paywall slides in.
+  static const List<String> _stepIds = ['foods', 'log', 'safety'];
+  static int get _featurePageCount => _stepIds.length;
+  static final int _safetyPageIndex = _stepIds.indexOf('safety');
 
   // MARK: - Properties
   final PageController _pageController = PageController();
@@ -29,7 +32,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
-    AnalyticsService.onboardingStepViewed(0);
+    AnalyticsService.onboardingStepViewed(0, _stepIds.first);
   }
 
   @override
@@ -106,7 +109,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
     // Pre-warm the home: once the entry transition settles, swap the wrapper
-    // BENEATH the paywall to MainTabScreen (invisible, fully built). Closing
+    // BENEATH the paywall to the home (invisible, fully built). Closing
     // then just pops — the paywall slides away revealing a warm home, with
     // none of the first-build jank that made the exit stutter.
     Future.delayed(const Duration(milliseconds: 900), () {
@@ -121,34 +124,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     StorageService.setOnboardingComplete();
   }
 
-  /// Closing the onboarding paywall moves FORWARD: home slides in with the
-  /// native horizontal push (not a pop back to the last onboarding page),
-  /// and the whole onboarding/paywall stack is cleared. AppWrapper's
-  /// onComplete callback is intentionally not used here — the wrapper route
-  /// is removed from the stack; next launch reads the persisted flag.
-  void _completeOnboarding(BuildContext routeContext) {
-    // Push FIRST so the transition starts on the tap frame; bookkeeping
-    // (analytics + prefs write) runs right after, off the critical path.
-    Navigator.of(routeContext).pushAndRemoveUntil(
-      _slideRoute((_) => const MainTabScreen(), name: ScreenNames.tabHost),
-      (route) => false,
-    );
-    AnalyticsService.onboardingCompleted();
-    StorageService.setOnboardingComplete();
-  }
-
   // MARK: - View
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
     final pages = [
-      _OnboardingPageData(
-        icon: CupertinoIcons.heart_fill,
-        image: 'assets/images/onb1.png',
-        title: l10n.onboardingTitle1,
-        description: l10n.onboardingDesc1,
-      ),
       _OnboardingPageData(
         icon: CupertinoIcons.leaf_arrow_circlepath,
         image: 'assets/images/onb2.png',
@@ -176,7 +157,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
         onPageChanged: (index) {
-          AnalyticsService.onboardingStepViewed(index);
+          AnalyticsService.onboardingStepViewed(index, _stepIds[index]);
           // Seeing the safety page here replaces the one-time sheet shown to
           // users who onboarded before it existed.
           if (index == _safetyPageIndex) StorageService.setSafetyIntroSeen();
@@ -190,7 +171,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             pageIndex: index,
             pageCount: _featurePageCount,
             onNext: _nextPage,
-            onSkip: () => _completeOnboarding(context),
             l10n: l10n,
           );
         },
@@ -206,7 +186,6 @@ class _OnboardingFeaturePage extends StatefulWidget {
   final int pageIndex;
   final int pageCount;
   final VoidCallback onNext;
-  final VoidCallback onSkip;
   final AppLocalizations l10n;
 
   const _OnboardingFeaturePage({
@@ -215,7 +194,6 @@ class _OnboardingFeaturePage extends StatefulWidget {
     required this.pageIndex,
     required this.pageCount,
     required this.onNext,
-    required this.onSkip,
     required this.l10n,
   });
 
