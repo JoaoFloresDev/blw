@@ -100,7 +100,6 @@ class AppLocalizations {
   // Food detail
   String get category => get('category');
   String get babyAge => get('babyAge');
-  String get startTrialButton => get('startTrialButton');
   String get notIntroducedYet => get('notIntroducedYet');
   String get tryNext => get('tryNext');
   String get searchFoods => get('searchFoods');
@@ -232,7 +231,6 @@ class AppLocalizations {
   String get purchaseDisclaimer => get('purchaseDisclaimer');
   String get featureUnlimitedPhotos => get('featureUnlimitedPhotos');
   String get featureMoreRecipes => get('featureMoreRecipes');
-  String get featureNoAds => get('featureNoAds');
   String get featurePrioritySupport => get('featurePrioritySupport');
   String get mostPopular => get('mostPopular');
   String get purchaseSuccess => get('purchaseSuccess');
@@ -287,12 +285,10 @@ class AppLocalizations {
   String get paywallFeature1 => get('paywallFeature1');
   String get paywallFeature2 => get('paywallFeature2');
   String get paywallFeature3 => get('paywallFeature3');
-  String get paywallFeature4 => get('paywallFeature4');
   String get planWeekly => get('planWeekly');
   String get planYearly => get('planYearly');
   String get perWeek => get('perWeek');
   String get perYear => get('perYear');
-  String get freeTrialBadge => get('freeTrialBadge');
   String get trialNote => get('trialNote');
   String get continueButton => get('continueButton');
   String get privacyPolicy => get('privacyPolicy');
@@ -306,12 +302,6 @@ class AppLocalizations {
   String get premiumOwnedSubtitle => get('premiumOwnedSubtitle');
   String get manageSubscription => get('manageSubscription');
   String get rateApp => get('rateApp');
-  String freeTrialDuration(int count, {required bool months}) {
-    final key = months
-        ? (count == 1 ? 'freeTrialMonth' : 'freeTrialMonths')
-        : (count == 1 ? 'freeTrialDay' : 'freeTrialDays');
-    return get(key).replaceAll('{n}', '$count');
-  }
   String get purchaseUnavailable => get('purchaseUnavailable');
   String get premiumFeatureTitle => get('premiumFeatureTitle');
   String get recipesPremiumSubtitle => get('recipesPremiumSubtitle');
@@ -593,7 +583,6 @@ const Map<String, String> _ptTranslations = {
   // Food detail
   'category': 'Categoria',
   'babyAge': 'Idade do bebê',
-  'startTrialButton': 'Iniciar teste grátis',
   'notIntroducedYet': 'Ainda não introduzido',
   'tryNext': 'Experimente a seguir',
   'searchFoods': 'Buscar alimento...',
@@ -872,7 +861,6 @@ const Map<String, String> _ptTranslations = {
   'purchaseDisclaimer': 'O pagamento será processado pela sua conta da loja de aplicativos.',
   'featureUnlimitedPhotos': 'Fotos ilimitadas',
   'featureMoreRecipes': 'Mais receitas por alimento',
-  'featureNoAds': 'Sem anúncios',
   'featurePrioritySupport': 'Suporte prioritário',
   'mostPopular': 'Mais Popular',
   'purchaseSuccess': 'Compra realizada com sucesso!',
@@ -916,12 +904,10 @@ const Map<String, String> _ptTranslations = {
   'paywallFeature1': 'Exporte o diário completo em PDF',
   'paywallFeature2': 'Receitas exclusivas para cada fase',
   'paywallFeature3': 'Fotos ilimitadas em cada registro',
-  'paywallFeature4': 'Sem anúncios, para sempre',
   'planWeekly': 'Semanal',
   'planYearly': 'Anual',
   'perWeek': '/semana',
   'perYear': '/ano',
-  'freeTrialBadge': '3 dias grátis',
   'trialNote': '3 dias grátis, depois o valor do plano. Renovação automática, cancele quando quiser.',
   'continueButton': 'Continuar',
   'privacyPolicy': 'Privacidade',
@@ -935,10 +921,6 @@ const Map<String, String> _ptTranslations = {
   'premiumOwnedSubtitle': 'Obrigado por apoiar o BLW! Tudo liberado para acompanhar a introdução alimentar.',
   'manageSubscription': 'Gerenciar assinatura',
   'rateApp': 'Avaliar o app',
-  'freeTrialDay': '{n} dia grátis',
-  'freeTrialDays': '{n} dias grátis',
-  'freeTrialMonth': '{n} mês grátis',
-  'freeTrialMonths': '{n} meses grátis',
   'purchaseUnavailable': 'Loja indisponível no momento. Tente novamente.',
   'premiumFeatureTitle': 'Recurso Premium',
   'recipesPremiumSubtitle': 'Receitas exclusivas para cada fase do bebê',
@@ -1725,7 +1707,6 @@ const Map<String, String> _enTranslations = {
   // Food detail
   'category': 'Category',
   'babyAge': "Baby's age",
-  'startTrialButton': 'Start Free Trial',
   'notIntroducedYet': 'Not introduced yet',
   'tryNext': 'Try next',
   'searchFoods': 'Search foods...',
@@ -2005,7 +1986,6 @@ const Map<String, String> _enTranslations = {
   'purchaseDisclaimer': 'Payment will be processed through your app store account.',
   'featureUnlimitedPhotos': 'Unlimited photos',
   'featureMoreRecipes': 'More recipes per food',
-  'featureNoAds': 'No ads',
   'featurePrioritySupport': 'Priority support',
   'mostPopular': 'Most Popular',
   'purchaseSuccess': 'Purchase successful!',
@@ -2049,12 +2029,10 @@ const Map<String, String> _enTranslations = {
   'paywallFeature1': 'Export the full diary as PDF',
   'paywallFeature2': 'Exclusive recipes for every stage',
   'paywallFeature3': 'Unlimited photos on every record',
-  'paywallFeature4': 'No ads, forever',
   'planWeekly': 'Weekly',
   'planYearly': 'Yearly',
   'perWeek': '/week',
   'perYear': '/year',
-  'freeTrialBadge': '3 days free',
   'trialNote': '3 days free, then the plan price. Auto-renews, cancel anytime.',
   'continueButton': 'Continue',
   'privacyPolicy': 'Privacy',
@@ -2068,10 +2046,6 @@ const Map<String, String> _enTranslations = {
   'premiumOwnedSubtitle': 'Thanks for supporting BLW! Everything is unlocked to follow your baby\'s first foods.',
   'manageSubscription': 'Manage subscription',
   'rateApp': 'Rate the app',
-  'freeTrialDay': '{n} day free',
-  'freeTrialDays': '{n} days free',
-  'freeTrialMonth': '{n} month free',
-  'freeTrialMonths': '{n} months free',
   'purchaseUnavailable': 'Store unavailable right now. Please try again.',
   'premiumFeatureTitle': 'Premium Feature',
   'recipesPremiumSubtitle': 'Exclusive recipes for every baby stage',
@@ -2841,7 +2815,6 @@ const Map<String, String> _esTranslations = {
   // Food detail
   'category': 'Categoría',
   'babyAge': 'Edad del bebé',
-  'startTrialButton': 'Comenzar prueba gratis',
   'notIntroducedYet': 'Aún no introducido',
   'tryNext': 'Prueba a continuación',
   'searchFoods': 'Buscar alimento...',
@@ -3121,7 +3094,6 @@ const Map<String, String> _esTranslations = {
   'purchaseDisclaimer': 'El pago será procesado a través de tu cuenta de la tienda de apps.',
   'featureUnlimitedPhotos': 'Fotos ilimitadas',
   'featureMoreRecipes': 'Más recetas por alimento',
-  'featureNoAds': 'Sin anuncios',
   'featurePrioritySupport': 'Soporte prioritario',
   'mostPopular': 'Más Popular',
   'purchaseSuccess': '¡Compra exitosa!',
@@ -3165,12 +3137,10 @@ const Map<String, String> _esTranslations = {
   'paywallFeature1': 'Exporta el diario completo en PDF',
   'paywallFeature2': 'Recetas exclusivas para cada etapa',
   'paywallFeature3': 'Fotos ilimitadas en cada registro',
-  'paywallFeature4': 'Sin anuncios, para siempre',
   'planWeekly': 'Semanal',
   'planYearly': 'Anual',
   'perWeek': '/semana',
   'perYear': '/año',
-  'freeTrialBadge': '3 días gratis',
   'trialNote': '3 días gratis, luego el precio del plan. Se renueva automáticamente, cancela cuando quieras.',
   'continueButton': 'Continuar',
   'privacyPolicy': 'Privacidad',
@@ -3184,10 +3154,6 @@ const Map<String, String> _esTranslations = {
   'premiumOwnedSubtitle': '¡Gracias por apoyar BLW! Todo desbloqueado para acompañar la alimentación complementaria.',
   'manageSubscription': 'Gestionar suscripción',
   'rateApp': 'Valorar la app',
-  'freeTrialDay': '{n} día gratis',
-  'freeTrialDays': '{n} días gratis',
-  'freeTrialMonth': '{n} mes gratis',
-  'freeTrialMonths': '{n} meses gratis',
   'purchaseUnavailable': 'Tienda no disponible. Inténtalo de nuevo.',
   'premiumFeatureTitle': 'Función Premium',
   'recipesPremiumSubtitle': 'Recetas exclusivas para cada etapa del bebé',

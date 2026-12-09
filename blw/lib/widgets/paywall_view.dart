@@ -10,7 +10,6 @@ import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/premium_provider.dart';
 import '../services/analytics_service.dart';
-import '../services/purchase_service.dart';
 import '../services/screen_view_observer.dart';
 
 // MARK: - Public helpers
@@ -592,13 +591,6 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
     return '\$0.38';
   }
 
-  String? _trialLabel(AppLocalizations l10n, FreeTrialOffer? trial) {
-    if (trial == null) return null;
-    return l10n.freeTrialDuration(
-      trial.value,
-      months: trial.unit == TrialUnit.month,
-    );
-  }
 
   Widget _buildPlans(AppLocalizations l10n, PremiumProvider premium) {
     final weekly = premium.weeklyProduct?.price ?? '\$1';
@@ -613,7 +605,7 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
           // Centered pill on the card's top edge, as in Voice Scroll's
           // PaywallKit hero card (João 08/12/2026).
           badge: l10n.bestValueBadge,
-          subtitle: _trialLabel(l10n, premium.trialFor(premium.yearlyProduct)),
+          subtitle: null,
           selected: _yearlySelected,
           onTap: () {
             HapticFeedback.selectionClick();
@@ -627,7 +619,7 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
           price: weekly,
           period: l10n.perWeek,
           badge: null,
-          subtitle: _trialLabel(l10n, premium.trialFor(premium.weeklyProduct)),
+          subtitle: null,
           selected: !_yearlySelected,
           onTap: () {
             HapticFeedback.selectionClick();
@@ -639,8 +631,7 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
   }
 
   Widget _buildFooter(AppLocalizations l10n, PremiumProvider premium) {
-    final hasTrial = premium.trialFor(_selectedProduct(premium)) != null;
-    final ctaLabel = hasTrial ? l10n.startTrialButton : l10n.continueButton;
+    final ctaLabel = l10n.continueButton;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
       child: Column(
