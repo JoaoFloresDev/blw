@@ -99,6 +99,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _openPaywall() {
+    // Reaching the paywall means the onboarding is done for good: persist it
+    // NOW, not on paywall close. Killing the app on the paywall must not
+    // replay the onboarding on the next launch (BLW analytics 08/12/2026:
+    // 79 of 318 people saw it twice). The root reads this flag only at
+    // launch, so writing it here does not pull the paywall away.
+    StorageService.setOnboardingComplete();
     Navigator.of(context).push(
       _slideRoute(
         name: ScreenNames.paywall,
@@ -125,7 +131,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _closePaywall(BuildContext routeContext) {
     Navigator.of(routeContext).pop();
     AnalyticsService.onboardingCompleted();
-    StorageService.setOnboardingComplete();
   }
 
   // MARK: - View
