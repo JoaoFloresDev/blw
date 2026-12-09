@@ -140,7 +140,11 @@ class SuggestionOutbox {
       request.headers.contentType = ContentType.json;
       request.headers.set('Accept', 'application/json');
       request.headers.set('X-Gambit-App', item['bundle_id'] as String);
-      request.add(utf8.encode(jsonEncode(item['payload'])));
+      // An explicit Content-Length: without it dart:io sends the body chunked and the host's
+      // PHP reads an empty php://input → 400 "json" (why João's b32 send never arrived).
+      final body = utf8.encode(jsonEncode(item['payload']));
+      request.contentLength = body.length;
+      request.add(body);
       final response = await request.close().timeout(const Duration(seconds: 20));
       await response.drain<void>();
       final status = response.statusCode;

@@ -2,6 +2,8 @@
 // a local outbox, is retried once after 5 s and then on the next opens, and reaches the
 // server exactly once (idempotency key = suggestion_id).
 
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -104,5 +106,30 @@ void main() {
     await SuggestionOutbox(sender: server.send).flush();
     expect(server.stored, ['old-1']);
     expect(server.posts.single['endpoint'], SuggestionOutbox.defaultEndpoint);
+  });
+
+  test('the real sender posts a Content-Length body, never chunked (the host PHP reads chunked as empty)', () async {
+    HttpOverrides.global = null;
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final seen = <String>[];
+    server.listen((req) async {
+      final body = await req.fold<List<int>>(<int>[], (a, b) => a..addAll(b));
+      seen.add('${req.headers.contentLength}|${req.headers.chunkedTransferEncoding}|${body.length}|${req.headers.value('x-gambit-app')}');
+      req.response.statusCode = 200;
+      await req.response.close();
+    });
+    final outbox = SuggestionOutbox(endpoint: () => 'http://127.0.0.1:${server.port}/api/suggest.php');
+    await outbox.enqueue(bundleId: 'com.bemestar.POC', payload: _payload('cl-1'));
+    for (var i = 0; i < 50 && seen.isEmpty; i++) {
+      await _settle(20);
+    }
+    await server.close(force: true);
+    expect(seen, hasLength(1));
+    final parts = seen.single.split('|');
+    expect(int.parse(parts[0]), greaterThan(0), reason: 'Content-Length set');
+    expect(parts[1], 'false', reason: 'not chunked');
+    expect(parts[2], parts[0]);
+    expect(parts[3], 'com.bemestar.POC');
+    expect(await outbox.items(), isEmpty);
   });
 }
