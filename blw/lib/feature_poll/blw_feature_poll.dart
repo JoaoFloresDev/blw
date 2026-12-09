@@ -1,8 +1,9 @@
-// BLW's one-tap feature poll (card #375, 08/12/2026): the 3 premium candidates + "Outra
-// coisa…", on the Diário tab between "Experimente" and the food log (the log grows without
-// end, so its bottom is never seen — UX-DECISIONS.md). BLW has no Settings screen: "Sugerir
-// uma ideia" lives in the "Mais" button of the Diário header. Rule / card / sheet:
-// feature_poll.dart + feature_poll_widgets.dart (port of GambitCoreKit).
+// BLW's suggestion box (João 09/12/2026 on b32): the 5th-open modal (S1 poll → S2 text →
+// thanks) and the permanent "Sugerir uma ideia" row at the bottom of the Tips screen. When the
+// modal may appear is decided by InterruptionSchedule (services/interruption_schedule.dart).
+// Decisions: reports/2026-12-09_b33/UX-DECISIONS.md §E.
+
+import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,12 +12,12 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/premium_provider.dart';
+import '../services/interruption_schedule.dart';
 import 'feature_poll.dart';
 import 'feature_poll_widgets.dart';
 
-/// pubspec version (Flutter has no bundle version without a plugin); the update check also
-/// reads the binary's timestamp, so a stale value here only mislabels the server line.
-const String kBlwAppVersion = '1.6.0';
+/// pubspec version (Flutter has no bundle version without a plugin).
+const String kBlwAppVersion = '1.6.1';
 const String kBlwAppSlug = 'blw';
 const String kBlwBundleId = 'com.bemestar.POC';
 
@@ -30,81 +31,116 @@ FeaturePollConfig blwPollConfig(BuildContext context) {
     languageCode: Localizations.localeOf(context).languageCode,
     options: [
       FeaturePollOption('weekly_menu', l10n.get('feature_poll.option.weekly_menu')),
-      FeaturePollOption('allergies', l10n.get('feature_poll.option.allergies')),
       FeaturePollOption('more_recipes', l10n.get('feature_poll.option.more_recipes')),
+      FeaturePollOption('allergen_plan', l10n.get('feature_poll.option.allergen_plan')),
     ],
-    strings: FeaturePollStrings(
-      title: l10n.get('feature_poll.title'),
-      subtitle: l10n.get('feature_poll.subtitle'),
-      other: l10n.get('feature_poll.other'),
-      close: l10n.get('feature_poll.close'),
-      thanksTitle: l10n.get('feature_poll.thanks_title'),
-      thanksBody: l10n.get('feature_poll.thanks_body'),
-    ),
     style: const FeaturePollStyle(
       accent: AppColors.primary,
       cardBackground: AppColors.cardBackground,
       textPrimary: AppColors.textPrimary,
       textSecondary: AppColors.textSecondary,
       outline: AppColors.separator,
-      cornerRadius: 16,
-      shadowOpacity: 0.06,
     ),
     isPro: () => premium.isPremium,
   );
 }
 
-FeatureSuggestionStrings blwSuggestionStrings(BuildContext context) {
+SuggestionFlowStrings blwSuggestionStrings(BuildContext context) {
   final l10n = AppLocalizations.of(context);
-  return FeatureSuggestionStrings(
-    title: l10n.get('suggest_idea.title'),
-    subtitle: l10n.get('suggest_idea.subtitle'),
+  return SuggestionFlowStrings(
+    step1: l10n.get('poll5.step1'),
+    step2: l10n.get('poll5.step2'),
+    pollTitle: l10n.get('poll5.title'),
+    pollSubtitle: l10n.get('poll5.subtitle'),
+    other: l10n.get('poll5.other'),
+    textTitle: l10n.get('suggest_idea.title'),
+    textSubtitle: l10n.get('suggest_idea.subtitle'),
     placeholder: l10n.get('suggest_idea.placeholder'),
     send: l10n.get('suggest_idea.send'),
-    cancel: l10n.get('suggest_idea.cancel'),
-    successTitle: l10n.get('feature_poll.thanks_title'),
-    successBody: l10n.get('suggest_idea.success_body'),
+    skip: l10n.get('poll5.skip'),
     close: l10n.get('feature_poll.close'),
-    error: l10n.get('suggest_idea.error'),
+    thanksTitle: l10n.get('feature_poll.thanks_title'),
+    thanksBody: l10n.get('suggest_idea.success_body'),
   );
 }
 
-Future<bool> showBlwSuggestion(BuildContext context, String source) => showFeatureSuggestionSheet(
+/// The permanent entry (Tips row): the text step only.
+Future<void> showBlwSuggestion(BuildContext context, String source) => showSuggestionFlowSheet(
       context,
       config: blwPollConfig(context),
       strings: blwSuggestionStrings(context),
       source: source,
+      withPoll: false,
       background: AppColors.background,
     );
 
-/// The card's slot in the Diário feed: empty unless the rule says show.
-class BlwPollSlot extends StatelessWidget {
-  const BlwPollSlot({super.key});
+/// The 5th-open modal, when InterruptionSchedule says this open carries it. Called by the
+/// Diário after its first frame and after a resume that counts as a new open.
+Future<void> maybeShowBlwOpenModal(BuildContext context) async {
+  await Future<void>.delayed(const Duration(milliseconds: 1200));
+  if (!context.mounted) return;
+  final coordinator = InterruptionCoordinator.instance;
+  if (coordinator.pendingLaunchItem() != Interruption.suggestionModal) return;
+  // Only over the Diário itself, never over a paywall, a pushed screen or another sheet:
+  // otherwise it waits for the next open.
+  if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
+  coordinator.markShown(Interruption.suggestionModal);
+  FeaturePollService.instance.onEvent?.call('feature_poll_shown', {'poll_id': 'premium_v2'});
+  await showSuggestionFlowSheet(
+    context,
+    config: blwPollConfig(context),
+    strings: blwSuggestionStrings(context),
+    source: 'open5_modal',
+    withPoll: true,
+    background: AppColors.background,
+  );
+}
+
+/// "Sugerir uma ideia" row: last item of the Tips screen, low-key.
+class BlwSuggestRow extends StatelessWidget {
+  const BlwSuggestRow({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final service = FeaturePollService.instance;
-    return ListenableBuilder(
-      listenable: service,
-      builder: (context, _) {
-        final show = service.shouldShow('premium_v1', isBlocked: false);
-        return AnimatedSize(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-          child: show
-              ? Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                  child: FeaturePollCard(
-                    config: blwPollConfig(context),
-                    onOther: () async {
-                      final sent = await showBlwSuggestion(context, 'poll_other');
-                      if (sent) service.closeAfterOther();
-                    },
-                  ),
-                )
-              : const SizedBox(width: double.infinity),
-        );
-      },
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      identifier: 'tips.suggestIdea',
+      button: true,
+      child: CupertinoButton(
+        padding: EdgeInsets.zero,
+        onPressed: () => showBlwSuggestion(context, 'tips_row'),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8, offset: const Offset(0, 2)),
+            ],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.primaryLight,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(CupertinoIcons.lightbulb_fill, size: 19, color: AppColors.primary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.get('suggest_idea.row'),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                ),
+              ),
+              const Icon(CupertinoIcons.chevron_right, size: 16, color: AppColors.textSecondary),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

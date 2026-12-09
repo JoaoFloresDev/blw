@@ -7,6 +7,7 @@ import '../services/analytics_service.dart';
 import '../services/screen_view_observer.dart';
 import '../widgets/info_block.dart';
 import 'allergens_screen.dart';
+import '../feature_poll/blw_feature_poll.dart';
 
 class TipsScreen extends StatelessWidget {
   const TipsScreen({super.key});
@@ -371,6 +372,9 @@ class TipsScreen extends StatelessWidget {
                   ),
                 ),
 
+                // Permanent suggestion box entry (the Diário's "⋯" is gone).
+                const SizedBox(height: 24),
+                const BlwSuggestRow(),
                 const SizedBox(height: 32),
               ]),
             ),

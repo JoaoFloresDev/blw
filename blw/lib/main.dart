@@ -22,6 +22,7 @@ import 'screens/gallery_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'feature_poll/feature_poll.dart';
 import 'feature_poll/blw_feature_poll.dart';
+import 'services/interruption_schedule.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,12 +37,12 @@ void main() async {
 
   await _configureReviewPrompt();
 
-  // One-tap feature poll (card #375): analytics hook + the session record behind its rule.
+  // Suggestion box: analytics hook + the outbox flush of anything an earlier open queued.
   FeaturePollService.instance.onEvent = AnalyticsService.log;
   try {
-    await FeaturePollService.instance.startSession(appVersion: kBlwAppVersion);
+    await FeaturePollService.instance.startSession();
   } catch (_) {
-    // The poll must never block app startup.
+    // The suggestion box must never block app startup.
   }
 
   // Lock orientation to portrait only
@@ -335,8 +336,15 @@ class _AppWrapperState extends State<AppWrapper> {
   Future<void> _initApp() async {
     final isOnboardingComplete = await StorageService.isOnboardingComplete();
 
-    // Increment app opens counter
-    await AppOpensService.incrementAndGetOpens();
+    // Increment app opens counter; the interruption schedule keys off it.
+    final open = await AppOpensService.incrementAndGetOpens();
+    if (!mounted) return;
+    final premium = context.read<PremiumProvider>();
+    await InterruptionCoordinator.instance.startLaunch(
+      open: open,
+      onboardingDone: isOnboardingComplete,
+      isPremium: () => premium.isPremium,
+    );
 
     if (!mounted) return;
 
@@ -345,9 +353,8 @@ class _AppWrapperState extends State<AppWrapper> {
       _isLoading = false;
     });
 
-    // Review is only requested at the aha moment (a new food celebrated, via
-    // ReviewPrompt) — never on launch, which interrupted users over an empty
-    // diary.
+    // Nothing is shown here: what may appear by itself, and on which open,
+    // lives in InterruptionSchedule (the review only at the aha moment).
   }
 
   void _onOnboardingComplete() {
@@ -409,7 +416,21 @@ class _MainTabScreenState extends State<MainTabScreen> {
       } else {
         ScreenViewObserver.setVisibleTab(name);
       }
+      _checkOpenModal();
     });
+    InterruptionCoordinator.instance.openTick.addListener(_checkOpenModal);
+  }
+
+  @override
+  void dispose() {
+    InterruptionCoordinator.instance.openTick.removeListener(_checkOpenModal);
+    super.dispose();
+  }
+
+  /// The 5th-open suggestion modal, over the Diário only (InterruptionSchedule decides).
+  void _checkOpenModal() {
+    if (!mounted || _selectedIndex != 0) return;
+    maybeShowBlwOpenModal(context);
   }
 
   @override

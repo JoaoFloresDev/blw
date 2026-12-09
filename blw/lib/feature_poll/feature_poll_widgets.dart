@@ -1,440 +1,260 @@
-// Home card of the one-tap feature poll + the lite suggestion sheet — Dart port of
-// GambitCoreKit's FeaturePollCard (UX-DECISIONS.md, 08/12/2026): lightbulb + question +
-// subtitle + X; the 3 options as full-width tinted rows in a per-user shuffled order (never
-// a filled button: the card must not outrank the app's own action); "Outra coisa…" last,
-// outlined, with a chevron. A tap = the answer → "Recebido, obrigado!" for 2.5 s → the card
-// leaves. The once-only showing is spent only when the card is ≥ 50% on screen.
+// Suggestion flow sheet (João 09/12/2026 on b32, UX-DECISIONS.md §E). One bottom sheet with
+// up to three steps:
+//   S1 "1 de 2": "O que você gostaria de ver mais aqui?" — 3 options + "Outros", one tap
+//      answers and slides to S2 (only in the 5th-open modal);
+//   S2 "2 de 2": "O que você gostaria que entregássemos mais no app?" — free text, "Enviar"
+//      and (after S1) "Pular";
+//   Thanks: a green check that draws itself + "Obrigado!", always — a send never fails in
+//      the UI (SuggestionOutbox retries in the background). Auto-closes after 1.8 s.
+// Closable at any point (X or swipe down).
 
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
 import 'feature_poll.dart';
 
-// MARK: - Card
+// MARK: - Strings
 
-class FeaturePollCard extends StatefulWidget {
-  const FeaturePollCard({super.key, required this.config, required this.onOther});
-
-  final FeaturePollConfig config;
-
-  /// Open the suggestion sheet (source "poll_other"); when it sends, call
-  /// `FeaturePollService.instance.closeAfterOther()`.
-  final VoidCallback onOther;
-
-  @override
-  State<FeaturePollCard> createState() => _FeaturePollCardState();
-}
-
-class _FeaturePollCardState extends State<FeaturePollCard> {
-  final FeaturePollService _service = FeaturePollService.instance;
-  late List<FeaturePollOption> _options;
-  ScrollPosition? _position;
-  Timer? _thanksTimer;
-
-  FeaturePollConfig get _config => widget.config;
-  FeaturePollStyle get _style => widget.config.style;
-
-  @override
-  void initState() {
-    super.initState();
-    _options = _service.orderedOptions(_config);
-    _service.addListener(_onService);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _checkVisible());
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _position?.removeListener(_checkVisible);
-    _position = Scrollable.maybeOf(context)?.position;
-    _position?.addListener(_checkVisible);
-    // Tabs in an IndexedStack stay laid out while hidden: re-check when this tab shows.
-    if (Visibility.of(context)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _checkVisible());
-    }
-  }
-
-  @override
-  void dispose() {
-    _thanksTimer?.cancel();
-    _position?.removeListener(_checkVisible);
-    _service.removeListener(_onService);
-    super.dispose();
-  }
-
-  void _onService() {
-    if (!mounted) return;
-    setState(() {});
-    if (_service.phase == FeaturePollPhase.thanks && _thanksTimer == null) {
-      SemanticsService.sendAnnouncement(
-          View.of(context), _config.strings.thanksTitle, Directionality.of(context));
-      // With a screen reader on, the thank-you stays for the session.
-      if (MediaQuery.maybeAccessibleNavigationOf(context) ?? false) return;
-      _thanksTimer = Timer(FeaturePollRule.thanksDuration, _service.finishThanks);
-    }
-  }
-
-  /// Reports the card once at least half of it is on screen.
-  void _checkVisible() {
-    if (!mounted || _service.isCardVisibleThisSession) return;
-    // A route pushed over the tab (paywall, detail, sheet) hides the card.
-    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
-    // A hidden tab of an IndexedStack (laid out, not painted) is not on screen.
-    if (!Visibility.of(context)) return;
-    final box = context.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize || !box.attached) return;
-    final top = box.localToGlobal(Offset.zero).dy;
-    final height = box.size.height;
-    final screen = MediaQuery.sizeOf(context).height;
-    final visible = (top + height).clamp(0, screen) - top.clamp(0, screen);
-    if (height > 0 && visible >= (height * 0.5).clamp(0, 160)) {
-      _service.noteVisible(_config.pollId);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final thanks = _service.phase == FeaturePollPhase.thanks;
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 600),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: _style.cardBackground,
-            borderRadius: BorderRadius.circular(_style.cornerRadius),
-            boxShadow: _style.shadowOpacity > 0
-                ? [BoxShadow(color: Colors.black.withValues(alpha: _style.shadowOpacity), blurRadius: 10, offset: const Offset(0, 4))]
-                : null,
-          ),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: thanks ? _thanksView() : _questionView(),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _questionView() {
-    final s = _config.strings;
-    return Semantics(
-      key: const ValueKey('question'),
-      container: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _iconBox(CupertinoIcons.lightbulb_fill),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(s.title,
-                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: _style.textPrimary)),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(s.subtitle, style: TextStyle(fontSize: 15, color: _style.textSecondary)),
-                  ],
-                ),
-              ),
-              Transform.translate(
-                offset: const Offset(10, -10),
-                child: Semantics(
-                  button: true,
-                  label: s.close,
-                  excludeSemantics: true,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => _service.dismiss(_config.pollId),
-                    child: SizedBox(
-                      width: 44,
-                      height: 44,
-                      child: Icon(CupertinoIcons.xmark, size: 15, color: _style.textSecondary),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          for (var i = 0; i < _options.length; i++) ...[
-            _optionRow(_options[i], i + 1),
-            const SizedBox(height: 8),
-          ],
-          _otherRow(),
-        ],
-      ),
-    );
-  }
-
-  Widget _iconBox(IconData icon) => Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          color: _style.accent.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(icon, size: 18, color: _style.accent),
-      );
-
-  Widget _optionRow(FeaturePollOption option, int position) {
-    return _PressableRow(
-      onTap: () {
-        HapticFeedback.lightImpact();
-        _service.answer(option, position, _config);
-      },
-      decoration: BoxDecoration(
-        color: _style.accent.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(option.title,
-          maxLines: 3,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: _style.accent)),
-    );
-  }
-
-  Widget _otherRow() {
-    return _PressableRow(
-      onTap: () {
-        _service.chooseOther(_options.length + 1, _config);
-        widget.onOther();
-      },
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _style.outline, width: 1),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(_config.strings.other,
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: _style.textSecondary)),
-          ),
-          Icon(CupertinoIcons.chevron_right, size: 15, color: _style.textSecondary),
-        ],
-      ),
-    );
-  }
-
-  Widget _thanksView() {
-    final s = _config.strings;
-    return Semantics(
-      key: const ValueKey('thanks'),
-      container: true,
-      liveRegion: true,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 36,
-            height: 36,
-            child: Icon(CupertinoIcons.checkmark_circle_fill, size: 28, color: _style.accent),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(s.thanksTitle,
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: _style.textPrimary)),
-                const SizedBox(height: 3),
-                Text(s.thanksBody, style: TextStyle(fontSize: 15, color: _style.textSecondary)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Press feedback by tap state only: a drag that starts on a row still scrolls the feed.
-class _PressableRow extends StatefulWidget {
-  const _PressableRow({required this.onTap, required this.decoration, required this.child});
-
-  final VoidCallback onTap;
-  final BoxDecoration decoration;
-  final Widget child;
-
-  @override
-  State<_PressableRow> createState() => _PressableRowState();
-}
-
-class _PressableRowState extends State<_PressableRow> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapCancel: () => setState(() => _pressed = false),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _pressed ? 0.98 : 1,
-          duration: const Duration(milliseconds: 120),
-          child: AnimatedOpacity(
-            opacity: _pressed ? 0.85 : 1,
-            duration: const Duration(milliseconds: 120),
-            child: Container(
-              width: double.infinity,
-              constraints: const BoxConstraints(minHeight: 46),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-              decoration: widget.decoration,
-              alignment: Alignment.centerLeft,
-              child: widget.child,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// MARK: - Suggestion sheet (lite)
-
-class FeatureSuggestionStrings {
-  const FeatureSuggestionStrings({
-    required this.title,
-    required this.subtitle,
+class SuggestionFlowStrings {
+  const SuggestionFlowStrings({
+    required this.step1,
+    required this.step2,
+    required this.pollTitle,
+    required this.pollSubtitle,
+    required this.other,
+    required this.textTitle,
+    required this.textSubtitle,
     required this.placeholder,
     required this.send,
-    required this.cancel,
-    required this.successTitle,
-    required this.successBody,
+    required this.skip,
     required this.close,
-    required this.error,
+    required this.thanksTitle,
+    required this.thanksBody,
   });
 
-  final String title;
-  final String subtitle;
+  final String step1;
+  final String step2;
+  final String pollTitle;
+  final String pollSubtitle;
+  final String other;
+  final String textTitle;
+  final String textSubtitle;
   final String placeholder;
   final String send;
-  final String cancel;
-  final String successTitle;
-  final String successBody;
+  final String skip;
   final String close;
-  final String error;
+  final String thanksTitle;
+  final String thanksBody;
 }
 
-/// Opens the text sheet; resolves true when a suggestion was sent.
-Future<bool> showFeatureSuggestionSheet(
+enum _Step { poll, text, thanks }
+
+/// Opens the flow. [withPoll] = the 5th-open modal (S1 → S2); false = the permanent row (S2).
+Future<void> showSuggestionFlowSheet(
   BuildContext context, {
   required FeaturePollConfig config,
-  required FeatureSuggestionStrings strings,
+  required SuggestionFlowStrings strings,
   required String source,
+  required bool withPoll,
   required Color background,
 }) async {
   FeaturePollService.instance.onEvent?.call('feature_suggestion_opened', {'source': source});
-  final sent = await showModalBottomSheet<bool>(
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    showDragHandle: true,
     backgroundColor: background,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-    builder: (_) => _SuggestionSheet(config: config, strings: strings, source: source),
+    builder: (_) => _SuggestionFlow(config: config, strings: strings, source: source, withPoll: withPoll),
   );
-  return sent ?? false;
 }
 
-class _SuggestionSheet extends StatefulWidget {
-  const _SuggestionSheet({required this.config, required this.strings, required this.source});
+class _SuggestionFlow extends StatefulWidget {
+  const _SuggestionFlow({
+    required this.config,
+    required this.strings,
+    required this.source,
+    required this.withPoll,
+  });
 
   final FeaturePollConfig config;
-  final FeatureSuggestionStrings strings;
+  final SuggestionFlowStrings strings;
   final String source;
+  final bool withPoll;
 
   @override
-  State<_SuggestionSheet> createState() => _SuggestionSheetState();
+  State<_SuggestionFlow> createState() => _SuggestionFlowState();
 }
 
-class _SuggestionSheetState extends State<_SuggestionSheet> {
+class _SuggestionFlowState extends State<_SuggestionFlow> {
+  // MARK: - State
   final TextEditingController _text = TextEditingController();
-  bool _sending = false;
-  bool _sent = false;
-  bool _failed = false;
+  late _Step _step = widget.withPoll ? _Step.poll : _Step.text;
+  late final List<FeaturePollOption> _options =
+      FeaturePollService.instance.orderedOptions(widget.config);
+  Timer? _autoClose;
 
   FeaturePollStyle get _style => widget.config.style;
-  String get _trimmed => _text.text.trim();
-  bool get _canSend => _trimmed.length >= 5 && _trimmed.length <= 1000 && !_sending;
+  SuggestionFlowStrings get _s => widget.strings;
+  bool get _canSend => _text.text.trim().length >= kSuggestionMinLength;
 
   @override
   void dispose() {
+    _autoClose?.cancel();
     _text.dispose();
     super.dispose();
   }
 
-  Future<void> _send() async {
-    if (!_canSend) return;
-    setState(() {
-      _sending = true;
-      _failed = false;
-    });
-    final ok = await FeaturePollService.sendSuggestion(widget.config, _trimmed, widget.source);
-    if (!mounted) return;
-    setState(() {
-      _sending = false;
-      _sent = ok;
-      _failed = !ok;   // the text stays; the button is the retry
-    });
-    if (ok) {
-      FeaturePollService.instance.onEvent?.call('feature_suggestion_sent', {'source': widget.source});
-    }
+  // MARK: - Actions
+  void _answer(String optionId, int position) {
+    HapticFeedback.lightImpact();
+    FeaturePollService.instance.answer(optionId, position, widget.config, source: widget.source);
+    setState(() => _step = _Step.text);
   }
 
+  void _send() {
+    if (!_canSend) return;
+    FeaturePollService.instance.submitText(_text.text, widget.config, source: widget.source);
+    _showThanks();
+  }
+
+  void _showThanks() {
+    FocusScope.of(context).unfocus();
+    HapticFeedback.mediumImpact();
+    setState(() => _step = _Step.thanks);
+    _autoClose = Timer(const Duration(milliseconds: 1800), _close);
+  }
+
+  void _close() {
+    if (mounted) Navigator.of(context).maybePop();
+  }
+
+  // MARK: - View
   @override
   Widget build(BuildContext context) {
-    final s = widget.strings;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-          child: _sent ? _success(s) : _form(s),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, animation) => SlideTransition(
+              position: Tween<Offset>(begin: const Offset(0.25, 0), end: Offset.zero).animate(animation),
+              child: FadeTransition(opacity: animation, child: child),
+            ),
+            layoutBuilder: (current, previous) => Stack(
+              alignment: Alignment.topCenter,
+              children: [...previous, if (current != null) current],
+            ),
+            child: KeyedSubtree(key: ValueKey(_step), child: _stepView()),
+          ),
         ),
       ),
     );
   }
 
-  Widget _form(FeatureSuggestionStrings s) {
+  Widget _stepView() {
+    switch (_step) {
+      case _Step.poll:
+        return _pollView();
+      case _Step.text:
+        return _textView();
+      case _Step.thanks:
+        return _ThanksView(style: _style, title: _s.thanksTitle, body: _s.thanksBody, onTap: _close);
+    }
+  }
+
+  Widget _header({String? caption, required String title, String? subtitle}) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: CupertinoButton(
-            padding: EdgeInsets.zero,
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(s.cancel, style: TextStyle(color: _style.accent, fontSize: 17)),
-          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (caption != null) ...[
+                    Text(caption,
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _style.textSecondary)),
+                    const SizedBox(height: 4),
+                  ],
+                  Text(title,
+                      style: TextStyle(
+                          fontSize: 22, fontWeight: FontWeight.bold, height: 1.2, color: _style.textPrimary)),
+                ],
+              ),
+            ),
+            Semantics(
+              button: true,
+              label: _s.close,
+              child: CupertinoButton(
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(44, 44),
+                onPressed: _close,
+                child: Icon(CupertinoIcons.xmark, size: 17, color: _style.textSecondary),
+              ),
+            ),
+          ],
         ),
-        Text(s.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _style.textPrimary)),
-        const SizedBox(height: 6),
-        Text(s.subtitle, style: TextStyle(fontSize: 15, color: _style.textSecondary)),
+        if (subtitle != null) ...[
+          const SizedBox(height: 6),
+          Text(subtitle, style: TextStyle(fontSize: 15, height: 1.35, color: _style.textSecondary)),
+        ],
+      ],
+    );
+  }
+
+  Widget _pollView() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(caption: _s.step1, title: _s.pollTitle, subtitle: _s.pollSubtitle),
+        const SizedBox(height: 16),
+        for (var i = 0; i < _options.length; i++) ...[
+          _OptionRow(
+            style: _style,
+            title: _options[i].title,
+            onTap: () => _answer(_options[i].id, i),
+          ),
+          const SizedBox(height: 10),
+        ],
+        _OptionRow(
+          style: _style,
+          title: _s.other,
+          chevron: true,
+          onTap: () => _answer(FeaturePollOption.otherId, _options.length),
+        ),
+      ],
+    );
+  }
+
+  Widget _textView() {
+    final afterPoll = widget.withPoll;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(caption: afterPoll ? _s.step2 : null, title: _s.textTitle, subtitle: _s.textSubtitle),
         const SizedBox(height: 14),
         CupertinoTextField(
           controller: _text,
           autofocus: true,
-          minLines: 5,
-          maxLines: 8,
-          maxLength: 1000,
-          placeholder: s.placeholder,
-          placeholderStyle: TextStyle(color: _style.textSecondary.withValues(alpha: 0.8), fontSize: 17),
+          minLines: 4,
+          maxLines: 7,
+          maxLength: kSuggestionMaxLength,
+          placeholder: _s.placeholder,
+          placeholderStyle: TextStyle(color: _style.textSecondary.withValues(alpha: 0.85), fontSize: 17),
           style: TextStyle(color: _style.textPrimary, fontSize: 17),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -444,50 +264,178 @@ class _SuggestionSheetState extends State<_SuggestionSheet> {
           ),
           onChanged: (_) => setState(() {}),
         ),
-        if (_failed) ...[
-          const SizedBox(height: 8),
-          Text(s.error, style: const TextStyle(color: Colors.red, fontSize: 13)),
-        ],
         const SizedBox(height: 14),
-        SizedBox(
-          width: double.infinity,
-          child: CupertinoButton(
-            color: _style.accent,
-            disabledColor: _style.accent.withValues(alpha: 0.4),
-            borderRadius: BorderRadius.circular(14),
-            onPressed: _canSend ? _send : null,
-            child: _sending
-                ? const CupertinoActivityIndicator(color: Colors.white)
-                : Text(s.send, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-          ),
+        CupertinoButton(
+          color: _style.accent,
+          disabledColor: _style.accent.withValues(alpha: 0.4),
+          borderRadius: BorderRadius.circular(14),
+          onPressed: _canSend ? _send : null,
+          child: Text(_s.send,
+              style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
         ),
+        if (afterPoll)
+          CupertinoButton(
+            onPressed: _showThanks,
+            child: Text(_s.skip, style: TextStyle(color: _style.textSecondary, fontSize: 16)),
+          ),
       ],
     );
+  }
+}
+
+// MARK: - Option row
+
+class _OptionRow extends StatefulWidget {
+  const _OptionRow({required this.style, required this.title, required this.onTap, this.chevron = false});
+
+  final FeaturePollStyle style;
+  final String title;
+  final VoidCallback onTap;
+  final bool chevron;
+
+  @override
+  State<_OptionRow> createState() => _OptionRowState();
+}
+
+class _OptionRowState extends State<_OptionRow> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = widget.style;
+    return Semantics(
+      button: true,
+      label: widget.title,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapCancel: () => setState(() => _pressed = false),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _pressed ? 0.98 : 1,
+          duration: const Duration(milliseconds: 120),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 52),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: _pressed ? style.accent.withValues(alpha: 0.08) : style.cardBackground,
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 6, offset: const Offset(0, 2)),
+              ],
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(widget.title,
+                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: style.textPrimary)),
+                ),
+                if (widget.chevron) Icon(CupertinoIcons.chevron_right, size: 16, color: style.textSecondary),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// MARK: - Thanks
+
+class _ThanksView extends StatefulWidget {
+  const _ThanksView({required this.style, required this.title, required this.body, required this.onTap});
+
+  final FeaturePollStyle style;
+  final String title;
+  final String body;
+  final VoidCallback onTap;
+
+  @override
+  State<_ThanksView> createState() => _ThanksViewState();
+}
+
+class _ThanksViewState extends State<_ThanksView> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
   }
 
-  Widget _success(FeatureSuggestionStrings s) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const SizedBox(height: 24),
-        Icon(CupertinoIcons.checkmark_circle_fill, size: 56, color: _style.accent),
-        const SizedBox(height: 14),
-        Text(s.successTitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: _style.textPrimary)),
-        const SizedBox(height: 8),
-        Text(s.successBody, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: _style.textSecondary)),
-        const SizedBox(height: 24),
-        SizedBox(
-          width: double.infinity,
-          child: CupertinoButton(
-            color: _style.accent,
-            borderRadius: BorderRadius.circular(14),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(s.close, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-          ),
+  @override
+  Widget build(BuildContext context) {
+    final circle = CurvedAnimation(parent: _c, curve: const Interval(0, 0.45, curve: Curves.elasticOut));
+    final check = CurvedAnimation(parent: _c, curve: const Interval(0.35, 0.75, curve: Curves.easeOut));
+    final text = CurvedAnimation(parent: _c, curve: const Interval(0.5, 1, curve: Curves.easeOut));
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ScaleTransition(
+              scale: circle,
+              child: Container(
+                width: 76,
+                height: 76,
+                decoration: BoxDecoration(color: widget.style.accent, shape: BoxShape.circle),
+                child: AnimatedBuilder(
+                  animation: check,
+                  builder: (context, child) => CustomPaint(painter: _CheckPainter(check.value)),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            FadeTransition(
+              opacity: text,
+              child: Column(
+                children: [
+                  Text(widget.title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: widget.style.textPrimary)),
+                  const SizedBox(height: 8),
+                  Text(widget.body,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 15, height: 1.35, color: widget.style.textSecondary)),
+                ],
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
+}
+
+/// White checkmark drawn from 0 to [progress].
+class _CheckPainter extends CustomPainter {
+  _CheckPainter(this.progress);
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final path = Path()
+      ..moveTo(size.width * 0.28, size.height * 0.52)
+      ..lineTo(size.width * 0.44, size.height * 0.67)
+      ..lineTo(size.width * 0.73, size.height * 0.36);
+    final metric = path.computeMetrics().first;
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(metric.extractPath(0, metric.length * progress), paint);
+  }
+
+  @override
+  bool shouldRepaint(_CheckPainter old) => old.progress != progress;
 }
