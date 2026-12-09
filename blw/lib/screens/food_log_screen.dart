@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/food_log_provider.dart';
-import '../providers/premium_provider.dart';
 import '../models/food_log.dart';
 import '../models/food.dart';
 import '../data/foods_data.dart';
@@ -17,7 +16,7 @@ import 'add_food_log_screen.dart';
 import 'food_log_detail_screen.dart';
 import 'food_detail_screen.dart';
 import '../widgets/food_icon.dart';
-import '../feature_poll/blw_feature_poll.dart';
+import '../widgets/diary_header.dart';
 
 class FoodLogScreen extends StatelessWidget {
   const FoodLogScreen({super.key});
@@ -137,104 +136,29 @@ class FoodLogScreen extends StatelessWidget {
 
           return CustomScrollView(
             slivers: [
-              // Header with title and add button
+              // Header: title + premium status tag; the PDF export at right
+              // when there is something to export. No "⋯" (João 09/12/2026).
               SliverToBoxAdapter(
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                l10n.foodDiary,
-                                style: const TextStyle(
-                                  fontSize: 34,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.4,
-                                  color: AppColors.textPrimary,
-                                ),
-                              ),
-                              // A subscriber sees the purchase every time the
-                              // app opens, not only inside the paywall.
-                              if (context.watch<PremiumProvider>().isPremium)
-                                PremiumActiveTag(
-                                  onTap: () => showPaywall(
-                                    context,
-                                    source: ScreenNames.diary,
-                                    mode: PaywallMode.owned,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            const BlwMoreButton(),
-                            if (logs.isNotEmpty) const SizedBox(width: 10),
-                            if (logs.isNotEmpty)
-                              CupertinoButton(
-                                padding: EdgeInsets.zero,
-                                onPressed: () => PremiumGate.guard(
-                                  context,
-                                  source: 'pdf_export',
-                                  onUnlocked: () {
-                                    AnalyticsService.pdfExported();
-                                    AnalyticsService.featureUsed('pdf_export',
-                                        source: ScreenNames.diary);
-                                    _exportPdf(context, provider, l10n);
-                                  },
-                                ),
-                                child: Stack(
-                                  clipBehavior: Clip.none,
-                                  children: [
-                                    // Same white-card look as the header
-                                    // buttons on the Foods tab (btn_*.png).
-                                    Container(
-                                      padding: const EdgeInsets.all(7),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(14),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black
-                                                .withValues(alpha: 0.06),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Image.asset(
-                                        'assets/images/btn_pdf.png',
-                                        width: 30,
-                                        height: 30,
-                                        fit: BoxFit.contain,
-                                      ),
-                                    ),
-                                    if (!context
-                                        .watch<PremiumProvider>()
-                                        .isPremium)
-                                      const Positioned(
-                                        top: -6,
-                                        right: -6,
-                                        child: _LockDot(),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                    child: DiaryHeader(
+                      showPdf: logs.isNotEmpty,
+                      onPdf: () => PremiumGate.guard(
+                        context,
+                        source: 'pdf_export',
+                        onUnlocked: () {
+                          AnalyticsService.pdfExported();
+                          AnalyticsService.featureUsed('pdf_export',
+                              source: ScreenNames.diary);
+                          _exportPdf(context, provider, l10n);
+                        },
+                      ),
                     ),
                   ),
                 ),
               ),
-
               // Progress summary (moved from the old Home tab)
               SliverToBoxAdapter(
                 child: Padding(
@@ -247,10 +171,6 @@ class FoodLogScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: _buildTryNext(context, provider, l10n),
               ),
-
-              // One-tap feature poll: after "Experimente", before the log (which grows
-              // without end, so its bottom is never seen).
-              const SliverToBoxAdapter(child: BlwPollSlot()),
 
               // Content
               if (logs.isEmpty)
@@ -781,23 +701,3 @@ class FoodLogScreen extends StatelessWidget {
 // MARK: - Lock indicator
 
 /// Small lock dot rendered over premium-gated icon buttons.
-class _LockDot extends StatelessWidget {
-  const _LockDot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 18,
-      height: 18,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFF9500), Color(0xFFFFB340)],
-        ),
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 1.5),
-      ),
-      child: const Icon(CupertinoIcons.lock_fill, size: 9, color: Colors.white),
-    );
-  }
-}
-

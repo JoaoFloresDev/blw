@@ -1459,12 +1459,13 @@ const Map<String, String> _ptTranslations = {
   'suggest_idea.cancel': 'Cancelar',
   'suggest_idea.success_body': 'Sua ideia já está na lista. Se ela entrar numa versão, você fica sabendo aqui no app.',
   'suggest_idea.error': 'Não deu pra enviar agora. Seu texto continua aqui.',
-  'feature_poll.more': 'Mais',
   'feature_poll.option.weekly_menu': 'Cardápio da semana por idade',
   'feature_poll.option.allergies': 'Alergias',
   'feature_poll.option.more_recipes': 'Mais receitas',
   'onboardingTitleRecipes': 'Receitas para Explorar',
   'onboardingDescRecipes': 'Receitas que ajudam na coordenação motora e na descoberta de novos sabores.',
+  'premiumGetTag': 'SEJA PREMIUM',
+  'premiumGetTagHint': 'Toque para ver os planos Premium',
 };
 
 // English translations
@@ -2569,12 +2570,13 @@ const Map<String, String> _enTranslations = {
   'suggest_idea.cancel': 'Cancel',
   'suggest_idea.success_body': 'Your idea is on the list. If it makes it into a version, you\'ll hear about it here in the app.',
   'suggest_idea.error': 'Couldn\'t send it right now. Your text is still here.',
-  'feature_poll.more': 'More',
   'feature_poll.option.weekly_menu': 'Weekly menu by age',
   'feature_poll.option.allergies': 'Allergies',
   'feature_poll.option.more_recipes': 'More recipes',
   'onboardingTitleRecipes': 'Recipes to Explore',
   'onboardingDescRecipes': 'Recipes that build motor skills and help your baby discover new flavors.',
+  'premiumGetTag': 'GET PREMIUM',
+  'premiumGetTagHint': 'Tap to see Premium plans',
 };
 
 // Spanish translations
@@ -3703,10 +3705,11 @@ const Map<String, String> _esTranslations = {
   'suggest_idea.cancel': 'Cancelar',
   'suggest_idea.success_body': 'Tu idea ya está en la lista. Si llega a una versión, te enterarás aquí en la app.',
   'suggest_idea.error': 'No se pudo enviar ahora. Tu texto sigue aquí.',
-  'feature_poll.more': 'Más',
   'feature_poll.option.weekly_menu': 'Menú semanal por edad',
   'feature_poll.option.allergies': 'Alergias',
   'feature_poll.option.more_recipes': 'Más recetas',
   'onboardingTitleRecipes': 'Recetas para Explorar',
   'onboardingDescRecipes': 'Recetas que ayudan a la coordinación motora y a descubrir nuevos sabores.',
+  'premiumGetTag': 'HAZTE PREMIUM',
+  'premiumGetTagHint': 'Toca para ver los planes Premium',
 };
