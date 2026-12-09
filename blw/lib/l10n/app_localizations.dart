@@ -257,6 +257,8 @@ class AppLocalizations {
   String get onboardingDesc2 => get('onboardingDesc2');
   String get onboardingTitle3 => get('onboardingTitle3');
   String get onboardingDesc3 => get('onboardingDesc3');
+  String get onboardingTitleRecipes => get('onboardingTitleRecipes');
+  String get onboardingDescRecipes => get('onboardingDescRecipes');
   String get getStarted => get('getStarted');
   String get next => get('next');
   String get bestValueBadge => get('bestValueBadge');
@@ -883,10 +885,10 @@ const Map<String, String> _ptTranslations = {
   'foodsTriedOf': '{tried} de {total}',
 
   // Onboarding
-  'onboardingTitle2': 'Descubra Alimentos',
-  'onboardingDesc2': 'Saiba o que oferecer em cada fase, no formato e na textura seguros para a idade do bebê.',
+  'onboardingTitle2': 'Alimentos por Idade',
+  'onboardingDesc2': 'Saiba o que oferecer em cada idade do bebê, no corte e na textura certos.',
   'onboardingTitle3': 'Registre Tudo',
-  'onboardingDesc3': 'Anote a aceitação e as reações e tire fotos para acompanhar a evolução.',
+  'onboardingDesc3': 'Anote o que o bebê provou e como reagiu, com fotos de cada descoberta.',
   'getStarted': 'Começar',
   'next': 'Próximo',
   'bestValueBadge': 'MELHOR VALOR',
@@ -1461,6 +1463,8 @@ const Map<String, String> _ptTranslations = {
   'feature_poll.option.weekly_menu': 'Cardápio da semana por idade',
   'feature_poll.option.allergies': 'Alergias',
   'feature_poll.option.more_recipes': 'Mais receitas',
+  'onboardingTitleRecipes': 'Receitas para Explorar',
+  'onboardingDescRecipes': 'Receitas que ajudam na coordenação motora e na descoberta de novos sabores.',
 };
 
 // English translations
@@ -2008,10 +2012,10 @@ const Map<String, String> _enTranslations = {
   'foodsTriedOf': '{tried} of {total}',
 
   // Onboarding
-  'onboardingTitle2': 'Discover Foods',
-  'onboardingDesc2': 'Learn what to offer at each stage, in shapes and textures that are safe for your baby\'s age.',
-  'onboardingTitle3': 'Record Everything',
-  'onboardingDesc3': 'Note acceptance, reactions, and take photos to track progress.',
+  'onboardingTitle2': 'Foods by Age',
+  'onboardingDesc2': 'Know what to offer at every age, in the right cut and texture for your baby.',
+  'onboardingTitle3': 'Log Everything',
+  'onboardingDesc3': 'Note what your baby tried and how they reacted, with photos of every first.',
   'getStarted': 'Get Started',
   'next': 'Next',
   'bestValueBadge': 'BEST VALUE',
@@ -2569,6 +2573,8 @@ const Map<String, String> _enTranslations = {
   'feature_poll.option.weekly_menu': 'Weekly menu by age',
   'feature_poll.option.allergies': 'Allergies',
   'feature_poll.option.more_recipes': 'More recipes',
+  'onboardingTitleRecipes': 'Recipes to Explore',
+  'onboardingDescRecipes': 'Recipes that build motor skills and help your baby discover new flavors.',
 };
 
 // Spanish translations
@@ -3116,10 +3122,10 @@ const Map<String, String> _esTranslations = {
   'foodsTriedOf': '{tried} de {total}',
 
   // Onboarding
-  'onboardingTitle2': 'Descubre Alimentos',
-  'onboardingDesc2': 'Descubre qué ofrecer en cada etapa, con la forma y la textura seguras para la edad de tu bebé.',
+  'onboardingTitle2': 'Alimentos por Edad',
+  'onboardingDesc2': 'Descubre qué ofrecer en cada edad, con el corte y la textura ideales.',
   'onboardingTitle3': 'Registra Todo',
-  'onboardingDesc3': 'Anota la aceptación y las reacciones y toma fotos para seguir su evolución.',
+  'onboardingDesc3': 'Anota lo que probó tu bebé y cómo reaccionó, con fotos de cada descubrimiento.',
   'getStarted': 'Comenzar',
   'next': 'Siguiente',
   'bestValueBadge': 'MEJOR VALOR',
@@ -3701,4 +3707,6 @@ const Map<String, String> _esTranslations = {
   'feature_poll.option.weekly_menu': 'Menú semanal por edad',
   'feature_poll.option.allergies': 'Alergias',
   'feature_poll.option.more_recipes': 'Más recetas',
+  'onboardingTitleRecipes': 'Recetas para Explorar',
+  'onboardingDescRecipes': 'Recetas que ayudan a la coordinación motora y a descubrir nuevos sabores.',
 };

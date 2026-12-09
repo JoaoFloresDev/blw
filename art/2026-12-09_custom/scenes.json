@@ -1,0 +1,9 @@
+[
+ {
+  "asset": "onb_recipes",
+  "file": "blw/assets/images/onb_recipes.png",
+  "size": "600x600 RGBA",
+  "placement": "blw/lib/screens/onboarding_screen.dart:141-154 (pages list of the onboarding; new _OnboardingPageData with image: 'assets/images/onb_recipes.png' - wired by the coordinator, no Dart touched here)",
+  "subject": "A happy baby in a wooden highchair picking up a soft sweet-potato wedge with its own hand, a small bowl with broccoli, carrot sticks and banana slices on the tray."
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "style_prefix_source": "ART-GUIDE.md §4 (copy in style.txt)",
+ "generations": [
+  {
+   "model": "gpt-image-2",
+   "size": "1024x1024",
+   "quality": "high",
+   "bg": "opaque",
+   "tool": "_GambitStudio/scripts/ai/gen_image.py",
+   "date": "2026-12-09",
+   "id": "onb_recipes_A",
+   "file": "raw/onb_recipes_A.png",
+   "prompt": "Flat 2D vector illustration for a baby food app, warm and cozy, soft rounded organic shapes, flat colors with only very subtle soft same-hue shading, no 3D, no clay, no glossy highlights, no drop shadows, no dark outline around the shapes (shapes are separated by color, with only a few thin detail lines in a deeper tone of the same color). Palette strictly: soft sage green #9BB878, pale leaf green #C3CFA0, deep forest green #396140 (small details only), warm peach skin #F8A664, carrot orange #F4842B, banana yellow #F9CE58, pale butter yellow #F4F3B5, cream #FEF3CD, light wood #CA8B56, deep wood #A95E1E, cocoa brown #6D3C1D (small details only); no blue, no purple, no pink, no red, no grey, no black, no neon green. Every person, baby or character has a friendly cute cartoon face: closed happy curved eyes (or simple dot eyes), a small open smile, round rosy-peach cheeks; never a blank or faceless face, never a silhouette, never photorealistic. One clear subject, centered, large in the frame with a small even margin, the subject does not touch the borders; at most one soft pale butter-yellow organic blob behind the subject and a few tiny sparkles or leaves. Solid uniform pure white (#FFFFFF) background with nothing on it, no shadow on the background, no white outline or sticker border around the subject. No text, no words, no letters, no numbers, no logos, no UI text. Subject: a happy baby sitting in a light wooden highchair, seen from the front, proudly holding up one steamed broccoli floret in a little raised fist, the other little hand reaching into a small cream bowl of colorful diced food (orange sweet potato cubes, green peas, yellow corn) that sits on the cream highchair tray, one orange sweet-potato wedge lying on the tray. The baby has a big round head, a small tuft of deep forest green hair, closed happy curved eyes, a small open laughing smile, round rosy-peach cheeks, warm peach skin, and wears a sage green shirt with a banana-yellow bib. One soft pale butter-yellow organic blob behind the baby and the highchair, three tiny sparkles.",
+   "verdict": "not installed - the highchair legs run off the bottom border (hard cut over the gradient), white slivers left beside the legs after the key, and the bowl shows peas and corn kernels (small round pieces, wrong picture for a baby-led weaning app)"
+  },
+  {
+   "model": "gpt-image-2",
+   "size": "1024x1024",
+   "quality": "high",
+   "bg": "opaque",
+   "tool": "_GambitStudio/scripts/ai/gen_image.py",
+   "date": "2026-12-09",
+   "id": "onb_recipes_B",
+   "file": "raw/onb_recipes_B.png",
+   "prompt": "Flat 2D vector illustration for a baby food app, warm and cozy, soft rounded organic shapes, flat colors with only very subtle soft same-hue shading, no 3D, no clay, no glossy highlights, no drop shadows, no dark outline around the shapes (shapes are separated by color, with only a few thin detail lines in a deeper tone of the same color). Palette strictly: soft sage green #9BB878, pale leaf green #C3CFA0, deep forest green #396140 (small details only), warm peach skin #F8A664, carrot orange #F4842B, banana yellow #F9CE58, pale butter yellow #F4F3B5, cream #FEF3CD, light wood #CA8B56, deep wood #A95E1E, cocoa brown #6D3C1D (small details only); no blue, no purple, no pink, no red, no grey, no black, no neon green. Every person, baby or character has a friendly cute cartoon face: closed happy curved eyes (or simple dot eyes), a small open smile, round rosy-peach cheeks; never a blank or faceless face, never a silhouette, never photorealistic. One clear subject, centered, large in the frame with a small even margin, the subject does not touch the borders; at most one soft pale butter-yellow organic blob behind the subject and a few tiny sparkles or leaves. Solid uniform pure white (#FFFFFF) background with nothing on it, no shadow on the background, no white outline or sticker border around the subject. No text, no words, no letters, no numbers, no logos, no UI text. Subject: a happy baby sitting in a light wooden highchair, three-quarter view, leaning a little forward and picking up one soft orange sweet-potato wedge from the cream highchair tray with its own little hand, a small cream bowl with a broccoli floret, carrot sticks and banana slices next to it on the tray. The baby has a big round head, a small tuft of deep forest green hair, closed happy curved eyes, a small open laughing smile, round rosy-peach cheeks, warm peach skin, and wears a sage green shirt with a banana-yellow bib. One soft pale butter-yellow organic blob behind the baby and the highchair, two small green leaves and three tiny sparkles around.",
+   "verdict": "WINNER - installed as blw/assets/images/onb_recipes.png (key.py -> finish.py -> sips -z 600 600)"
+  }
+ ],
+ "failed_calls": [
+  {
+   "date": "2026-12-09",
+   "args": "--bg transparent (A and B)",
+   "result": "HTTP 400 'Transparent background is not supported for this model.' - no image generated"
+  }
+ ],
+ "pipeline": [
+  "scripts/ai/key.py raw/onb_recipes_B.png keyed/onb_recipes.png",
+  "finish.py keyed/onb_recipes.png fit/onb_recipes_fit.png",
+  "sips -z 600 600 fit/onb_recipes_fit.png --out blw/assets/images/onb_recipes.png"
+ ],
+ "cost": "2 generations, about US$ 0.40"
+}

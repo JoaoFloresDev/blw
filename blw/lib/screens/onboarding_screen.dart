@@ -22,7 +22,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// At most 3 pages (lab rule), then the closable paywall slides in. The
   /// safety guidance lives in context (Tips + each food's safety card), not
   /// in the onboarding.
-  static const List<String> _stepIds = ['foods', 'log'];
+  static const List<String> _stepIds = ['foods', 'recipes', 'log'];
   static int get _featurePageCount => _stepIds.length;
 
   // MARK: - Properties
@@ -144,6 +144,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         image: 'assets/images/onb2.png',
         title: l10n.onboardingTitle2,
         description: l10n.onboardingDesc2,
+      ),
+      _OnboardingPageData(
+        icon: CupertinoIcons.book_fill,
+        image: 'assets/images/onb_recipes.png',
+        title: l10n.onboardingTitleRecipes,
+        description: l10n.onboardingDescRecipes,
       ),
       _OnboardingPageData(
         icon: CupertinoIcons.camera_fill,
@@ -318,12 +324,21 @@ class _OnboardingFeaturePageState extends State<_OnboardingFeaturePage>
             child: Text(
               widget.data.description,
               textAlign: TextAlign.center,
+              // w600 at full white + a soft black shadow: João (09/12/2026)
+              // found the w400 / 92% subtitle hard to read on the green.
               style: TextStyle(
                 fontSize: 17,
-                fontWeight: FontWeight.w400,
-                color: Colors.white.withValues(alpha: 0.92),
-                height: 1.5,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+                height: 1.4,
                 letterSpacing: -0.2,
+                shadows: [
+                  Shadow(
+                    color: Colors.black.withValues(alpha: 0.18),
+                    blurRadius: 4,
+                    offset: const Offset(0, 1),
+                  ),
+                ],
               ),
             ),
           ),
