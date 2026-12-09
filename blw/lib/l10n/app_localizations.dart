@@ -1460,6 +1460,25 @@ const Map<String, String> _ptTranslations = {
       'Café, mate, chimarrão, chá preto e chá verde têm cafeína e atrapalham a absorção de ferro e cálcio: nada até os 2 anos, nem \'só um pouquinho\' no café com leite. Chás de ervas (camomila, erva-cidreira, hortelã) podem a partir dos 6 meses, sem açúcar e sem mel, desde que não substituam água, leite ou refeição.',
   'safety_cafe_cha':
       'Café com leite não é bebida de criança: o Guia Alimentar não recomenda antes dos 2 anos.',
+  // One-tap feature poll + "Sugerir uma ideia" (card #375, 08/12/2026)
+  'feature_poll.title': 'O que você quer ver primeiro?',
+  'feature_poll.subtitle': 'Um toque responde. Quem usa decide o que vem depois.',
+  'feature_poll.other': 'Outra coisa…',
+  'feature_poll.close': 'Fechar',
+  'feature_poll.thanks_title': 'Recebido, obrigado!',
+  'feature_poll.thanks_body': 'Sua resposta entra na conta da próxima versão.',
+  'suggest_idea.row': 'Sugerir uma ideia',
+  'suggest_idea.title': 'Ajude a decidir o que vem por aí',
+  'suggest_idea.subtitle': 'A gente lê cada sugestão. As melhores entram nas próximas versões.',
+  'suggest_idea.placeholder': 'Conte o que faria diferença no seu dia a dia',
+  'suggest_idea.send': 'Enviar ideia',
+  'suggest_idea.cancel': 'Cancelar',
+  'suggest_idea.success_body': 'Sua ideia já está na lista. Se ela entrar numa versão, você fica sabendo aqui no app.',
+  'suggest_idea.error': 'Não deu pra enviar agora. Seu texto continua aqui.',
+  'feature_poll.more': 'Mais',
+  'feature_poll.option.weekly_menu': 'Cardápio da semana por idade',
+  'feature_poll.option.allergies': 'Alergias',
+  'feature_poll.option.more_recipes': 'Mais receitas',
 };
 
 // English translations
@@ -2557,6 +2576,25 @@ const Map<String, String> _enTranslations = {
       'Coffee, maté, black and green tea contain caffeine and reduce iron and calcium absorption: none until age 2, not even a splash in milky coffee. Herbal teas (chamomile, lemon balm, mint) are fine from 6 months, without sugar or honey, as long as they don\'t replace water, milk or meals.',
   'safety_cafe_cha':
       'Milky coffee is not a children\'s drink: Brazil\'s dietary guide advises against it before age 2.',
+  // One-tap feature poll + "Sugerir uma ideia" (card #375, 08/12/2026)
+  'feature_poll.title': 'What do you want to see first?',
+  'feature_poll.subtitle': 'One tap answers. The people who use it decide what comes next.',
+  'feature_poll.other': 'Something else…',
+  'feature_poll.close': 'Close',
+  'feature_poll.thanks_title': 'Got it, thank you!',
+  'feature_poll.thanks_body': 'Your answer counts toward the next version.',
+  'suggest_idea.row': 'Suggest an idea',
+  'suggest_idea.title': 'Help decide what\'s next',
+  'suggest_idea.subtitle': 'We read every suggestion. The best ones make it into future versions.',
+  'suggest_idea.placeholder': 'Tell us what would make a difference in your day',
+  'suggest_idea.send': 'Send idea',
+  'suggest_idea.cancel': 'Cancel',
+  'suggest_idea.success_body': 'Your idea is on the list. If it makes it into a version, you\'ll hear about it here in the app.',
+  'suggest_idea.error': 'Couldn\'t send it right now. Your text is still here.',
+  'feature_poll.more': 'More',
+  'feature_poll.option.weekly_menu': 'Weekly menu by age',
+  'feature_poll.option.allergies': 'Allergies',
+  'feature_poll.option.more_recipes': 'More recipes',
 };
 
 // Spanish translations
@@ -3678,4 +3716,23 @@ const Map<String, String> _esTranslations = {
       'El café, el mate, el té negro y el té verde llevan cafeína y dificultan la absorción de hierro y calcio: nada hasta los 2 años, ni \'un poquito\' en el café con leche. Las infusiones de hierbas (manzanilla, melisa, menta) se pueden desde los 6 meses, sin azúcar ni miel, siempre que no sustituyan al agua, la leche o las comidas.',
   'safety_cafe_cha':
       'El café con leche no es bebida infantil: la guía alimentaria de Brasil lo desaconseja antes de los 2 años.',
+  // One-tap feature poll + "Sugerir uma ideia" (card #375, 08/12/2026)
+  'feature_poll.title': '¿Qué quieres ver primero?',
+  'feature_poll.subtitle': 'Un toque responde. Quien la usa decide lo que viene después.',
+  'feature_poll.other': 'Otra cosa…',
+  'feature_poll.close': 'Cerrar',
+  'feature_poll.thanks_title': '¡Recibido, gracias!',
+  'feature_poll.thanks_body': 'Tu respuesta cuenta para la próxima versión.',
+  'suggest_idea.row': 'Sugerir una idea',
+  'suggest_idea.title': 'Ayúdanos a decidir lo que viene',
+  'suggest_idea.subtitle': 'Leemos cada sugerencia. Las mejores llegan en las próximas versiones.',
+  'suggest_idea.placeholder': 'Cuéntanos qué marcaría la diferencia en tu día a día',
+  'suggest_idea.send': 'Enviar idea',
+  'suggest_idea.cancel': 'Cancelar',
+  'suggest_idea.success_body': 'Tu idea ya está en la lista. Si llega a una versión, te enterarás aquí en la app.',
+  'suggest_idea.error': 'No se pudo enviar ahora. Tu texto sigue aquí.',
+  'feature_poll.more': 'Más',
+  'feature_poll.option.weekly_menu': 'Menú semanal por edad',
+  'feature_poll.option.allergies': 'Alergias',
+  'feature_poll.option.more_recipes': 'Más recetas',
 };

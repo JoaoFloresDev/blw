@@ -19,6 +19,8 @@ import 'screens/foods_screen.dart';
 import 'screens/food_log_screen.dart';
 import 'screens/gallery_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'feature_poll/feature_poll.dart';
+import 'feature_poll/blw_feature_poll.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +32,14 @@ void main() async {
   }
 
   await _configureReviewPrompt();
+
+  // One-tap feature poll (card #375): analytics hook + the session record behind its rule.
+  FeaturePollService.instance.onEvent = AnalyticsService.log;
+  try {
+    await FeaturePollService.instance.startSession(appVersion: kBlwAppVersion);
+  } catch (_) {
+    // The poll must never block app startup.
+  }
 
   // Lock orientation to portrait only
   await SystemChrome.setPreferredOrientations([
