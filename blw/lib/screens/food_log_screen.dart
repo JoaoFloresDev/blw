@@ -17,6 +17,7 @@ import 'add_food_log_screen.dart';
 import 'food_log_detail_screen.dart';
 import 'food_detail_screen.dart';
 import '../widgets/food_icon.dart';
+import '../feature_poll/blw_feature_poll.dart';
 
 class FoodLogScreen extends StatelessWidget {
   const FoodLogScreen({super.key});
@@ -174,6 +175,8 @@ class FoodLogScreen extends StatelessWidget {
                         ),
                         Row(
                           children: [
+                            const BlwMoreButton(),
+                            if (logs.isNotEmpty) const SizedBox(width: 10),
                             if (logs.isNotEmpty)
                               CupertinoButton(
                                 padding: EdgeInsets.zero,
@@ -244,6 +247,10 @@ class FoodLogScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: _buildTryNext(context, provider, l10n),
               ),
+
+              // One-tap feature poll: after "Experimente", before the log (which grows
+              // without end, so its bottom is never seen).
+              const SliverToBoxAdapter(child: BlwPollSlot()),
 
               // Content
               if (logs.isEmpty)

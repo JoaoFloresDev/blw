@@ -25,6 +25,9 @@ class AnalyticsService {
     }
   }
 
+  /// Events named by a module (feature poll: feature_poll_*, feature_suggestion_*).
+  static Future<void> log(String name, Map<String, Object> params) => _log(name, params);
+
   static Future<void> screen(String name) async {
     if (kDebugMode) return;
     try {
