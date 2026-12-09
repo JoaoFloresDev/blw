@@ -259,6 +259,10 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
     // Logged here (not in showPaywall) so the onboarding paywall, which embeds
     // this view directly without the modal helper, is counted too.
     AnalyticsService.paywallShown(widget.source);
+    if (!premium.isLoading && !premium.hasProducts) {
+      // Shown without prices: the launch load failed (offline, store down).
+      AnalyticsService.paywallProductsFailed('not_loaded', source: widget.source);
+    }
   }
 
   @override
@@ -298,6 +302,10 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
   Future<void> _purchase(PremiumProvider premium) async {
     final product = _selectedProduct(premium);
     if (product == null) {
+      AnalyticsService.paywallProductsFailed(
+        'unavailable_on_tap',
+        source: widget.source,
+      );
       _showUnavailable();
       return;
     }

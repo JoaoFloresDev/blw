@@ -54,8 +54,15 @@ class AnalyticsService {
   /// [source] identifies which gate opened the paywall: diary_add, home_add,
   /// food_detail_add, log_edit, gallery_log, recipes, pdf_export, photo_limit,
   /// onboarding.
-  static Future<void> paywallShown(String source) =>
-      _log('paywall_shown', {'source': source});
+  static Future<void> paywallShown(String source) {
+    paywallSource = source;
+    return _log('paywall_shown', {'source': source});
+  }
+
+  /// Source of the paywall on screen (or last shown), so purchase outcomes
+  /// that arrive on the StoreKit stream carry it too. 'launch' until a
+  /// paywall is shown (the product load runs at app start).
+  static String paywallSource = 'launch';
 
   static Future<void> paywallDismissed(String source) =>
       _log('paywall_dismissed', {'source': source});
@@ -68,10 +75,57 @@ class AnalyticsService {
 
   static Future<void> purchaseRestored() => _log('purchase_restored');
 
-  /// The native payment sheet ended without a purchase.
-  /// [reason] is 'canceled' (user dismissed) or 'error' (payment failed).
-  static Future<void> purchaseAbandoned(String reason) =>
-      _log('purchase_abandoned', {'reason': reason});
+  /// The native payment sheet ended without a purchase. Taxonomy §2.4:
+  /// [reason] is 'cancelled' (the user dismissed the sheet — never a failure),
+  /// 'failed' (a real StoreKit error, with [errorCode]) or 'pending'.
+  static Future<void> purchaseAbandoned(
+    String reason, {
+    String? productId,
+    String? errorCode,
+  }) => _log('purchase_abandoned', {
+    'reason': reason,
+    'source': paywallSource,
+    if (productId != null) 'product_id': productId,
+    if (errorCode != null) 'error_code': errorCode,
+  });
+
+  /// The user dismissed the native payment sheet. Its own event so a cancel
+  /// never reads as a failure (LEARNINGS #152).
+  static Future<void> purchaseCancelled({String? productId}) async {
+    await purchaseAbandoned('cancelled', productId: productId);
+    await _log('purchase_cancelled', {
+      'source': paywallSource,
+      if (productId != null) 'product_id': productId,
+    });
+  }
+
+  /// A real StoreKit error during a purchase (never a user cancel). Also
+  /// closes the funnel as purchase_abandoned{reason: failed}, so
+  /// started = success + abandoned.
+  static Future<void> purchaseFailed(String errorCode, {String? productId}) async {
+    final code = _code(errorCode);
+    await purchaseAbandoned('failed', productId: productId, errorCode: code);
+    await _log('purchase_failed', {
+      'source': paywallSource,
+      'error_code': code,
+      if (productId != null) 'product_id': productId,
+    });
+  }
+
+  /// The plans could not be loaded (store unavailable, query error, missing
+  /// ids) or the paywall was shown / tapped without them.
+  static Future<void> paywallProductsFailed(String errorCode, {String? source}) =>
+      _log('paywall_products_failed', {
+        'source': source ?? paywallSource,
+        'error_code': _code(errorCode),
+        'attempt': 1,
+      });
+
+  /// GA4 caps a param value at 100 characters.
+  static String _code(String raw) {
+    final code = raw.isEmpty ? 'unknown' : raw;
+    return code.length > 100 ? code.substring(0, 100) : code;
+  }
 
   /// Where the user went right after abandoning the payment sheet:
   /// 'retried' (tapped the CTA again), 'closed_paywall', 'left_app'

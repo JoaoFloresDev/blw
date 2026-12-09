@@ -31,4 +31,27 @@ class CrashReporting {
       developer.log('crashlytics setup failed', error: e);
     }
   }
+
+  // MARK: - Non-fatal
+
+  /// A StoreKit error (price load, purchase — never a user cancel) as a
+  /// non-fatal, so purchase problems show in Crashlytics next to the
+  /// purchase_failed / paywall_products_failed events. Never throws.
+  static Future<void> nonFatal(
+    Object error, {
+    StackTrace? stack,
+    required String reason,
+  }) async {
+    if (Firebase.apps.isEmpty) return;
+    try {
+      await FirebaseCrashlytics.instance.recordError(
+        error,
+        stack ?? StackTrace.current,
+        reason: reason,
+        fatal: false,
+      );
+    } catch (e) {
+      developer.log('crashlytics non-fatal drop: $reason', error: e);
+    }
+  }
 }
