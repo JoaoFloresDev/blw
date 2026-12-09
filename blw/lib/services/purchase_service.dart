@@ -65,6 +65,12 @@ class PurchaseService {
 
   Future<void> restore() => _iap.restorePurchases();
 
+  /// StoreKit 2 restore replays `Transaction.currentEntitlements` (active or
+  /// in the billing grace period, never expired or refunded); StoreKit 1
+  /// restore replays every past transaction.
+  bool get restoreListsCurrentEntitlements =>
+      InAppPurchaseStoreKitPlatform.isStoreKit2Enabled;
+
   Future<void> complete(PurchaseDetails purchase) async {
     if (purchase.pendingCompletePurchase) {
       await _iap.completePurchase(purchase);

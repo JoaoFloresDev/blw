@@ -17,6 +17,26 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 /// so a paying user is never locked out by data we can't read.
 class TransactionValidity {
   // MARK: - Public API
+  /// Whether [purchase] grants premium. A `restored` transaction under
+  /// StoreKit 2 comes from `Transaction.currentEntitlements`, which Apple
+  /// already filtered (no expired, no refunded) and which KEEPS a
+  /// subscription in its billing grace period even though its expiresDate
+  /// has passed — so only a revocation can refuse it. Everything else (the
+  /// `purchased` replays of Transaction.updates) needs [isActive].
+  /// Gate: test/entitlement_never_lose_premium_test.dart (e).
+  static bool grantsAccess(
+    PurchaseDetails purchase, {
+    required bool restoreListsCurrentEntitlements,
+    DateTime? now,
+  }) {
+    if (purchase.status == PurchaseStatus.restored &&
+        restoreListsCurrentEntitlements) {
+      final payload = _payload(purchase.verificationData);
+      return payload == null || _millis(payload['revocationDate']) == null;
+    }
+    return isActive(purchase, now: now);
+  }
+
   static bool isActive(PurchaseDetails purchase, {DateTime? now}) {
     final payload = _payload(purchase.verificationData);
     if (payload == null) return true;

@@ -182,11 +182,17 @@ class PremiumProvider extends ChangeNotifier {
           // A replayed, expired or refunded transaction (Transaction.updates
           // on a fresh install) must not unlock nor close the paywall. The
           // purchase the user just made is trusted as is, so a wrong device
-          // clock can never lock out someone who paid. Never downgrades:
-          // a stored premium is left alone either way.
+          // clock can never lock out someone who paid, and a restore lists
+          // only what Apple still entitles (grace period included). Never
+          // downgrades: a stored premium is left alone either way.
           final grants =
               PurchaseService.entitlementIds.contains(purchase.productID) &&
-              (userPurchase || TransactionValidity.isActive(purchase));
+              (userPurchase ||
+                  TransactionValidity.grantsAccess(
+                    purchase,
+                    restoreListsCurrentEntitlements:
+                        _service.restoreListsCurrentEntitlements,
+                  ));
           if (grants) {
             _unlockedByRestore =
                 purchase.status == PurchaseStatus.restored ||

@@ -29,7 +29,10 @@ class StorageService {
     }
   }
 
-  static Future<void> setPremiumStatus(bool isPremium, {DateTime? expiry}) async {
+  static Future<void> setPremiumStatus(
+    bool isPremium, {
+    DateTime? expiry,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_isPremiumKey, isPremium);
     if (expiry != null) {
@@ -39,20 +42,10 @@ class StorageService {
 
   static Future<bool> isPremium() async {
     final prefs = await SharedPreferences.getInstance();
-    final isPremium = prefs.getBool(_isPremiumKey) ?? false;
-
-    if (!isPremium) return false;
-
-    final expiryString = prefs.getString(_premiumExpiryKey);
-    if (expiryString != null) {
-      final expiry = DateTime.parse(expiryString);
-      if (DateTime.now().isAfter(expiry)) {
-        await prefs.setBool(_isPremiumKey, false);
-        return false;
-      }
-    }
-
-    return true;
+    // Never downgraded here (RULES "Entitlement" rule 4): a stored premium
+    // flag only grows. A leftover premium_expiry is ignored — a renewed
+    // subscription keeps an old date and must not lose premium on launch.
+    return prefs.getBool(_isPremiumKey) ?? false;
   }
 
   static Future<DateTime?> getPremiumExpiry() async {
