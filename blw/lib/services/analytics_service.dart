@@ -38,9 +38,11 @@ class AnalyticsService {
 
   /// Fired once per feature page (0-based) so drop-off inside the
   /// onboarding is measurable; the paywall step logs paywall_shown instead.
-  static Future<void> onboardingStepViewed(int step) =>
-      // String value: GA4 custom dimensions only capture string params.
-      _log('onboarding_step_viewed', {'step': '$step'});
+  /// [stepId] names the page (foods / log) so the funnel survives page
+  /// reorders — since 12/2026 the onboarding has 2 pages, not 4.
+  static Future<void> onboardingStepViewed(int step, String stepId) =>
+      // String values: GA4 custom dimensions only capture string params.
+      _log('onboarding_step_viewed', {'step': '$step', 'step_id': stepId});
 
   static Future<void> onboardingCompleted() => _log('onboarding_completed');
 

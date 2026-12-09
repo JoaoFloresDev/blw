@@ -4,6 +4,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import '../services/analytics_service.dart';
 import '../services/purchase_service.dart';
 import '../services/storage_service.dart';
+import '../services/transaction_validity.dart';
 
 /// Owns the premium entitlement state for the whole app.
 /// Backed by [PurchaseService] (native StoreKit). Persists the unlocked
@@ -22,7 +23,7 @@ class PremiumProvider extends ChangeNotifier {
   static const Duration _restoreGrace = Duration(seconds: 2);
 
   // MARK: - Properties
-  final PurchaseService _service = PurchaseService.instance;
+  final PurchaseService _service;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   Completer<bool>? _restoreCompleter;
 
@@ -32,6 +33,11 @@ class PremiumProvider extends ChangeNotifier {
   bool _purchasePending = false;
   bool _isRestoring = false;
   bool _unlockedByRestore = false;
+  bool _unlockedByUserPurchase = false;
+
+  /// Product of the purchase the user started with [buy], until StoreKit
+  /// answers. Only that purchase may unlock without the validity check.
+  String? _purchaseInFlight;
   int _abandonCount = 0;
   List<ProductDetails> _products = [];
   Map<String, FreeTrialOffer> _eligibleTrials = {};
@@ -45,6 +51,10 @@ class PremiumProvider extends ChangeNotifier {
   /// True when the latest unlock came from a restore, not a new purchase.
   bool get unlockedByRestore => _unlockedByRestore;
 
+  /// True only when the latest unlock is a purchase the user started here —
+  /// the only case the paywall may log as purchase_success.
+  bool get unlockedByUserPurchase => _unlockedByUserPurchase;
+
   /// Bumped every time the native payment sheet ends without a purchase,
   /// so the paywall UI can watch where the user goes next.
   int get abandonCount => _abandonCount;
@@ -55,7 +65,8 @@ class PremiumProvider extends ChangeNotifier {
   ProductDetails? get yearlyProduct => _productById(PurchaseService.yearlyId);
 
   // MARK: - Lifecycle
-  PremiumProvider() {
+  PremiumProvider({PurchaseService? service})
+    : _service = service ?? PurchaseService.instance {
     _init();
   }
 
@@ -80,11 +91,13 @@ class PremiumProvider extends ChangeNotifier {
 
   Future<void> buy(ProductDetails product) async {
     _purchasePending = true;
+    _purchaseInFlight = product.id;
     notifyListeners();
     try {
       await _service.buy(product);
     } catch (_) {
       _purchasePending = false;
+      _purchaseInFlight = null;
       notifyListeners();
     }
   }
@@ -163,13 +176,29 @@ class PremiumProvider extends ChangeNotifier {
           break;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
-          if (PurchaseService.entitlementIds.contains(purchase.productID)) {
+          final userPurchase =
+              purchase.status == PurchaseStatus.purchased &&
+              purchase.productID == _purchaseInFlight;
+          // A replayed, expired or refunded transaction (Transaction.updates
+          // on a fresh install) must not unlock nor close the paywall. The
+          // purchase the user just made is trusted as is, so a wrong device
+          // clock can never lock out someone who paid. Never downgrades:
+          // a stored premium is left alone either way.
+          final grants =
+              PurchaseService.entitlementIds.contains(purchase.productID) &&
+              (userPurchase || TransactionValidity.isActive(purchase));
+          if (grants) {
             _unlockedByRestore =
                 purchase.status == PurchaseStatus.restored ||
                 _restoreCompleter != null;
+            _unlockedByUserPurchase = userPurchase && !_unlockedByRestore;
             await _unlock();
           }
-          _purchasePending = false;
+          if (grants || userPurchase || _purchaseInFlight == null) {
+            _purchasePending = false;
+            _purchaseInFlight = null;
+          }
+          // Always finished, valid or not, so StoreKit stops replaying it.
           await _service.complete(purchase);
           break;
         case PurchaseStatus.error:
@@ -179,6 +208,7 @@ class PremiumProvider extends ChangeNotifier {
           );
           _abandonCount++;
           _purchasePending = false;
+          _purchaseInFlight = null;
           await _service.complete(purchase);
           break;
       }
