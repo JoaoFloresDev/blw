@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import '../l10n/app_localizations.dart';
 import '../services/analytics_service.dart';
 import '../services/storage_service.dart';
+import '../services/interruption_schedule.dart';
 import '../widgets/paywall_view.dart';
 import '../services/screen_view_observer.dart';
 
@@ -105,6 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // 79 of 318 people saw it twice). The root reads this flag only at
     // launch, so writing it here does not pull the paywall away.
     StorageService.setOnboardingComplete();
+    InterruptionCoordinator.instance.markShown(Interruption.onboardingPaywall);
     Navigator.of(context).push(
       _slideRoute(
         name: ScreenNames.paywall,

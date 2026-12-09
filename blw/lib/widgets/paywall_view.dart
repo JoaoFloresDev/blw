@@ -1,3 +1,4 @@
+import '../services/interruption_schedule.dart';
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
@@ -26,6 +27,7 @@ Future<bool> showPaywall(
   String source = 'unknown',
   PaywallMode mode = PaywallMode.offer,
 }) async {
+  InterruptionCoordinator.instance.markShown(Interruption.userPaywall);
   await Navigator.of(context, rootNavigator: true).push(
     CupertinoPageRoute(
       settings: RouteSettings(
