@@ -22,7 +22,6 @@ import 'screens/gallery_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'feature_poll/feature_poll.dart';
 import 'feature_poll/blw_feature_poll.dart';
-import 'services/interruption_schedule.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -336,15 +335,11 @@ class _AppWrapperState extends State<AppWrapper> {
   Future<void> _initApp() async {
     final isOnboardingComplete = await StorageService.isOnboardingComplete();
 
-    // Increment app opens counter; the interruption schedule keys off it.
+    // Increment app opens counter; the 5th-open suggestion modal keys off it.
     final open = await AppOpensService.incrementAndGetOpens();
-    if (!mounted) return;
-    final premium = context.read<PremiumProvider>();
-    await InterruptionCoordinator.instance.startLaunch(
-      open: open,
-      onboardingDone: isOnboardingComplete,
-      isPremium: () => premium.isPremium,
-    );
+    FeaturePollService.instance
+      ..launchOpen = open
+      ..onboardingDoneBeforeLaunch = isOnboardingComplete;
 
     if (!mounted) return;
 
@@ -353,8 +348,9 @@ class _AppWrapperState extends State<AppWrapper> {
       _isLoading = false;
     });
 
-    // Nothing is shown here: what may appear by itself, and on which open,
-    // lives in InterruptionSchedule (the review only at the aha moment).
+    // Review is only requested at the aha moment (a new food celebrated, via
+    // ReviewPrompt) — never on launch, which interrupted users over an empty
+    // diary.
   }
 
   void _onOnboardingComplete() {
@@ -418,16 +414,9 @@ class _MainTabScreenState extends State<MainTabScreen> {
       }
       _checkOpenModal();
     });
-    InterruptionCoordinator.instance.openTick.addListener(_checkOpenModal);
   }
 
-  @override
-  void dispose() {
-    InterruptionCoordinator.instance.openTick.removeListener(_checkOpenModal);
-    super.dispose();
-  }
-
-  /// The 5th-open suggestion modal, over the Diário only (InterruptionSchedule decides).
+  /// The 5th-open suggestion modal, over the Diário only (OpenModalRule decides).
   void _checkOpenModal() {
     if (!mounted || _selectedIndex != 0) return;
     maybeShowBlwOpenModal(context);

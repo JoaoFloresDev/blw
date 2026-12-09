@@ -1,6 +1,6 @@
 // BLW's suggestion box (João 09/12/2026 on b32): the 5th-open modal (S1 poll → S2 text →
 // thanks) and the permanent "Sugerir uma ideia" row at the bottom of the Tips screen. When the
-// modal may appear is decided by InterruptionSchedule (services/interruption_schedule.dart).
+// modal may appear: OpenModalRule (feature_poll.dart).
 // Decisions: reports/2026-12-09_b33/UX-DECISIONS.md §E.
 
 import 'dart:async';
@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../main.dart';
 import '../providers/premium_provider.dart';
-import '../services/interruption_schedule.dart';
+import '../widgets/paywall_view.dart';
 import 'feature_poll.dart';
 import 'feature_poll_widgets.dart';
 
@@ -74,17 +74,23 @@ Future<void> showBlwSuggestion(BuildContext context, String source) => showSugge
       background: AppColors.background,
     );
 
-/// The 5th-open modal, when InterruptionSchedule says this open carries it. Called by the
-/// Diário after its first frame and after a resume that counts as a new open.
+/// The 5th-open modal (OpenModalRule). Called by the Diário after its first frame.
 Future<void> maybeShowBlwOpenModal(BuildContext context) async {
   await Future<void>.delayed(const Duration(milliseconds: 1200));
   if (!context.mounted) return;
-  final coordinator = InterruptionCoordinator.instance;
-  if (coordinator.pendingLaunchItem() != Interruption.suggestionModal) return;
-  // Only over the Diário itself, never over a paywall, a pushed screen or another sheet:
-  // otherwise it waits for the next open.
+  final service = FeaturePollService.instance;
+  final due = OpenModalRule.isDue(
+    open: service.launchOpen,
+    onboardingDoneBeforeLaunch: service.onboardingDoneBeforeLaunch,
+    alreadyShown: service.openModalShown,
+    paywallShownThisOpen: PaywallView.shownThisLaunch,
+    reviewRequestedThisOpen: service.reviewRequestedThisSession,
+  );
+  if (!due) return;
+  // Only over the Diário itself, never over a pushed screen or another sheet: otherwise it
+  // waits for the next open.
   if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
-  coordinator.markShown(Interruption.suggestionModal);
+  service.noteOpenModalShown();
   FeaturePollService.instance.onEvent?.call('feature_poll_shown', {'poll_id': 'premium_v2'});
   await showSuggestionFlowSheet(
     context,

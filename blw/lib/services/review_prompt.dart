@@ -18,7 +18,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'interruption_schedule.dart';
+import '../feature_poll/feature_poll.dart';
 
 class ReviewPrompt {
   ReviewPrompt._();
@@ -72,15 +72,14 @@ class ReviewPrompt {
     await _migrateLegacy(prefs);
     final count = (prefs.getInt(_kPositiveCount) ?? 0) + 1;
     await prefs.setInt(_kPositiveCount, count);
-    // InterruptionSchedule: never in a session where something else showed or is
-    // due (onboarding paywall, a paywall, the suggestion modal); the next aha asks.
+    // A session that showed the feature poll leaves the review ask for the next aha.
     if (_pending ||
-        !InterruptionCoordinator.instance.allowsReview ||
+        FeaturePollService.instance.isCardVisibleThisSession ||
         !isEligible(prefs, count, DateTime.now())) {
       return false;
     }
     _pending = true;
-    InterruptionCoordinator.instance.markShown(Interruption.reviewPrompt);
+    FeaturePollService.instance.noteReviewRequested();
     unawaited(Future<void>.delayed(delay, () => _request(trigger)));
     return true;
   }

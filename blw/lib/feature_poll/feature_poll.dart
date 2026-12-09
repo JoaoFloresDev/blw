@@ -3,7 +3,7 @@
 // João 09/12/2026 on b32. Answers: GA4 `feature_poll_answered(poll_id, option, position)` /
 // `feature_suggestion_sent(source)` + one line in https://gambitstudiotech.com/api/suggest.php
 // (kind "poll" or "suggestion") → lab hub. Everything goes through SuggestionOutbox: the user
-// never sees a send failure. When it shows: InterruptionSchedule (services/), not here.
+// never sees a send failure. The 5th-open rule: OpenModalRule below.
 // Decisions: reports/2026-12-09_b33/UX-DECISIONS.md §E.
 
 import 'dart:async';
@@ -15,6 +15,29 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'suggestion_outbox.dart';
+
+// MARK: - 5th-open rule
+
+/// When the suggestion modal may appear (João 09/12/2026): from the 5th open, once in the
+/// app's life, never on the onboarding launch, and never on an open where a paywall or the
+/// review prompt already showed (then it waits for the next open).
+class OpenModalRule {
+  OpenModalRule._();
+
+  static const int firstOpen = 5;
+  static const String shownKey = 'open5_poll_shown';
+
+  static bool isDue({
+    required int open,
+    required bool onboardingDoneBeforeLaunch,
+    required bool alreadyShown,
+    required bool paywallShownThisOpen,
+    required bool reviewRequestedThisOpen,
+  }) {
+    if (alreadyShown || !onboardingDoneBeforeLaunch || open < firstOpen) return false;
+    return !paywallShownThisOpen && !reviewRequestedThisOpen;
+  }
+}
 
 // MARK: - Config
 
@@ -111,6 +134,23 @@ class FeaturePollService {
 
   SharedPreferences? _prefs;
   bool _didStartSession = false;
+
+  /// Cold-launch count and whether the onboarding was done before this launch (main.dart).
+  int launchOpen = 0;
+  bool onboardingDoneBeforeLaunch = false;
+
+  /// The modal appeared in this process: ReviewPrompt leaves its ask for the next aha.
+  bool isCardVisibleThisSession = false;
+  bool reviewRequestedThisSession = false;
+
+  void noteReviewRequested() => reviewRequestedThisSession = true;
+
+  bool get openModalShown => _prefs?.getBool(OpenModalRule.shownKey) ?? false;
+
+  void noteOpenModalShown() {
+    isCardVisibleThisSession = true;
+    _prefs?.setBool(OpenModalRule.shownKey, true);
+  }
 
   // MARK: Session
 

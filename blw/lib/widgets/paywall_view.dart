@@ -1,4 +1,3 @@
-import '../services/interruption_schedule.dart';
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
@@ -27,7 +26,6 @@ Future<bool> showPaywall(
   String source = 'unknown',
   PaywallMode mode = PaywallMode.offer,
 }) async {
-  InterruptionCoordinator.instance.markShown(Interruption.userPaywall);
   await Navigator.of(context, rootNavigator: true).push(
     CupertinoPageRoute(
       settings: RouteSettings(
@@ -209,6 +207,10 @@ class _PaywallPage extends StatelessWidget {
 /// onboarding step. [onClose] is called when the user dismisses or after a
 /// successful purchase.
 class PaywallView extends StatefulWidget {
+  /// A paywall (not the owned page) appeared in this process: the 5th-open suggestion
+  /// modal waits for the next open.
+  static bool shownThisLaunch = false;
+
   final VoidCallback onClose;
   final bool isOnboarding;
   final String source;
@@ -261,6 +263,7 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
     // Logged here (not in showPaywall) so the onboarding paywall, which embeds
     // this view directly without the modal helper, is counted too.
     AnalyticsService.paywallShown(widget.source);
+    PaywallView.shownThisLaunch = true;
     if (!premium.isLoading && !premium.hasProducts) {
       // Shown without prices: the launch load failed (offline, store down).
       AnalyticsService.paywallProductsFailed('not_loaded', source: widget.source);
