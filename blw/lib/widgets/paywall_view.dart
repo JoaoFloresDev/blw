@@ -573,9 +573,11 @@ class _PaywallViewState extends State<PaywallView> with WidgetsBindingObserver {
               Expanded(
                 child: Text(
                   f.$2,
+                  // w700 (was w600): João 09/12/2026 asked for a heavier
+                  // benefits list.
                   style: const TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                     letterSpacing: -0.3,
                   ),
@@ -920,7 +922,7 @@ class _PlanCard extends StatelessWidget {
                 periodColor: periodColor,
               ),
               if (badge != null)
-                Positioned(top: -11, child: _buildBadge(badge!)),
+                Positioned(top: -14, child: _buildBadge(badge!)),
             ],
           ),
         ),
@@ -933,7 +935,7 @@ class _PlanCard extends StatelessWidget {
   /// (proportions of PaywallKit's ThemedPaywallHeroCard saving badge).
   Widget _buildBadge(String text) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.secondary,
         borderRadius: BorderRadius.circular(100),
@@ -942,8 +944,9 @@ class _PlanCard extends StatelessWidget {
       child: Text(
         text,
         maxLines: 1,
+        // 14pt (was 12): João 09/12/2026, "aumenta um pouco a fonte da tag".
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: 14,
           height: 1.15,
           fontWeight: FontWeight.w900,
           color: Colors.white,
@@ -964,7 +967,7 @@ class _PlanCard extends StatelessWidget {
   }) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      padding: EdgeInsets.fromLTRB(14, badge != null ? 14 : 10, 14, 10),
+      padding: EdgeInsets.fromLTRB(14, badge != null ? 17 : 10, 14, 10),
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
