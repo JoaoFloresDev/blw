@@ -4,6 +4,9 @@ import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 
+import 'analytics_service.dart';
+import 'crash_reporting.dart';
+
 /// Unit a free trial is shown in: weeks become days, years become months.
 enum TrialUnit { day, month }
 
@@ -52,6 +55,7 @@ class PurchaseService {
   Future<List<ProductDetails>> loadProducts() async {
     final response = await _iap.queryProductDetails(productIds);
     final products = response.productDetails;
+    _reportLoadProblem(response);
     // Cheapest first so weekly renders before yearly.
     products.sort((a, b) => a.rawPrice.compareTo(b.rawPrice));
     return products;
@@ -126,6 +130,28 @@ class PurchaseService {
   }
 
   // MARK: - Private Methods
+  /// paywall_products_failed + non-fatal when the query errored, came back
+  /// empty or without one of the plans the paywall sells.
+  void _reportLoadProblem(ProductDetailsResponse response) {
+    final error = response.error;
+    final String? code;
+    if (error != null) {
+      code = '${error.source}_${error.code}';
+    } else if (response.productDetails.isEmpty) {
+      code = 'empty';
+    } else if (response.notFoundIDs.isNotEmpty) {
+      code = 'missing_${(response.notFoundIDs.toList()..sort()).join(',')}';
+    } else {
+      code = null;
+    }
+    if (code == null) return;
+    AnalyticsService.paywallProductsFailed(code);
+    CrashReporting.nonFatal(
+      error ?? StateError('products_load: $code'),
+      reason: 'products_load',
+    );
+  }
+
   FreeTrialOffer? _normalize(
     int count, {
     required bool isWeek,

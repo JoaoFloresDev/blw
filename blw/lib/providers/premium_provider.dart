@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../services/analytics_service.dart';
+import '../services/crash_reporting.dart';
 import '../services/purchase_service.dart';
 import '../services/storage_service.dart';
 import '../services/transaction_validity.dart';
@@ -95,7 +97,11 @@ class PremiumProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _service.buy(product);
-    } catch (_) {
+    } catch (error, stack) {
+      // The sheet never opened (duplicate transaction, store error): a real
+      // failure, never a cancel.
+      AnalyticsService.purchaseFailed(_errorCode(error), productId: product.id);
+      CrashReporting.nonFatal(error, stack: stack, reason: 'purchase_start');
       _purchasePending = false;
       _purchaseInFlight = null;
       notifyListeners();
@@ -147,7 +153,12 @@ class PremiumProvider extends ChangeNotifier {
       try {
         _products = await _service.loadProducts();
         _eligibleTrials = await _loadEligibleTrials(_products);
-      } catch (_) {}
+      } catch (error, stack) {
+        AnalyticsService.paywallProductsFailed(_errorCode(error));
+        CrashReporting.nonFatal(error, stack: stack, reason: 'products_load');
+      }
+    } else {
+      AnalyticsService.paywallProductsFailed('store_unavailable');
     }
 
     _isLoading = false;
@@ -209,9 +220,7 @@ class PremiumProvider extends ChangeNotifier {
           break;
         case PurchaseStatus.error:
         case PurchaseStatus.canceled:
-          AnalyticsService.purchaseAbandoned(
-            purchase.status == PurchaseStatus.canceled ? 'canceled' : 'error',
-          );
+          _logPurchaseEnd(purchase);
           _abandonCount++;
           _purchasePending = false;
           _purchaseInFlight = null;
@@ -235,6 +244,33 @@ class PremiumProvider extends ChangeNotifier {
   Future<void> _unlock() async {
     _isPremium = true;
     await StorageService.setPremiumStatus(true);
+  }
+
+  /// A cancel is purchase_cancelled; anything else is purchase_failed with
+  /// its error_code plus a non-fatal (taxonomy §2.4, LEARNINGS #152).
+  /// StoreKit 2 can report a dismissed sheet as an error whose code says
+  /// cancel — that still counts as a cancel.
+  void _logPurchaseEnd(PurchaseDetails purchase) {
+    final error = purchase.error;
+    final code = error == null ? 'unknown' : '${error.source}_${error.code}';
+    final cancelled =
+        purchase.status == PurchaseStatus.canceled ||
+        code.toLowerCase().contains('cancel');
+    if (cancelled) {
+      AnalyticsService.purchaseCancelled(productId: purchase.productID);
+      return;
+    }
+    AnalyticsService.purchaseFailed(code, productId: purchase.productID);
+    CrashReporting.nonFatal(
+      error ?? StateError('purchase_error: $code'),
+      reason: 'purchase',
+    );
+  }
+
+  static String _errorCode(Object error) {
+    if (error is PlatformException) return 'platform_${error.code}';
+    if (error is IAPError) return '${error.source}_${error.code}';
+    return error.runtimeType.toString();
   }
 
   ProductDetails? _productById(String id) {
