@@ -47,7 +47,9 @@ class SuggestionOutbox {
   bool _isFlushing = false;
   Timer? _retryTimer;
 
-  /// Analytics hook: ('suggestion_outbox_sent' | 'suggestion_outbox_failed', params).
+  /// Analytics hook (taxonomy §2.10 action triple): suggestion_delivery_started (queued),
+  /// _completed (stored), _failed + error_code (`network` = kept for a retry, `http_<status>` =
+  /// refused for good and dropped — the case that hid the chunked-body bug of b32).
   void Function(String name, Map<String, Object> params)? onEvent;
 
   // MARK: - Queue
@@ -91,6 +93,7 @@ class SuggestionOutbox {
     final id = payload['suggestion_id'];
     if (list.any((i) => idOf(i) == id)) return;
     await _save([...list, {'bundle_id': bundleId, 'payload': payload}]);
+    onEvent?.call('suggestion_delivery_started', {'kind': '${payload['kind'] ?? 'suggestion'}'});
     unawaited(_sendNowThenRetryOnce());
   }
 
@@ -111,12 +114,15 @@ class SuggestionOutbox {
       while (list.isNotEmpty) {
         final item = list.first;
         final result = await _sender({...item, 'endpoint': _endpoint()});
+        final kind = '${(item['payload'] as Map)['kind'] ?? 'suggestion'}';
         if (result == OutboxSendResult.failed) {
-          onEvent?.call('suggestion_outbox_failed', {'queued': list.length});
+          onEvent?.call('suggestion_delivery_failed', {'kind': kind, 'error_code': 'network'});
           break;
         }
         if (result == OutboxSendResult.stored) {
-          onEvent?.call('suggestion_outbox_sent', {'kind': '${(item['payload'] as Map)['kind'] ?? 'suggestion'}'});
+          onEvent?.call('suggestion_delivery_completed', {'kind': kind});
+        } else {
+          onEvent?.call('suggestion_delivery_failed', {'kind': kind, 'error_code': 'http_${lastRefusedStatus ?? 0}'});
         }
         // Re-read: an enqueue may have landed while this send was in flight.
         list = (await items()).where((i) => idOf(i) != idOf(item)).toList();
@@ -132,6 +138,9 @@ class SuggestionOutbox {
   void cancelRetry() => _retryTimer?.cancel();
 
   // MARK: - HTTP
+
+  /// HTTP status of the last refusal (for the analytics error_code).
+  static int? lastRefusedStatus;
 
   static Future<OutboxSendResult> _httpSend(Map<String, dynamic> item) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
@@ -149,7 +158,10 @@ class SuggestionOutbox {
       await response.drain<void>();
       final status = response.statusCode;
       if (status == 200) return OutboxSendResult.stored;
-      if (status >= 400 && status < 500 && status != 429) return OutboxSendResult.refused;
+      if (status >= 400 && status < 500 && status != 429) {
+        lastRefusedStatus = status;
+        return OutboxSendResult.refused;
+      }
       return OutboxSendResult.failed;
     } catch (_) {
       return OutboxSendResult.failed;
